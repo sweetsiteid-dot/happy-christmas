@@ -1,377 +1,3078 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#14251d">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>CHRISTMAS WITH YOU — A Christmas Love Story</title>
 
-    <title>Christmas With You ❤️</title>
+  <!-- Google Fonts: Cormorant Garamond, DM Sans, Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Great+Vibes&display=swap" rel="stylesheet" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --forest-deep: #14251D;
+      --forest-dark: #0D1913;
+      --forest-card: #1A2F25;
+      --burgundy: #8F2933;
+      --burgundy-light: #B23542;
+      --burgundy-dark: #631920;
+      --champagne: #D8B875;
+      --champagne-light: #F3DFB1;
+      --champagne-dim: rgba(216, 184, 117, 0.25);
+      --cream: #F7F0E3;
+      --cream-warm: #EFE4D0;
+      --ink-dark: #2B1F1A;
+      --ink-muted: #5C4B42;
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-script: 'Great Vibes', cursive;
 
-    <link rel="stylesheet" href="style.css">
+      --shadow-luxury: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --shadow-gold: 0 0 30px rgba(216, 184, 117, 0.35);
+      --transition-smooth: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--forest-deep);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Lock scroll while Opening Screen is active */
+    body.opening-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--forest-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--champagne), var(--burgundy));
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL AMBIENT LAYERS (SNOW, CONFETTI, FAIRY LIGHTS)
+       ========================================================================== */
+    #snow-canvas,
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #snow-canvas {
+      z-index: 60;
+    }
+
+    #confetti-canvas {
+      z-index: 120;
+    }
+
+    /* Blinking Fairy Lights Garland at Top */
+    .fairy-lights-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 28px;
+      z-index: 55;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px;
+      overflow: hidden;
+    }
+
+    .fairy-lights-bar::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: -5%;
+      width: 110%;
+      height: 20px;
+      border-bottom: 1.5px solid rgba(216, 184, 117, 0.35);
+      border-radius: 50%;
+    }
+
+    .fairy-bulb {
+      width: 8px;
+      height: 12px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin-top: 5px;
+      position: relative;
+      animation: bulbTwinkle 2.6s infinite ease-in-out;
+    }
+
+    .fairy-bulb::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 2px;
+      width: 4px;
+      height: 3px;
+      background: #3a3226;
+      border-radius: 1px;
+    }
+
+    .fairy-bulb:nth-child(odd) {
+      background: var(--champagne-light);
+      box-shadow: 0 0 12px 3px rgba(216, 184, 117, 0.75);
+    }
+
+    .fairy-bulb:nth-child(even) {
+      background: #e05260;
+      box-shadow: 0 0 12px 3px rgba(178, 53, 66, 0.75);
+      animation-delay: 1.3s;
+    }
+
+    .fairy-bulb:nth-child(3n) {
+      animation-delay: 0.7s;
+    }
+
+    @keyframes bulbTwinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.38; transform: scale(0.88); }
+    }
+
+    /* ==========================================================================
+       3. OPENING SCREEN (FULLSCREEN 3D GIFT SURPRISE)
+       ========================================================================== */
+    #opening-screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      min-height: 100dvh;
+      z-index: 100;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(143, 41, 51, 0.28) 0%, transparent 55%),
+        radial-gradient(circle at 50% 65%, rgba(216, 184, 117, 0.14) 0%, transparent 60%),
+        linear-gradient(165deg, #0E1B15 0%, #14251D 52%, #0B1510 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      text-align: center;
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s;
+    }
+
+    #opening-screen.opening-fade-out {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .opening-inner {
+      max-width: 520px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .opening-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      background: rgba(216, 184, 117, 0.1);
+      border: 1px solid rgba(216, 184, 117, 0.3);
+      padding: 7px 18px;
+      border-radius: 999px;
+      box-shadow: 0 0 20px rgba(216, 184, 117, 0.15);
+    }
+
+    .opening-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 8vw, 4.1rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--cream);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .opening-title span {
+      display: block;
+      font-family: var(--font-script);
+      font-size: clamp(2rem, 6.5vw, 3rem);
+      font-weight: 400;
+      color: var(--champagne-light);
+      margin-top: 2px;
+    }
+
+    .opening-desc {
+      font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+      color: rgba(247, 240, 227, 0.85);
+      max-width: 420px;
+      line-height: 1.65;
+    }
+
+    /* CSS 3D Floating Gift Box */
+    .gift-stage {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 14px auto 10px;
+      perspective: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .gift-glow-aura {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(216, 184, 117, 0.45) 0%, rgba(143, 41, 51, 0.2) 50%, transparent 72%);
+      filter: blur(12px);
+      animation: pulseAura 3s infinite ease-in-out;
+      transition: transform 0.8s ease, opacity 0.8s ease;
+    }
+
+    .gift-stage.is-opening .gift-glow-aura {
+      transform: scale(2.8);
+      background: radial-gradient(circle, rgba(255, 239, 194, 0.95) 0%, rgba(216, 184, 117, 0.55) 45%, transparent 75%);
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .gift-3d-cube {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      transform-style: preserve-3d;
+      transform: rotateX(-18deg) rotateY(-32deg);
+      animation: floatGift3D 3.6s ease-in-out infinite;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gift-stage:hover .gift-3d-cube {
+      transform: rotateX(-14deg) rotateY(-22deg) scale(1.05);
+    }
+
+    .gift-stage.is-opening .gift-3d-cube {
+      animation: none;
+      transform: rotateX(-12deg) rotateY(-25deg) scale(1.1);
+    }
+
+    @keyframes floatGift3D {
+      0%, 100% { transform: rotateX(-18deg) rotateY(-32deg) translateY(0px); }
+      50% { transform: rotateX(-15deg) rotateY(-26deg) translateY(-12px); }
+    }
+
+    /* Box Base Faces */
+    .cube-face {
+      position: absolute;
+      width: 112px;
+      height: 92px;
+      bottom: 0;
+      background: linear-gradient(145deg, var(--burgundy-light), var(--burgundy-dark));
+      border: 1px solid rgba(216, 184, 117, 0.35);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Vertical Champagne Ribbon on Box Sides */
+    .cube-face::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 20px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #B89448, var(--champagne-light), #B89448);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .face-front  { transform: translateZ(56px); }
+    .face-back   { transform: rotateY(180deg) translateZ(56px); }
+    .face-right  { transform: rotateY(90deg) translateZ(56px); }
+    .face-left   { transform: rotateY(-90deg) translateZ(56px); }
+    .face-bottom {
+      height: 112px;
+      transform: rotateX(-90deg) translateZ(36px);
+      background: #420F14;
+      box-shadow: 0 24px 35px rgba(0, 0, 0, 0.65);
+    }
+    .face-bottom::after { display: none; }
+
+    /* Inner Warm Light Inside Box */
+    .cube-inner-glow {
+      position: absolute;
+      width: 108px;
+      height: 108px;
+      top: 18px;
+      left: 2px;
+      transform: rotateX(90deg) translateZ(34px);
+      background: radial-gradient(circle, #FFF8E1 10%, var(--champagne) 60%, var(--burgundy) 100%);
+      box-shadow: 0 0 35px var(--champagne-light);
+      opacity: 0.4;
+      transition: opacity 0.6s ease;
+    }
+
+    .gift-stage.is-opening .cube-inner-glow {
+      opacity: 1;
+    }
+
+    /* 3D Box Lid */
+    .gift-3d-lid {
+      position: absolute;
+      width: 122px;
+      height: 26px;
+      top: 6px;
+      left: -5px;
+      transform-style: preserve-3d;
+      transform-origin: back center;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-stage.is-opening .gift-3d-lid {
+      transform: translateY(-54px) translateZ(-26px) rotateX(52deg);
+    }
+
+    .lid-face {
+      position: absolute;
+      width: 122px;
+      height: 26px;
+      background: linear-gradient(145deg, #A3303C, #751E27);
+      border: 1px solid rgba(216, 184, 117, 0.45);
+    }
+
+    .lid-face::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 22px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #B89448, var(--champagne-light), #B89448);
+    }
+
+    .lid-front { transform: translateZ(61px); }
+    .lid-back  { transform: rotateY(180deg) translateZ(61px); }
+    .lid-right { transform: rotateY(90deg) translateZ(61px); }
+    .lid-left  { transform: rotateY(-90deg) translateZ(61px); }
+
+    .lid-top {
+      position: absolute;
+      width: 122px;
+      height: 122px;
+      top: 0;
+      left: 0;
+      transform: rotateX(90deg) translateZ(61px);
+      background: linear-gradient(135deg, #AD3642, #7A2029);
+      border: 1px solid rgba(216, 184, 117, 0.5);
+    }
+
+    .lid-top::before,
+    .lid-top::after {
+      content: '';
+      position: absolute;
+      background: linear-gradient(90deg, #B89448, var(--champagne-light), #B89448);
+    }
+    .lid-top::before {
+      top: 0; bottom: 0; left: 50%; width: 22px; transform: translateX(-50%);
+    }
+    .lid-top::after {
+      left: 0; right: 0; top: 50%; height: 22px; transform: translateY(-50%);
+    }
+
+    /* Ribbon Bow Loops on Lid */
+    .gift-bow {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(0px);
+      width: 64px;
+      height: 26px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .bow-loop {
+      width: 28px;
+      height: 20px;
+      border: 4px solid var(--champagne-light);
+      border-radius: 50% 50% 10% 50%;
+      background: rgba(216, 184, 117, 0.25);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .bow-loop.left {
+      transform: rotate(-22deg) translateX(3px);
+    }
+
+    .bow-loop.right {
+      transform: scaleX(-1) rotate(-22deg) translateX(3px);
+    }
+
+    .bow-knot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFF3D1, var(--champagne));
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Primary Luxury Gold CTA Button */
+    .btn-gold-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 34px;
+      border-radius: 999px;
+      border: 1.5px solid var(--champagne-light);
+      background: linear-gradient(135deg, var(--champagne) 0%, #B89347 100%);
+      color: var(--forest-dark);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(216, 184, 117, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .btn-gold-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-22deg);
+      animation: shimmerSweep 3.2s infinite;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 65% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    .btn-gold-primary:hover,
+    .btn-gold-primary:focus-visible {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 38px rgba(216, 184, 117, 0.5);
+    }
+
+    .btn-gold-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================================
+       4. MAIN WEBSITE CONTAINER & SHARED SECTION STYLES
+       ========================================================================== */
+    #main-content {
+      opacity: 0;
+      transition: opacity 1.1s ease 0.2s;
+    }
+
+    #main-content.is-revealed {
+      opacity: 1;
+    }
+
+    section {
+      position: relative;
+      width: 100%;
+      padding: 84px 20px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 112px 32px;
+      }
+    }
+
+    .section-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 5;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-script-tag {
+      font-family: var(--font-script);
+      font-size: clamp(1.75rem, 5vw, 2.35rem);
+      color: var(--champagne);
+      display: block;
+      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 6vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 14px;
+    }
+
+    .section-subtext {
+      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+      color: rgba(247, 240, 227, 0.8);
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto 0;
+      width: 180px;
+    }
+
+    .gold-divider span {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION (CHRISTMAS NIGHT & GLOWING TREE)
+       ========================================================================== */
+    #hero {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 90px;
+      padding-bottom: 70px;
+      background:
+        radial-gradient(ellipse at 50% 25%, rgba(216, 184, 117, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(143, 41, 51, 0.25) 0%, transparent 45%),
+        linear-gradient(180deg, #09130E 0%, #14251D 55%, #0F1D16 100%);
+    }
+
+    /* Cinematic Night Scenery & Glowing Christmas Tree Illustration */
+    .hero-scenery {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .hero-moon {
+      position: absolute;
+      top: 10%;
+      right: 12%;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFFDF5, #F2DCB0 60%, rgba(216, 184, 117, 0.1) 100%);
+      box-shadow: 0 0 65px 18px rgba(242, 220, 176, 0.28);
+      opacity: 0.85;
+    }
+
+    .hero-tree-backdrop {
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, 115vw);
+      height: auto;
+      opacity: 0.42;
+      filter: drop-shadow(0 0 28px rgba(216, 184, 117, 0.25));
+    }
+
+    .tree-star-glow {
+      animation: starPulse 2.4s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 12px #FFE699); }
+      50% { opacity: 0.65; filter: drop-shadow(0 0 4px #D8B875); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(20, 37, 29, 0.72);
+      border: 1px solid rgba(216, 184, 117, 0.4);
+      backdrop-filter: blur(8px);
+      color: var(--champagne-light);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.65rem, 8.5vw, 5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--cream);
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+      margin-bottom: 18px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--champagne-light);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.8vw, 1.18rem);
+      color: rgba(247, 240, 227, 0.9);
+      max-width: 580px;
+      margin: 0 auto 34px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-outline-champagne {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 184, 117, 0.55);
+      background: rgba(20, 37, 29, 0.65);
+      backdrop-filter: blur(8px);
+      color: var(--champagne-light);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-outline-champagne:hover {
+      background: rgba(216, 184, 117, 0.15);
+      border-color: var(--champagne-light);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       6. CHRISTMAS LOVE LETTER (VINTAGE CREAM PARCHMENT)
+       ========================================================================== */
+    #love-letter {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(143, 41, 51, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(216, 184, 117, 0.12) 0%, transparent 50%),
+        var(--forest-deep);
+    }
+
+    .letter-paper {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at top left, rgba(216, 184, 117, 0.16), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(143, 41, 51, 0.08), transparent 45%),
+        linear-gradient(180deg, #FAF4E8 0%, var(--cream) 50%, var(--cream-warm) 100%);
+      color: var(--ink-dark);
+      border-radius: 20px;
+      padding: clamp(32px, 6vw, 60px) clamp(22px, 6vw, 56px);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(216, 184, 117, 0.45),
+        inset 0 0 40px rgba(184, 152, 96, 0.18);
+    }
+
+    /* Inner Vintage Ornamental Border */
+    .letter-paper::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(143, 41, 51, 0.24);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    /* Burgundy Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: -24px;
+      right: 28px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #B83744, var(--burgundy) 65%, #59141B 100%);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.25),
+        0 0 0 3px rgba(143, 41, 51, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--champagne-light);
+      font-size: 1.35rem;
+      transform: rotate(8deg);
+    }
+
+    .letter-ornament-top {
+      text-align: center;
+      color: var(--burgundy);
+      margin-bottom: 10px;
+    }
+
+    .letter-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5.5vw, 2.9rem);
+      font-weight: 700;
+      color: var(--burgundy);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .letter-date {
+      text-align: center;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+    }
+
+    .letter-body {
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 3.2vw, 1.32rem);
+      line-height: 1.85;
+      color: var(--ink-dark);
+      min-height: 240px;
+      white-space: pre-line;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: var(--burgundy);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    .typing-cursor.is-done {
+      display: none;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .letter-signature-wrap {
+      margin-top: 32px;
+      text-align: right;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .letter-signature-wrap.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-closing {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+    }
+
+    .letter-signature {
+      font-family: var(--font-script);
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      color: var(--burgundy);
+      line-height: 1.2;
+      margin-top: 4px;
+    }
+
+    .letter-controls {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-skip-typing {
+      background: transparent;
+      border: 1px dashed rgba(143, 41, 51, 0.4);
+      color: var(--burgundy);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.3s ease, background 0.3s ease;
+    }
+
+    .btn-skip-typing:hover {
+      background: rgba(143, 41, 51, 0.08);
+    }
+
+    /* ==========================================================================
+       7. OUR LITTLE MEMORIES (VINTAGE POLAROID SCRAPBOOK)
+       ========================================================================== */
+    #memories {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(30, 54, 43, 0.65) 0%, transparent 75%),
+        #101E17;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 600px) {
+      .polaroid-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px;
+      }
+    }
+
+    .polaroid-card {
+      position: relative;
+      background: linear-gradient(180deg, #FCF8F0 0%, #F2E8D5 100%);
+      padding: 16px 16px 26px;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      will-change: transform;
+    }
+
+    /* Organic Scrapbook Rotations */
+    .polaroid-card:nth-child(1) { transform: rotate(-2.2deg); }
+    .polaroid-card:nth-child(2) { transform: rotate(2.4deg); }
+    .polaroid-card:nth-child(3) { transform: rotate(1.8deg); }
+    .polaroid-card:nth-child(4) { transform: rotate(-2.5deg); }
+
+    .polaroid-card:hover,
+    .polaroid-card:focus-visible {
+      transform: rotate(0deg) translateY(-8px) scale(1.02);
+      box-shadow: 0 26px 55px rgba(0, 0, 0, 0.6), 0 0 24px rgba(216, 184, 117, 0.25);
+      z-index: 10;
+    }
+
+    /* Decorative Washi Tape Strip */
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 96px;
+      height: 24px;
+      background: rgba(143, 41, 51, 0.78);
+      border-left: 2px dashed rgba(255, 255, 255, 0.25);
+      border-right: 2px dashed rgba(255, 255, 255, 0.25);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      z-index: 3;
+    }
+
+    .polaroid-card:nth-child(even) .washi-tape {
+      background: rgba(216, 184, 117, 0.82);
+      transform: translateX(-50%) rotate(3deg);
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #1C3026;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s ease;
+    }
+
+    .polaroid-card:hover .polaroid-frame img {
+      transform: scale(1.06);
+    }
+
+    .polaroid-zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(20, 37, 29, 0.78);
+      color: var(--champagne-light);
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(216, 184, 117, 0.35);
+    }
+
+    .polaroid-caption-area {
+      padding-top: 16px;
+      text-align: center;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-script);
+      font-size: clamp(1.65rem, 4.5vw, 2rem);
+      color: var(--burgundy);
+      line-height: 1.2;
+    }
+
+    .polaroid-subnote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Fullscreen Lightbox Modal */
+    #lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(9, 18, 13, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #lightbox-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      max-width: 540px;
+      width: 100%;
+      background: var(--cream);
+      color: var(--ink-dark);
+      border-radius: 16px;
+      padding: 16px 16px 26px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+      transform: scale(0.92);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #lightbox-modal.is-open .lightbox-dialog {
+      transform: scale(1);
+    }
+
+    .lightbox-img-wrap {
+      width: 100%;
+      max-height: 62dvh;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #14251D;
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: 100%;
+      max-height: 62dvh;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .lightbox-text {
+      text-align: center;
+      padding: 16px 12px 4px;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-script);
+      font-size: 2.1rem;
+      color: var(--burgundy);
+      line-height: 1.2;
+    }
+
+    .lightbox-desc {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--ink-dark);
+      margin-top: 6px;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 10px;
+    }
+
+    .lightbox-btn {
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 41, 51, 0.35);
+      background: rgba(143, 41, 51, 0.08);
+      color: var(--burgundy);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .lightbox-btn:hover {
+      background: rgba(143, 41, 51, 0.18);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -16px;
+      right: -12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--champagne-light);
+      background: var(--burgundy);
+      color: var(--cream);
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       8. CHRISTMAS MINI GAME ("CATCH MY SNOWFLAKES")
+       ========================================================================== */
+    #mini-game {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(143, 41, 51, 0.24) 0%, transparent 60%),
+        var(--forest-deep);
+    }
+
+    .game-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: rgba(20, 37, 29, 0.82);
+      border: 1px solid rgba(216, 184, 117, 0.35);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-luxury);
+      backdrop-filter: blur(10px);
+    }
+
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(11, 22, 16, 0.7);
+      border-radius: 16px;
+      border: 1px solid rgba(216, 184, 117, 0.2);
+      margin-bottom: 16px;
+    }
+
+    .hud-stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .hud-value {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--champagne-light);
+    }
+
+    .game-progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .game-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burgundy-light), var(--champagne-light));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .game-arena {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(216, 184, 117, 0.16), transparent 65%),
+        linear-gradient(180deg, #0B1610 0%, #15281F 85%, #1E382C 100%);
+      border: 1px solid rgba(216, 184, 117, 0.25);
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    @media (min-width: 640px) {
+      .game-arena {
+        height: 400px;
+      }
+    }
+
+    .game-overlay-panel {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 22, 16, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 15;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .game-overlay-panel.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .game-overlay-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      color: var(--champagne-light);
+      margin-bottom: 10px;
+    }
+
+    .game-overlay-msg {
+      font-size: 0.98rem;
+      color: var(--cream);
+      max-width: 420px;
+      margin-bottom: 22px;
+      line-height: 1.65;
+    }
+
+    /* Interactive Falling Snowflake Target */
+    .catchable-snowflake {
+      position: absolute;
+      top: -54px;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 8;
+      filter: drop-shadow(0 0 10px rgba(243, 223, 177, 0.75));
+      transition: transform 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .catchable-snowflake:active {
+      transform: scale(1.25);
+    }
+
+    .catch-pop-text {
+      position: absolute;
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      color: var(--champagne-light);
+      pointer-events: none;
+      z-index: 12;
+      animation: floatPopUp 0.8s ease-out forwards;
+    }
+
+    @keyframes floatPopUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-38px) scale(1.2); }
+    }
+
+    /* ==========================================================================
+       9. CHRISTMAS LOVE QUIZ
+       ========================================================================== */
+    #love-quiz {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(216, 184, 117, 0.14) 0%, transparent 55%),
+        #0F1D16;
+    }
+
+    .quiz-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: linear-gradient(165deg, rgba(28, 48, 38, 0.92), rgba(16, 30, 23, 0.96));
+      border: 1px solid rgba(216, 184, 117, 0.35);
+      border-radius: 24px;
+      padding: clamp(24px, 5vw, 42px);
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .quiz-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--champagne);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .quiz-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--champagne), var(--burgundy-light));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quiz-question-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 4.5vw, 2.05rem);
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    .quiz-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(216, 184, 117, 0.28);
+      background: rgba(20, 37, 29, 0.72);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.28s ease;
+      touch-action: manipulation;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--champagne);
+      background: rgba(216, 184, 117, 0.14);
+      transform: translateX(4px);
+    }
+
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-option-btn.is-correct {
+      border-color: #74D69D;
+      background: rgba(46, 139, 87, 0.28);
+      color: #E8FFF1;
+    }
+
+    .quiz-option-btn.is-wrong {
+      border-color: #E06C75;
+      background: rgba(143, 41, 51, 0.35);
+      color: #FFE8EA;
+    }
+
+    .quiz-option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(216, 184, 117, 0.18);
+      color: var(--champagne-light);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(216, 184, 117, 0.12);
+      border-left: 3px solid var(--champagne);
+      color: var(--cream);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .quiz-feedback-box.is-shown {
+      display: block;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-next-wrap {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .quiz-result-panel {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .quiz-score-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(143, 41, 51, 0.35);
+      border: 1px solid var(--champagne);
+      color: var(--champagne-light);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       10. FINAL CHRISTMAS GIFT SECTION
+       ========================================================================== */
+    #final-gift {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(143, 41, 51, 0.3) 0%, transparent 60%),
+        radial-gradient(circle at 50% 50%, rgba(216, 184, 117, 0.15) 0%, transparent 70%),
+        var(--forest-deep);
+      text-align: center;
+      padding-bottom: 110px;
+    }
+
+    .final-gift-box-btn {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin: 16px auto 24px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .final-gift-svg {
+      width: 156px;
+      height: 156px;
+      filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.55));
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+
+    .final-gift-box-btn:hover .final-gift-svg {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .final-gift-lid-svg {
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: 30px 72px;
+    }
+
+    .final-gift-box-btn.is-unwrapped .final-gift-lid-svg {
+      transform: translateY(-34px) rotate(-24deg);
+    }
+
+    .final-tap-label {
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--champagne-light);
+      background: rgba(20, 37, 29, 0.8);
+      border: 1px solid rgba(216, 184, 117, 0.4);
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    /* Final Revealed Romantic Message Card */
+    .final-message-card {
+      max-width: 680px;
+      margin: 28px auto 0;
+      background: linear-gradient(165deg, rgba(247, 240, 227, 0.98), rgba(239, 228, 208, 0.96));
+      color: var(--ink-dark);
+      border-radius: 24px;
+      padding: clamp(30px, 6vw, 52px) clamp(22px, 5vw, 48px);
+      border: 2px solid var(--champagne);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 40px rgba(216, 184, 117, 0.3);
+      display: none;
+    }
+
+    .final-message-card.is-revealed {
+      display: block;
+      animation: popRevealCard 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popRevealCard {
+      0% { opacity: 0; transform: translateY(26px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .heartbeat-icon {
+      display: inline-block;
+      font-size: 2.4rem;
+      color: var(--burgundy);
+      margin-bottom: 10px;
+      animation: heartBeat 1.35s infinite ease-in-out;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.24); }
+      34% { transform: scale(1); }
+      52% { transform: scale(1.18); }
+    }
+
+    .final-merry-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.5rem, 8vw, 3.8rem);
+      color: var(--burgundy);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .final-personal-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.12rem, 3.2vw, 1.3rem);
+      line-height: 1.85;
+      color: var(--ink-dark);
+      margin-bottom: 22px;
+    }
+
+    /* Floating Hearts Overlay Container */
+    #floating-hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 115;
+      overflow: hidden;
+    }
+
+    .rising-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 1.5rem;
+      animation: riseHeart 4s ease-in forwards;
+      filter: drop-shadow(0 4px 10px rgba(143, 41, 51, 0.5));
+    }
+
+    @keyframes riseHeart {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.6) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-105dvh) scale(1.25) rotate(22deg);
+      }
+    }
+
+    /* ==========================================================================
+       11. FLOATING MUSIC PLAYER CONTROLLER
+       ========================================================================== */
+    .music-player-pill {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      right: 16px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 30, 23, 0.88);
+      border: 1px solid rgba(216, 184, 117, 0.45);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease, opacity 0.4s ease;
+    }
+
+    .music-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--champagne), #B89347);
+      color: var(--forest-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+
+    .equalizer-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      background: var(--forest-dark);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .music-player-pill.is-playing .eq-bar {
+      animation: eqDance 0.85s infinite ease-in-out;
+    }
+    .music-player-pill.is-playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .music-player-pill.is-playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .music-player-pill.is-playing .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+
+    @keyframes eqDance {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    .music-status-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--champagne-light);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .music-volume-slider {
+      width: 64px;
+      accent-color: var(--champagne);
+      cursor: pointer;
+    }
+
+    @media (max-width: 400px) {
+      .music-volume-slider {
+        width: 48px;
+      }
+    }
+
+    /* ==========================================================================
+       12. FOOTER
+       ========================================================================== */
+    footer {
+      background: var(--forest-dark);
+      border-top: 1px solid rgba(216, 184, 117, 0.2);
+      padding: 36px 20px 86px;
+      text-align: center;
+      color: rgba(247, 240, 227, 0.65);
+      font-size: 0.88rem;
+    }
+
+    footer .footer-script {
+      font-family: var(--font-script);
+      font-size: 1.8rem;
+      color: var(--champagne);
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
 </head>
+<body class="opening-locked">
 
-<body>
+  <!-- Local Audio File with Web Audio Music-Box Fallback -->
+  <audio id="bg-music" src="music/christmas.mp3" loop preload="auto"></audio>
 
-    <!-- MUSIC -->
+  <!-- Global Snowfall & Confetti Canvases -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="floating-hearts-layer" aria-hidden="true"></div>
 
-    <audio id="bgMusic" loop>
-        <source src="music/christmas.mp3" type="audio/mpeg">
-    </audio>
+  <!-- Twinkling Fairy Lights Garland -->
+  <div class="fairy-lights-bar" aria-hidden="true">
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span>
+  </div>
 
-    <button id="musicBtn" class="music-btn">
-        ♫
-    </button>
+  <!-- ========================================================================
+       OPENING SCREEN (FULLSCREEN 3D GIFT BOX)
+       ======================================================================== -->
+  <div id="opening-screen" role="dialog" aria-modal="true" aria-labelledby="opening-heading">
+    <div class="opening-inner">
+      <div class="opening-eyebrow">A Special Christmas Surprise</div>
 
-    <!-- SNOW -->
+      <h1 id="opening-heading" class="opening-title">
+        Christmas With You
+        <span>A Christmas Love Story</span>
+      </h1>
 
-    <div id="snowContainer"></div>
+      <p class="opening-desc">
+        Before the clock strikes midnight under the winter stars, I prepared a little digital keepsake wrapped with all my love just for you.
+      </p>
 
-    <!-- OPENING -->
+      <!-- CSS 3D Floating Gift Box -->
+      <div id="opening-gift-stage" class="gift-stage" role="button" tabindex="0" aria-label="Open your Christmas gift box">
+        <div class="gift-glow-aura"></div>
+        <div class="gift-3d-cube">
+          <div class="cube-inner-glow"></div>
+          <div class="cube-face face-front"></div>
+          <div class="cube-face face-back"></div>
+          <div class="cube-face face-right"></div>
+          <div class="cube-face face-left"></div>
+          <div class="cube-face face-bottom"></div>
 
-    <section id="opening" class="opening">
-
-        <div class="opening-glow"></div>
-
-        <div class="opening-content">
-
-            <div class="top-star">✦</div>
-
-            <p class="eyebrow">A SPECIAL CHRISTMAS SURPRISE</p>
-
-            <h1>
-                Christmas<br>
-                <span>With You</span>
-            </h1>
-
-            <p class="opening-description">
-                This Christmas, I have something special
-                prepared just for you.
-            </p>
-
-            <div class="gift-box" id="giftBox">
-                <div class="gift-lid"></div>
-                <div class="gift-bow"></div>
-                <div class="gift-body"></div>
-                <div class="gift-ribbon"></div>
+          <div class="gift-3d-lid">
+            <div class="lid-face lid-front"></div>
+            <div class="lid-face lid-back"></div>
+            <div class="lid-face lid-right"></div>
+            <div class="lid-face lid-left"></div>
+            <div class="lid-top"></div>
+            <div class="gift-bow">
+              <span class="bow-loop left"></span>
+              <span class="bow-loop right"></span>
+              <span class="bow-knot"></span>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <p class="gift-hint">
-                A little gift, made with love.
-            </p>
+      <button id="open-gift-btn" type="button" class="btn-gold-primary">
+        <span>Open Your Gift</span>
+        <span aria-hidden="true">✨</span>
+      </button>
+    </div>
+  </div>
 
-            <button id="openBtn" class="gold-btn">
-                OPEN YOUR GIFT <span>♡</span>
-            </button>
+  <!-- ========================================================================
+       MAIN ROMANTIC CHRISTMAS WEBSITE
+       ======================================================================== -->
+  <main id="main-content">
 
-            <p class="bottom-note">
-                MADE WITH LOVE, JUST FOR YOU
-            </p>
+    <!-- 1. CHRISTMAS HERO SECTION -->
+    <section id="hero" aria-label="Christmas Hero">
+      <!-- Illustrated Snowy Christmas Night & Glowing Tree Scenery -->
+      <div class="hero-scenery" aria-hidden="true">
+        <div class="hero-moon"></div>
+        <svg class="hero-tree-backdrop" viewBox="0 0 500 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Warm Golden Tree Aura -->
+          <circle cx="250" cy="290" r="210" fill="url(#treeGlow)" />
+          <!-- Tree Layers -->
+          <polygon points="250,65 165,205 335,205" fill="#173326" />
+          <polygon points="250,145 130,315 370,315" fill="#132B20" />
+          <polygon points="250,235 95,445 405,445" fill="#0F241B" />
+          <!-- Trunk -->
+          <rect x="228" y="445" width="44" height="65" rx="6" fill="#3B2318" />
+          <!-- Glowing Star Topper -->
+          <g class="tree-star-glow">
+            <polygon points="250,24 258,47 282,47 263,61 270,84 250,70 230,84 237,61 218,47 242,47" fill="#F3DFB1" />
+          </g>
+          <!-- Ornaments & Fairy Lights -->
+          <circle cx="220" cy="175" r="7" fill="#D8B875" />
+          <circle cx="282" cy="185" r="6" fill="#B23542" />
+          <circle cx="195" cy="275" r="8" fill="#B23542" />
+          <circle cx="255" cy="260" r="7" fill="#F3DFB1" />
+          <circle cx="310" cy="290" r="8" fill="#D8B875" />
+          <circle cx="165" cy="390" r="9" fill="#D8B875" />
+          <circle cx="235" cy="375" r="8" fill="#B23542" />
+          <circle cx="295" cy="405" r="9" fill="#F3DFB1" />
+          <circle cx="345" cy="385" r="7" fill="#B23542" />
+          <defs>
+            <radialGradient id="treeGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(250 290) rotate(90) scale(210)">
+              <stop stop-color="#D8B875" stop-opacity="0.45" />
+              <stop offset="1" stop-color="#14251D" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
 
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>❄</span>
+          <span>December 25 • Forever &amp; Always</span>
+          <span>❄</span>
         </div>
 
+        <h2 class="hero-title">
+          All I Want For Christmas <em>Is You.</em>
+        </h2>
+
+        <p class="hero-subtitle">
+          Amidst the soft glow of golden fairy lights and the quiet magic of falling winter snow, every heartbeat reminds me that the greatest gift I could ever receive is already right here with me.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#love-letter" class="btn-gold-primary">
+            <span>Read Your Love Letter</span>
+            <span aria-hidden="true">💌</span>
+          </a>
+          <a href="#memories" class="btn-outline-champagne">
+            <span>Our Memories</span>
+          </a>
+        </div>
+      </div>
     </section>
 
+    <!-- 2. CHRISTMAS LOVE LETTER SECTION -->
+    <section id="love-letter" aria-labelledby="letter-title">
+      <div class="section-container">
+        <div class="letter-paper reveal-on-scroll" id="letter-card">
+          <!-- Embossed Burgundy Wax Seal -->
+          <div class="wax-seal" aria-hidden="true">♥</div>
 
-    <!-- MAIN WEBSITE -->
+          <div class="letter-ornament-top" aria-hidden="true">
+            ✦ &nbsp; ❄ &nbsp; ✦
+          </div>
 
-    <main id="mainContent" class="hidden">
+          <h2 id="letter-title" class="letter-heading">A Letter For You</h2>
+          <p class="letter-date">Written With Love • Christmas Eve</p>
 
-        <!-- HERO -->
+          <!-- Typewriter Text Area -->
+          <div class="letter-body" aria-live="polite">
+            <span id="typed-letter-text"></span><span id="typing-cursor" class="typing-cursor"></span>
+          </div>
 
-        <section class="hero">
+          <!-- Handwritten Signature -->
+          <div id="letter-signature-wrap" class="letter-signature-wrap">
+            <p class="letter-closing">Forever &amp; always yours,</p>
+            <p class="letter-signature" id="sender-signature">Your Loving Partner ♥</p>
+          </div>
 
-            <div class="hero-overlay"></div>
+          <div class="letter-controls">
+            <button type="button" id="skip-typing-btn" class="btn-skip-typing">
+              Reveal Full Letter
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="hero-content">
+    <!-- 3. OUR LITTLE MEMORIES (SCRAPBOOK POLAROID GALLERY) -->
+    <section id="memories" aria-labelledby="memories-title">
+      <div class="section-container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-script-tag">Captured Moments</span>
+          <h2 id="memories-title" class="section-heading">Our Little Memories</h2>
+          <p class="section-subtext">
+            Four snapshots of laughter, warmth, and the quiet magic we share. Tap any photo to open it up close.
+          </p>
+          <div class="gold-divider" aria-hidden="true">
+            <span></span>❖<span></span>
+          </div>
+        </div>
 
-                <p class="eyebrow">DECEMBER 25 · A LITTLE MAGIC</p>
+        <div class="polaroid-grid">
+          <!-- Photo 1 -->
+          <article class="polaroid-card reveal-on-scroll" data-memory-index="0" role="button" tabindex="0" aria-label="Open memory: Where Our Story Glowed">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <img
+                src="images/photo1.jpg"
+                alt="Romantic Christmas memory 1"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x660/14251D/D8B875?text=Memory+I%0AOur+First+Sparkle';"
+              />
+              <span class="polaroid-zoom-hint">Tap to view ✨</span>
+            </div>
+            <div class="polaroid-caption-area">
+              <h3 class="polaroid-caption">Where Our Story Glowed</h3>
+              <p class="polaroid-subnote">The smile that stole my heart from day one.</p>
+            </div>
+          </article>
 
-                <h1>
-                    All I Want<br>
-                    <span>For Christmas Is You.</span>
-                </h1>
+          <!-- Photo 2 -->
+          <article class="polaroid-card reveal-on-scroll" data-memory-index="1" role="button" tabindex="0" aria-label="Open memory: Warm Hands, Warm Hearts">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <img
+                src="images/photo2.jpg"
+                alt="Romantic Christmas memory 2"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x660/8F2933/F7F0E3?text=Memory+II%0AWarm+Hands+%26+Hearts';"
+              />
+              <span class="polaroid-zoom-hint">Tap to view ✨</span>
+            </div>
+            <div class="polaroid-caption-area">
+              <h3 class="polaroid-caption">Warm Hands, Warm Hearts</h3>
+              <p class="polaroid-subnote">Every ordinary afternoon turns golden with you.</p>
+            </div>
+          </article>
 
-                <p>
-                    The world feels warmer when I spend
-                    every little moment with you.
-                </p>
+          <!-- Photo 3 -->
+          <article class="polaroid-card reveal-on-scroll" data-memory-index="2" role="button" tabindex="0" aria-label="Open memory: Laughter Under Winter Lights">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <img
+                src="images/photo3.jpg"
+                alt="Romantic Christmas memory 3"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x660/1A2F25/F3DFB1?text=Memory+III%0ALaughter+Under+Lights';"
+              />
+              <span class="polaroid-zoom-hint">Tap to view ✨</span>
+            </div>
+            <div class="polaroid-caption-area">
+              <h3 class="polaroid-caption">Laughter Under Winter Lights</h3>
+              <p class="polaroid-subnote">My favorite sound in the entire world is your laugh.</p>
+            </div>
+          </article>
 
-                <div class="hero-divider">✦ ❄ ✦</div>
+          <!-- Photo 4 -->
+          <article class="polaroid-card reveal-on-scroll" data-memory-index="3" role="button" tabindex="0" aria-label="Open memory: My Favorite Place To Be">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <img
+                src="images/photo4.jpg"
+                alt="Romantic Christmas memory 4"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x660/631920/D8B875?text=Memory+IV%0AMy+Favorite+Place';"
+              />
+              <span class="polaroid-zoom-hint">Tap to view ✨</span>
+            </div>
+            <div class="polaroid-caption-area">
+              <h3 class="polaroid-caption">My Favorite Place To Be</h3>
+              <p class="polaroid-subnote">Right beside you, this Christmas and every year after.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-                <a href="#letter" class="gold-btn">
-                    DISCOVER YOUR SURPRISE
-                </a>
+    <!-- 4. CHRISTMAS MINI GAME ("CATCH MY SNOWFLAKES") -->
+    <section id="mini-game" aria-labelledby="game-title">
+      <div class="section-container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-script-tag">A Little Winter Play</span>
+          <h2 id="game-title" class="section-heading">Catch My Snowflakes</h2>
+          <p class="section-subtext">
+            Tap or click 10 falling snowflakes within 30 seconds to unlock a sweet Christmas message!
+          </p>
+          <div class="gold-divider" aria-hidden="true">
+            <span></span>❄<span></span>
+          </div>
+        </div>
 
+        <div class="game-card reveal-on-scroll">
+          <div class="game-hud">
+            <div class="hud-stat">
+              <span>❄ Caught:</span>
+              <span id="game-score" class="hud-value">0 / 10</span>
+            </div>
+            <div class="hud-stat">
+              <span>⏳ Time:</span>
+              <span id="game-timer" class="hud-value">30s</span>
+            </div>
+          </div>
+
+          <div class="game-progress-track" aria-hidden="true">
+            <div id="game-progress-fill" class="game-progress-fill"></div>
+          </div>
+
+          <div id="game-arena" class="game-arena">
+            <!-- Start / Result Overlay inside Arena -->
+            <div id="game-overlay" class="game-overlay-panel">
+              <h3 id="game-overlay-title" class="game-overlay-title">Ready For Some Winter Magic?</h3>
+              <p id="game-overlay-msg" class="game-overlay-msg">
+                Catch 10 glowing snowflakes before the 30-second timer runs out. Each snowflake holds a tiny piece of my heart!
+              </p>
+              <button type="button" id="start-game-btn" class="btn-gold-primary">
+                <span>Start Catching</span>
+                <span aria-hidden="true">❄️</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CHRISTMAS LOVE QUIZ -->
+    <section id="love-quiz" aria-labelledby="quiz-title">
+      <div class="section-container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-script-tag">How Well Do You Know My Heart?</span>
+          <h2 id="quiz-title" class="section-heading">Christmas Love Quiz</h2>
+          <p class="section-subtext">
+            A little romantic quiz about us, my wishes, and what makes every day magical.
+          </p>
+          <div class="gold-divider" aria-hidden="true">
+            <span></span>♥<span></span>
+          </div>
+        </div>
+
+        <div class="quiz-card reveal-on-scroll" id="quiz-container">
+          <!-- Active Question View -->
+          <div id="quiz-question-view">
+            <div class="quiz-top-meta">
+              <span id="quiz-progress-label">Question 1 of 4</span>
+              <span id="quiz-score-label">Love Score: 0</span>
             </div>
 
-            <div class="hero-bottom">
-                <span>SCROLL TO EXPLORE</span>
-                <div class="scroll-line"></div>
+            <div class="quiz-progress-bar" aria-hidden="true">
+              <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
             </div>
 
-        </section>
+            <h3 id="quiz-question-text" class="quiz-question-text"></h3>
 
+            <div id="quiz-options-list" class="quiz-options-list"></div>
 
-        <!-- INTRO -->
+            <div id="quiz-feedback-box" class="quiz-feedback-box" role="status"></div>
 
-        <section class="intro section">
+            <div class="quiz-next-wrap">
+              <button type="button" id="quiz-next-btn" class="btn-gold-primary" style="display: none;">
+                <span>Next Question</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
 
-            <p class="eyebrow">A SEASON OF LOVE</p>
-
-            <h2>
-                December is beautiful,<br>
-                <em>but you're my favorite part.</em>
-            </h2>
-
-            <p class="intro-text">
-                There are a thousand beautiful things
-                about Christmas. The lights, the music,
-                the snow, and the warm feeling of being home.
-
-                But somehow, everything feels more magical
-                when you're in my story.
+          <!-- Quiz Final Result View -->
+          <div id="quiz-result-view" class="quiz-result-panel" style="display: none;">
+            <div id="quiz-final-badge" class="quiz-score-badge">Love Score: 4 / 4</div>
+            <h3 id="quiz-final-title" class="section-heading" style="font-size: clamp(1.8rem, 5vw, 2.5rem);">
+              You Know My Heart By Heart!
+            </h3>
+            <p id="quiz-final-message" class="section-subtext" style="margin-bottom: 26px; color: var(--cream);">
             </p>
-
-            <div class="ornament">❦</div>
-
-        </section>
-
-
-        <!-- LOVE LETTER -->
-
-        <section id="letter" class="letter-section section">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">A LETTER FOR YOU</p>
-
-                <h2>Dear <span>My Favorite Person,</span></h2>
-
-            </div>
-
-            <div class="letter-card">
-
-                <div class="letter-top">
-                    <span>25 DECEMBER</span>
-                    <span>♡</span>
-                </div>
-
-                <div class="letter-content">
-
-                    <p id="typingText"></p>
-
-                    <span class="cursor">|</span>
-
-                    <div class="letter-signature">
-                        With all my love,<br>
-                        <span>Your Favorite Person ♡</span>
-                    </div>
-
-                </div>
-
-                <div class="letter-decoration">❄</div>
-
-            </div>
-
-        </section>
-
-
-        <!-- MEMORIES -->
-
-        <section class="memories-section section">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
-
-                <h2>Our Little <span>Memories</span></h2>
-
-                <p>
-                    Every picture holds a little piece
-                    of happiness that I never want to forget.
-                </p>
-
-            </div>
-
-            <div class="gallery">
-
-                <div class="photo-card">
-                    <img src="images/photo1.jpg" alt="Our memory one">
-                    <span>My favorite moment ♡</span>
-                </div>
-
-                <div class="photo-card">
-                    <img src="images/photo2.jpg" alt="Our memory two">
-                    <span>Beautiful days together</span>
-                </div>
-
-                <div class="photo-card">
-                    <img src="images/photo3.jpg" alt="Our memory three">
-                    <span>My happy place</span>
-                </div>
-
-                <div class="photo-card">
-                    <img src="images/photo4.jpg" alt="Our memory four">
-                    <span>Forever in my heart</span>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- MINI GAME -->
-
-        <section class="game-section section">
-
-            <p class="eyebrow">A LITTLE CHRISTMAS GAME</p>
-
-            <h2>Catch My <span>Snowflakes!</span></h2>
-
-            <p class="game-description">
-                Catch 10 falling snowflakes to unlock
-                another little surprise.
-            </p>
-
-            <div class="game-info">
-                <span>CAUGHT: <b id="score">0</b> / 10</span>
-                <span>TIME: <b id="timer">30</b>s</span>
-            </div>
-
-            <div id="gameArea" class="game-area">
-
-                <div class="game-start" id="gameStart">
-                    <div>❄</div>
-                    <p>Ready for a little challenge?</p>
-                    <button id="startGame" class="gold-btn">
-                        START GAME
-                    </button>
-                </div>
-
-            </div>
-
-            <p id="gameMessage" class="game-message"></p>
-
-        </section>
-
-
-        <!-- QUIZ -->
-
-        <section class="quiz-section section">
-
-            <p class="eyebrow">HOW WELL DO YOU KNOW US?</p>
-
-            <h2>A Little <span>Love Quiz</span></h2>
-
-            <div class="quiz-card">
-
-                <p class="quiz-number">QUESTION 01</p>
-
-                <h3 id="question">
-                    What's the most beautiful thing
-                    about my Christmas?
-                </h3>
-
-                <div id="answers" class="answers">
-
-                    <button class="answer-btn" data-answer="0">
-                        The Christmas lights ✨
-                    </button>
-
-                    <button class="answer-btn" data-answer="1">
-                        The presents 🎁
-                    </button>
-
-                    <button class="answer-btn" data-answer="2">
-                        Having you in my life ❤️
-                    </button>
-
-                </div>
-
-                <p id="quizResult"></p>
-
-                <button id="nextQuestion" class="gold-btn hidden">
-                    NEXT QUESTION →
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- FINAL GIFT -->
-
-        <section class="final-section section">
-
-            <p class="eyebrow">ONE LAST SURPRISE</p>
-
-            <h2>
-                Something Special<br>
-                <em>Just For You.</em>
-            </h2>
-
-            <p>
-                You've reached the end of this little
-                Christmas journey. But I still have
-                one more gift for you.
-            </p>
-
-            <div id="finalGift" class="final-gift">
-                <div class="final-gift-box">🎁</div>
-
-                <button id="finalGiftBtn" class="gold-btn">
-                    UNWRAP YOUR GIFT ♡
-                </button>
-            </div>
-
-            <div id="finalMessage" class="final-message hidden">
-
-                <div class="big-heart">❤️</div>
-
-                <h2>Merry Christmas, My Love!</h2>
-
-                <p>
-                    If I could make one wish this Christmas,
-                    it would be to keep making beautiful
-                    memories with you.
-
-                    Thank you for being part of my world.
-
-                    You are, and always will be,
-                    my favorite Christmas gift.
-                </p>
-
-                <div class="final-signature">
-                    Forever yours ♡
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- FOOTER -->
-
-        <footer>
-
-            <div class="footer-star">✦</div>
-
-            <h2>Christmas With You</h2>
-
-            <p>Made with love, wrapped in happiness.</p>
-
-            <span>© 2026 · A LITTLE LOVE STORY</span>
-
-        </footer>
-
-    </main>
-
-    <script src="script.js"></script>
-
+            <button type="button" id="quiz-restart-btn" class="btn-outline-champagne">
+              Play Quiz Again ↺
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FINAL CHRISTMAS GIFT SECTION -->
+    <section id="final-gift" aria-labelledby="final-gift-title">
+      <div class="section-container">
+        <div class="section-header reveal-on-scroll" style="margin-bottom: 24px;">
+          <span class="section-script-tag">One Last Surprise</span>
+          <h2 id="final-gift-title" class="section-heading">Something Special Just For You.</h2>
+          <p class="section-subtext">
+            Tap the golden gift box below to unwrap my final Christmas wish for you.
+          </p>
+        </div>
+
+        <!-- Interactive Gift Box Button -->
+        <button type="button" id="final-gift-btn" class="final-gift-box-btn reveal-on-scroll" aria-label="Unwrap your final Christmas gift">
+          <svg class="final-gift-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft Radial Glow -->
+            <circle cx="80" cy="88" r="66" fill="url(#finalBoxAura)" />
+            <!-- Box Body -->
+            <rect x="34" y="72" width="92" height="68" rx="10" fill="url(#burgundyGrad)" stroke="#D8B875" stroke-width="2" />
+            <!-- Vertical Gold Ribbon -->
+            <rect x="71" y="72" width="18" height="68" fill="url(#goldRibbonGrad)" />
+            <!-- Lid Group (Animates Open) -->
+            <g class="final-gift-lid-svg">
+              <rect x="28" y="54" width="104" height="20" rx="7" fill="url(#burgundyLidGrad)" stroke="#F3DFB1" stroke-width="2" />
+              <rect x="71" y="54" width="18" height="20" fill="url(#goldRibbonGrad)" />
+              <!-- Decorative Bow -->
+              <path d="M80 54C64 34 44 40 50 54C54 60 72 56 80 54Z" fill="#F3DFB1" stroke="#B89347" stroke-width="1.5" />
+              <path d="M80 54C96 34 116 40 110 54C106 60 88 56 80 54Z" fill="#F3DFB1" stroke="#B89347" stroke-width="1.5" />
+              <circle cx="80" cy="54" r="6" fill="#D8B875" />
+            </g>
+            <defs>
+              <radialGradient id="finalBoxAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 88) rotate(90) scale(66)">
+                <stop stop-color="#D8B875" stop-opacity="0.45" />
+                <stop offset="1" stop-color="#14251D" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="burgundyGrad" x1="34" y1="72" x2="126" y2="140" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#A8323E" />
+                <stop offset="1" stop-color="#631920" />
+              </linearGradient>
+              <linearGradient id="burgundyLidGrad" x1="28" y1="54" x2="132" y2="74" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#BD3B48" />
+                <stop offset="1" stop-color="#781E27" />
+              </linearGradient>
+              <linearGradient id="goldRibbonGrad" x1="71" y1="54" x2="89" y2="140" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F3DFB1" />
+                <stop offset="0.5" stop-color="#D8B875" />
+                <stop offset="1" stop-color="#B08A3E" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span id="final-tap-label" class="final-tap-label">Tap To Open 🎁</span>
+        </button>
+
+        <!-- Revealed Final Romantic Card -->
+        <div id="final-message-card" class="final-message-card" role="region" aria-live="polite">
+          <div class="heartbeat-icon" aria-hidden="true">♥</div>
+          <h3 class="final-merry-title">Merry Christmas, My Love!</h3>
+          <p class="final-personal-text">
+            If I could wrap up all the warmth of a thousand winter fireplaces, the sparkle of every star in the December sky, and every ounce of gratitude in my heart, it still wouldn't be enough to show how much you mean to me.
+            <br /><br />
+            Thank you for being my comfort, my joy, my best friend, and the greatest blessing of my year. Here is to many more snowy nights, warm embraces, and a lifetime of Christmases spent hand in hand. I love you endlessly!
+          </p>
+          <button type="button" id="replay-celebration-btn" class="btn-gold-primary">
+            <span>Send More Love &amp; Sparkles</span>
+            <span aria-hidden="true">💖</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       LIGHTBOX MODAL FOR SCRAPBOOK MEMORIES
+       ======================================================================== -->
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <button type="button" id="lightbox-close-btn" class="lightbox-close" aria-label="Close photo preview">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="Enlarged romantic memory" />
+      </div>
+      <div class="lightbox-text">
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <p id="lightbox-desc" class="lightbox-desc"></p>
+      </div>
+      <div class="lightbox-nav">
+        <button type="button" id="lightbox-prev-btn" class="lightbox-btn">← Previous</button>
+        <button type="button" id="lightbox-next-btn" class="lightbox-btn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING MUSIC PLAYER CONTROLLER
+       ======================================================================== -->
+  <aside id="music-player-pill" class="music-player-pill" aria-label="Christmas Music Controls">
+    <button type="button" id="music-toggle-btn" class="music-toggle-btn" aria-label="Play or pause Christmas music">
+      <span class="equalizer-bars" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </span>
+    </button>
+    <span id="music-status-label" class="music-status-label">Music OFF</span>
+    <input
+      type="range"
+      id="music-volume-slider"
+      class="music-volume-slider"
+      min="0"
+      max="1"
+      step="0.05"
+      value="0.65"
+      aria-label="Music volume"
+    />
+  </aside>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-script">Christmas With You</span>
+    <p>Crafted with all my heart • A Digital Christmas Keepsake</p>
+  </footer>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT (ALL INTERACTIVITY, AUDIO, GAME, QUIZ & ANIMATIONS)
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ======================================================================
+         CUSTOMIZABLE CONTENT CONFIG (EASY TO EDIT!)
+         ====================================================================== */
+      const CONFIG = {
+        partnerName: 'My Love',
+        senderName: 'Your Loving Partner ♥',
+        loveLetterText:
+          `My Dearest ${'My Love'},\n\n` +
+          `As the year gently comes to a close and the world lights up for Christmas, I find myself thinking about how lucky I am to walk through life beside you. Before you, December was just another chilly month on the calendar. With you, every quiet evening feels warm, every shared laugh feels magical, and every ordinary moment becomes a memory I want to treasure forever.\n\n` +
+          `Thank you for your kindness that softens my hardest days, for your patience, and for loving me in ways I never knew my heart needed. You are not just my favorite Christmas gift—you are my home, my safe place, and my greatest adventure.\n\n` +
+          `No matter how many seasons pass or how many Christmases we celebrate together, my wish will always stay the exact same: to hold your hand, keep you smiling, and love you deeper with every passing year.`,
+        memories: [
+          {
+            src: 'images/photo1.jpg',
+            fallback: 'https://placehold.co/800x880/14251D/D8B875?text=Memory+I%0AWhere+Our+Story+Glowed',
+            title: 'Where Our Story Glowed',
+            desc: 'Looking back at where we started, I still get the same butterflies every time you smile at me.'
+          },
+          {
+            src: 'images/photo2.jpg',
+            fallback: 'https://placehold.co/800x880/8F2933/F7F0E3?text=Memory+II%0AWarm+Hands,+Warm+Hearts',
+            title: 'Warm Hands, Warm Hearts',
+            desc: 'Even on the coldest days, holding your hand makes me feel like I am standing in warm golden sunlight.'
+          },
+          {
+            src: 'images/photo3.jpg',
+            fallback: 'https://placehold.co/800x880/1A2F25/F3DFB1?text=Memory+III%0ALaughter+Under+Winter+Lights',
+            title: 'Laughter Under Winter Lights',
+            desc: 'Out of all the holiday lights in the city, nothing shines brighter than the joy in your eyes.'
+          },
+          {
+            src: 'images/photo4.jpg',
+            fallback: 'https://placehold.co/800x880/631920/D8B875?text=Memory+IV%0AMy+Favorite+Place+To+Be',
+            title: 'My Favorite Place To Be',
+            desc: 'It never matters where we go—as long as I am right next to you, I am already home.'
+          }
+        ],
+        quizQuestions: [
+          {
+            question: "What's the most beautiful thing about my Christmas?",
+            options: [
+              'Having you right beside me and seeing your smile',
+              'Opening piles of shiny wrapped boxes',
+              'Drinking hot chocolate all day alone'
+            ],
+            correctIndex: 0,
+            correctFeedback: 'Yes! No tree or ornament could ever outshine having you by my side. ♥',
+            gentleFeedback: 'Hehe, those are nice, but nothing compares to having you right beside me! ♥'
+          },
+          {
+            question: "What's my biggest Christmas wish this year?",
+            options: [
+              'A brand new winter wardrobe',
+              'Many more years of happiness, health, and Christmases with you',
+              'Snow falling every single day in July'
+            ],
+            correctIndex: 1,
+            correctFeedback: 'You read my mind! Every wish I make begins and ends with us. ✨',
+            gentleFeedback: 'Close, sweetheart—my truest wish is always more Christmases together with you! ✨'
+          },
+          {
+            question: 'What makes every single day feel so special to me?',
+            options: [
+              'Your voice, your kindness, and the love we share',
+              'Checking off things on my to-do list',
+              'Watching holiday movies on mute'
+            ],
+            correctIndex: 0,
+            correctFeedback: 'Spot on! You turn even the simplest Tuesday into my favorite day. 💖',
+            gentleFeedback: 'Actually, it is your voice, your kindness, and the love we share every single day! 💖'
+          },
+          {
+            question: 'If we could spend Christmas night anywhere in the world, what matters most?',
+            options: [
+              'Finding the biggest shopping mall',
+              'Being wrapped in a warm hug together under the stars',
+              'Staying awake counting snowflakes'
+            ],
+            correctIndex: 1,
+            correctFeedback: '100% yes! Anywhere in the world is paradise when I am holding you. 🎄',
+            gentleFeedback: 'Anywhere is magical as long as I am wrapped in a warm hug with you! 🎄'
+          }
+        ]
+      };
+
+      /* ======================================================================
+         1. DUAL CHRISTMAS AUDIO ENGINE (LOCAL MP3 + WEB AUDIO MUSIC BOX FALLBACK)
+         ====================================================================== */
+      const bgMusic = document.getElementById('bg-music');
+      const musicPill = document.getElementById('music-player-pill');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const musicStatusLabel = document.getElementById('music-status-label');
+      const musicVolumeSlider = document.getElementById('music-volume-slider');
+
+      let isMusicPlaying = false;
+      let useSynthFallback = false;
+      let audioCtx = null;
+      let synthInterval = null;
+      let synthNoteIndex = 0;
+
+      // Gentle romantic Christmas melody notes (frequencies in Hz: "We Wish You a Merry Christmas" & "Silent Night" motif)
+      const MUSIC_BOX_MELODY = [
+        { freq: 392.00, dur: 0.45 }, // G4
+        { freq: 523.25, dur: 0.45 }, // C5
+        { freq: 523.25, dur: 0.25 }, // C5
+        { freq: 587.33, dur: 0.25 }, // D5
+        { freq: 523.25, dur: 0.25 }, // C5
+        { freq: 493.88, dur: 0.25 }, // B4
+        { freq: 440.00, dur: 0.45 }, // A4
+        { freq: 440.00, dur: 0.45 }, // A4
+        { freq: 440.00, dur: 0.45 }, // A4
+        { freq: 587.33, dur: 0.45 }, // D5
+        { freq: 587.33, dur: 0.25 }, // D5
+        { freq: 659.25, dur: 0.25 }, // E5
+        { freq: 587.33, dur: 0.25 }, // D5
+        { freq: 523.25, dur: 0.25 }, // C5
+        { freq: 493.88, dur: 0.45 }, // B4
+        { freq: 392.00, dur: 0.45 }, // G4
+        { freq: 392.00, dur: 0.45 }, // G4
+        { freq: 659.25, dur: 0.45 }, // E5
+        { freq: 659.25, dur: 0.25 }, // E5
+        { freq: 698.46, dur: 0.25 }, // F5
+        { freq: 659.25, dur: 0.25 }, // E5
+        { freq: 587.33, dur: 0.25 }, // D5
+        { freq: 523.25, dur: 0.45 }, // C5
+        { freq: 440.00, dur: 0.45 }, // A4
+        { freq: 392.00, dur: 0.25 }, // G4
+        { freq: 392.00, dur: 0.25 }, // G4
+        { freq: 440.00, dur: 0.45 }, // A4
+        { freq: 587.33, dur: 0.45 }, // D5
+        { freq: 493.88, dur: 0.45 }, // B4
+        { freq: 523.25, dur: 0.90 }  // C5
+      ];
+
+      function playMusicBoxNote(freq, duration) {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const now = audioCtx.currentTime;
+          const vol = parseFloat(musicVolumeSlider.value) * 0.22;
+          if (vol <= 0.001) return;
+
+          const osc = audioCtx.createOscillator();
+          const overtone = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(freq * 2, now);
+
+          const overtoneGain = audioCtx.createGain();
+          overtoneGain.gain.setValueAtTime(0.18, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.65);
+
+          osc.connect(gain);
+          overtone.connect(overtoneGain);
+          overtoneGain.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + duration + 0.7);
+          overtone.stop(now + duration + 0.7);
+        } catch (err) {
+          // Ignore audio context restrictions gracefully
+        }
+      }
+
+      function startSynthFallback() {
+        if (synthInterval) clearInterval(synthInterval);
+        synthInterval = setInterval(() => {
+          if (!isMusicPlaying) return;
+          const note = MUSIC_BOX_MELODY[synthNoteIndex % MUSIC_BOX_MELODY.length];
+          playMusicBoxNote(note.freq, note.dur);
+          synthNoteIndex++;
+        }, 480);
+      }
+
+      function stopSynthFallback() {
+        if (synthInterval) {
+          clearInterval(synthInterval);
+          synthInterval = null;
+        }
+      }
+
+      function updateMusicUI(playing) {
+        isMusicPlaying = playing;
+        if (playing) {
+          musicPill.classList.add('is-playing');
+          musicStatusLabel.textContent = 'Music ON';
+        } else {
+          musicPill.classList.remove('is-playing');
+          musicStatusLabel.textContent = 'Music OFF';
+        }
+      }
+
+      function startChristmasMusic() {
+        const vol = parseFloat(musicVolumeSlider.value);
+        if (bgMusic) {
+          bgMusic.volume = vol;
+        }
+
+        if (!useSynthFallback && bgMusic) {
+          const playPromise = bgMusic.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                updateMusicUI(true);
+              })
+              .catch(() => {
+                // Fallback to built-in Web Audio Christmas Music Box if MP3 is missing or blocked
+                useSynthFallback = true;
+                updateMusicUI(true);
+                startSynthFallback();
+              });
+          } else {
+            updateMusicUI(true);
+          }
+        } else {
+          updateMusicUI(true);
+          startSynthFallback();
+        }
+      }
+
+      function pauseChristmasMusic() {
+        if (bgMusic && !bgMusic.paused) {
+          bgMusic.pause();
+        }
+        stopSynthFallback();
+        updateMusicUI(false);
+      }
+
+      if (bgMusic) {
+        bgMusic.addEventListener('error', () => {
+          useSynthFallback = true;
+          if (isMusicPlaying) {
+            startSynthFallback();
+          }
+        });
+      }
+
+      musicToggleBtn.addEventListener('click', () => {
+        if (isMusicPlaying) {
+          pauseChristmasMusic();
+        } else {
+          startChristmasMusic();
+        }
+      });
+
+      musicVolumeSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (bgMusic) {
+          bgMusic.volume = val;
+        }
+      });
+
+      /* ======================================================================
+         2. FALLING SNOW CANVAS & CONFETTI CANVASES (MOBILE-OPTIMIZED)
+         ====================================================================== */
+      const snowCanvas = document.getElementById('snow-canvas');
+      const snowCtx = snowCanvas.getContext('2d');
+      let snowParticles = [];
+
+      function resizeCanvases() {
+        snowCanvas.width = window.innerWidth;
+        snowCanvas.height = window.innerHeight;
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+
+      function initSnow() {
+        const isMobile = window.innerWidth < 640;
+        const count = isMobile ? 42 : 75;
+        snowParticles = [];
+        for (let i = 0; i < count; i++) {
+          snowParticles.push({
+            x: Math.random() * snowCanvas.width,
+            y: Math.random() * snowCanvas.height,
+            radius: Math.random() * 2.8 + 1.1,
+            speedY: Math.random() * 0.85 + 0.35,
+            speedX: (Math.random() - 0.5) * 0.45,
+            opacity: Math.random() * 0.55 + 0.3,
+            wobble: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function animateSnow() {
+        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        for (let i = 0; i < snowParticles.length; i++) {
+          const p = snowParticles[i];
+          p.wobble += 0.015;
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.wobble) * 0.25;
+
+          if (p.y > snowCanvas.height + 6) {
+            p.y = -6;
+            p.x = Math.random() * snowCanvas.width;
+          }
+          if (p.x > snowCanvas.width + 6) p.x = -6;
+          if (p.x < -6) p.x = snowCanvas.width + 6;
+
+          snowCtx.beginPath();
+          snowCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          snowCtx.fillStyle = `rgba(255, 250, 240, ${p.opacity})`;
+          snowCtx.fill();
+        }
+        requestAnimationFrame(animateSnow);
+      }
+
+      /* Confetti Explosion System */
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiAnimating = false;
+
+      function launchConfetti(count = 95) {
+        const colors = ['#D8B875', '#F3DFB1', '#8F2933', '#C9404E', '#F7F0E3'];
+        for (let i = 0; i < count; i++) {
+          confettiPieces.push({
+            x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+            y: confettiCanvas.height * 0.45,
+            w: Math.random() * 9 + 5,
+            h: Math.random() * 5 + 4,
+            vx: (Math.random() - 0.5) * 12,
+            vy: Math.random() * -11 - 4,
+            gravity: 0.26,
+            rotation: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 10,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1
+          });
+        }
+        if (!confettiAnimating) {
+          confettiAnimating = true;
+          animateConfetti();
+        }
+      }
+
+      function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        for (let i = confettiPieces.length - 1; i >= 0; i--) {
+          const c = confettiPieces[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vy += c.gravity;
+          c.vx *= 0.99;
+          c.rotation += c.rotSpeed;
+          c.alpha -= 0.009;
+
+          if (c.alpha <= 0 || c.y > confettiCanvas.height + 20) {
+            confettiPieces.splice(i, 1);
+            continue;
+          }
+
+          confettiCtx.save();
+          confettiCtx.translate(c.x, c.y);
+          confettiCtx.rotate((c.rotation * Math.PI) / 180);
+          confettiCtx.globalAlpha = Math.max(0, c.alpha);
+          confettiCtx.fillStyle = c.color;
+          confettiCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          confettiCtx.restore();
+        }
+
+        if (confettiPieces.length > 0) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          confettiAnimating = false;
+        }
+      }
+
+      resizeCanvases();
+      initSnow();
+      animateSnow();
+      window.addEventListener('resize', () => {
+        resizeCanvases();
+        initSnow();
+      });
+
+      /* ======================================================================
+         3. OPENING SCREEN INTERACTION
+         ====================================================================== */
+      const openingScreen = document.getElementById('opening-screen');
+      const openingGiftStage = document.getElementById('opening-gift-stage');
+      const openGiftBtn = document.getElementById('open-gift-btn');
+      const mainContent = document.getElementById('main-content');
+      let isOpeningTriggered = false;
+
+      function triggerOpenGift() {
+        if (isOpeningTriggered) return;
+        isOpeningTriggered = true;
+
+        // 1. Animate 3D Gift Lid & Golden Glow
+        openingGiftStage.classList.add('is-opening');
+        openGiftBtn.disabled = true;
+
+        // 2. Launch Confetti Burst
+        launchConfetti(110);
+
+        // 3. Start Christmas Music
+        startChristmasMusic();
+
+        // 4. Transition smoothly to Main Website
+        setTimeout(() => {
+          openingScreen.classList.add('opening-fade-out');
+          document.body.classList.remove('opening-locked');
+          mainContent.classList.add('is-revealed');
+        }, 780);
+      }
+
+      openGiftBtn.addEventListener('click', triggerOpenGift);
+      openingGiftStage.addEventListener('click', triggerOpenGift);
+      openingGiftStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerOpenGift();
+        }
+      });
+
+      /* ======================================================================
+         4. SCROLL REVEAL & LOVE LETTER TYPEWRITER ANIMATION
+         ====================================================================== */
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      const letterCard = document.getElementById('letter-card');
+      const typedLetterEl = document.getElementById('typed-letter-text');
+      const typingCursorEl = document.getElementById('typing-cursor');
+      const signatureWrap = document.getElementById('letter-signature-wrap');
+      const senderSigEl = document.getElementById('sender-signature');
+      const skipTypingBtn = document.getElementById('skip-typing-btn');
+
+      if (senderSigEl) {
+        senderSigEl.textContent = CONFIG.senderName;
+      }
+
+      let typingStarted = false;
+      let typingFinished = false;
+      let typingTimer = null;
+      let charIdx = 0;
+
+      function finishLetterTyping() {
+        if (typingFinished) return;
+        typingFinished = true;
+        if (typingTimer) clearTimeout(typingTimer);
+        typedLetterEl.textContent = CONFIG.loveLetterText;
+        typingCursorEl.classList.add('is-done');
+        signatureWrap.classList.add('is-shown');
+        if (skipTypingBtn) {
+          skipTypingBtn.style.display = 'none';
+        }
+      }
+
+      function startLetterTyping() {
+        if (typingStarted || typingFinished) return;
+        typingStarted = true;
+
+        function typeNextChar() {
+          if (typingFinished) return;
+          if (charIdx < CONFIG.loveLetterText.length) {
+            typedLetterEl.textContent += CONFIG.loveLetterText.charAt(charIdx);
+            charIdx++;
+            const currentChar = CONFIG.loveLetterText.charAt(charIdx - 1);
+            const delay = currentChar === '.' || currentChar === '\n' ? 95 : 22;
+            typingTimer = setTimeout(typeNextChar, delay);
+          } else {
+            finishLetterTyping();
+          }
+        }
+        typeNextChar();
+      }
+
+      skipTypingBtn.addEventListener('click', finishLetterTyping);
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              if (entry.target === letterCard) {
+                startLetterTyping();
+              }
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+
+      revealEls.forEach((el) => sectionObserver.observe(el));
+
+      /* ======================================================================
+         5. SCRAPBOOK POLAROID GALLERY & FULLSCREEN LIGHTBOX
+         ====================================================================== */
+      const polaroidCards = document.querySelectorAll('.polaroid-card');
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxDesc = document.getElementById('lightbox-desc');
+      const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+      const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
+      const lightboxNextBtn = document.getElementById('lightbox-next-btn');
+
+      let currentMemoryIdx = 0;
+
+      function openLightbox(index) {
+        currentMemoryIdx = (index + CONFIG.memories.length) % CONFIG.memories.length;
+        const item = CONFIG.memories[currentMemoryIdx];
+        lightboxImg.onerror = () => {
+          lightboxImg.onerror = null;
+          lightboxImg.src = item.fallback;
+        };
+        lightboxImg.src = item.src;
+        lightboxTitle.textContent = item.title;
+        lightboxDesc.textContent = item.desc;
+        lightboxModal.classList.add('is-open');
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.remove('is-open');
+      }
+
+      polaroidCards.forEach((card) => {
+        const idx = parseInt(card.getAttribute('data-memory-index'), 10);
+        card.addEventListener('click', () => openLightbox(idx));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+      });
+
+      lightboxCloseBtn.addEventListener('click', closeLightbox);
+      lightboxPrevBtn.addEventListener('click', () => openLightbox(currentMemoryIdx - 1));
+      lightboxNextBtn.addEventListener('click', () => openLightbox(currentMemoryIdx + 1));
+
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightboxModal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(currentMemoryIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentMemoryIdx + 1);
+      });
+
+      /* ======================================================================
+         6. CHRISTMAS MINI GAME ("CATCH MY SNOWFLAKES")
+         ====================================================================== */
+      const gameArena = document.getElementById('game-arena');
+      const gameOverlay = document.getElementById('game-overlay');
+      const gameOverlayTitle = document.getElementById('game-overlay-title');
+      const gameOverlayMsg = document.getElementById('game-overlay-msg');
+      const startGameBtn = document.getElementById('start-game-btn');
+      const gameScoreEl = document.getElementById('game-score');
+      const gameTimerEl = document.getElementById('game-timer');
+      const gameProgressFill = document.getElementById('game-progress-fill');
+
+      const TARGET_SNOWFLAKES = 10;
+      const GAME_DURATION = 30;
+      let caughtCount = 0;
+      let timeLeft = GAME_DURATION;
+      let isGameRunning = false;
+      let gameTimerInterval = null;
+      let spawnInterval = null;
+
+      function clearActiveSnowflakes() {
+        const existing = gameArena.querySelectorAll('.catchable-snowflake, .catch-pop-text');
+        existing.forEach((node) => node.remove());
+      }
+
+      function updateGameHUD() {
+        gameScoreEl.textContent = `${caughtCount} / ${TARGET_SNOWFLAKES}`;
+        gameTimerEl.textContent = `${timeLeft}s`;
+        const pct = Math.min(100, (caughtCount / TARGET_SNOWFLAKES) * 100);
+        gameProgressFill.style.width = `${pct}%`;
+      }
+
+      function endSnowflakeGame(didWin) {
+        isGameRunning = false;
+        clearInterval(gameTimerInterval);
+        clearInterval(spawnInterval);
+        clearActiveSnowflakes();
+
+        if (didWin) {
+          launchConfetti(105);
+          spawnFloatingHearts(10);
+          gameOverlayTitle.textContent = 'You Caught All 10 Snowflakes! 🎉';
+          gameOverlayMsg.textContent =
+            'Just like how effortlessly you caught my heart! You officially win unlimited warm hugs, forehead kisses, and hot cocoa dates this Christmas. ♥';
+          startGameBtn.innerHTML = '<span>Play Again</span><span>❄️</span>';
+        } else {
+          gameOverlayTitle.textContent = 'Brrr! Time Ran Out! ⛄';
+          gameOverlayMsg.textContent =
+            'Those sneaky snowflakes melted away too fast—looks like your fingers need a warm hug to thaw out! Want to try again, my love?';
+          startGameBtn.innerHTML = '<span>Try Again</span><span>🔄</span>';
+        }
+        gameOverlay.classList.remove('is-hidden');
+      }
+
+      function spawnCatchableSnowflake() {
+        if (!isGameRunning) return;
+        const flake = document.createElement('div');
+        flake.className = 'catchable-snowflake';
+        flake.setAttribute('role', 'button');
+        flake.setAttribute('aria-label', 'Catch snowflake');
+
+        const arenaWidth = gameArena.clientWidth || 300;
+        const arenaHeight = gameArena.clientHeight || 360;
+        const startX = Math.random() * Math.max(20, arenaWidth - 62);
+        flake.style.left = `${startX}px`;
+
+        const isGolden = Math.random() > 0.65;
+        const strokeColor = isGolden ? '#F3DFB1' : '#FFFFFF';
+        flake.innerHTML = `
+          <svg width="38" height="38" viewBox="0 0 36 36" fill="none">
+            <path d="M18 3V33M3 18H33M7.5 7.5L28.5 28.5M28.5 7.5L7.5 28.5" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="3.5" fill="${isGolden ? '#D8B875' : '#F3DFB1'}"/>
+          </svg>
+        `;
+
+        let posY = -50;
+        const fallSpeed = 1.9 + Math.random() * 1.65;
+        const driftPhase = Math.random() * Math.PI * 2;
+        let step = 0;
+        let caught = false;
+
+        function handleCatch(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (caught || !isGameRunning) return;
+          caught = true;
+
+          // Play soft chime if audio context available
+          playMusicBoxNote(isGolden ? 880 : 659.25, 0.25);
+
+          // Floating +1 Heart feedback
+          const pop = document.createElement('span');
+          pop.className = 'catch-pop-text';
+          pop.textContent = '+1 ♥';
+          pop.style.left = flake.style.left;
+          pop.style.top = `${Math.max(12, posY)}px`;
+          gameArena.appendChild(pop);
+          setTimeout(() => pop.remove(), 800);
+
+          flake.remove();
+          caughtCount++;
+          updateGameHUD();
+
+          if (caughtCount >= TARGET_SNOWFLAKES) {
+            endSnowflakeGame(true);
+          }
+        }
+
+        flake.addEventListener('pointerdown', handleCatch);
+        gameArena.appendChild(flake);
+
+        function fallLoop() {
+          if (caught || !isGameRunning) return;
+          step += 0.04;
+          posY += fallSpeed;
+          const currentX = Math.min(
+            Math.max(4, startX + Math.sin(driftPhase + step) * 18),
+            arenaWidth - 56
+          );
+          flake.style.top = `${posY}px`;
+          flake.style.left = `${currentX}px`;
+
+          if (posY > arenaHeight + 40) {
+            flake.remove();
+          } else {
+            requestAnimationFrame(fallLoop);
+          }
+        }
+        requestAnimationFrame(fallLoop);
+      }
+
+      function startSnowflakeGame() {
+        caughtCount = 0;
+        timeLeft = GAME_DURATION;
+        isGameRunning = true;
+        clearActiveSnowflakes();
+        updateGameHUD();
+        gameOverlay.classList.add('is-hidden');
+
+        spawnCatchableSnowflake();
+        spawnInterval = setInterval(spawnCatchableSnowflake, 760);
+
+        gameTimerInterval = setInterval(() => {
+          timeLeft--;
+          updateGameHUD();
+          if (timeLeft <= 0) {
+            endSnowflakeGame(false);
+          }
+        }, 1000);
+      }
+
+      startGameBtn.addEventListener('click', startSnowflakeGame);
+
+      /* ======================================================================
+         7. CHRISTMAS LOVE QUIZ
+         ====================================================================== */
+      const quizQuestionView = document.getElementById('quiz-question-view');
+      const quizResultView = document.getElementById('quiz-result-view');
+      const quizProgressLabel = document.getElementById('quiz-progress-label');
+      const quizScoreLabel = document.getElementById('quiz-score-label');
+      const quizProgressFill = document.getElementById('quiz-progress-fill');
+      const quizQuestionText = document.getElementById('quiz-question-text');
+      const quizOptionsList = document.getElementById('quiz-options-list');
+      const quizFeedbackBox = document.getElementById('quiz-feedback-box');
+      const quizNextBtn = document.getElementById('quiz-next-btn');
+      const quizFinalBadge = document.getElementById('quiz-final-badge');
+      const quizFinalTitle = document.getElementById('quiz-final-title');
+      const quizFinalMessage = document.getElementById('quiz-final-message');
+      const quizRestartBtn = document.getElementById('quiz-restart-btn');
+
+      let currentQuizIdx = 0;
+      let quizScore = 0;
+      let questionAnswered = false;
+
+      function renderQuizQuestion() {
+        questionAnswered = false;
+        const qList = CONFIG.quizQuestions;
+        const currentQ = qList[currentQuizIdx];
+
+        quizProgressLabel.textContent = `Question ${currentQuizIdx + 1} of ${qList.length}`;
+        quizScoreLabel.textContent = `Love Score: ${quizScore}`;
+        quizProgressFill.style.width = `${((currentQuizIdx + 1) / qList.length) * 100}%`;
+        quizQuestionText.textContent = currentQ.question;
+
+        quizFeedbackBox.classList.remove('is-shown');
+        quizFeedbackBox.textContent = '';
+        quizNextBtn.style.display = 'none';
+        quizOptionsList.innerHTML = '';
+
+        const letters = ['A', 'B', 'C'];
+        currentQ.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option-btn';
+          btn.innerHTML = `
+            <span class="quiz-option-letter">${letters[idx]}</span>
+            <span>${optText}</span>
+          `;
+          btn.addEventListener('click', () => handleQuizAnswer(idx, btn));
+          quizOptionsList.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(selectedIdx, selectedBtn) {
+        if (questionAnswered) return;
+        questionAnswered = true;
+
+        const currentQ = CONFIG.quizQuestions[currentQuizIdx];
+        const allBtns = quizOptionsList.querySelectorAll('.quiz-option-btn');
+        allBtns.forEach((b) => (b.disabled = true));
+
+        if (selectedIdx === currentQ.correctIndex) {
+          selectedBtn.classList.add('is-correct');
+          quizScore++;
+          quizScoreLabel.textContent = `Love Score: ${quizScore}`;
+          quizFeedbackBox.textContent = currentQ.correctFeedback;
+        } else {
+          selectedBtn.classList.add('is-wrong');
+          allBtns[currentQ.correctIndex].classList.add('is-correct');
+          quizFeedbackBox.textContent = currentQ.gentleFeedback;
+        }
+
+        quizFeedbackBox.classList.add('is-shown');
+        quizNextBtn.querySelector('span').textContent =
+          currentQuizIdx < CONFIG.quizQuestions.length - 1 ? 'Next Question' : 'See My Love Result';
+        quizNextBtn.style.display = 'inline-flex';
+      }
+
+      function showQuizResults() {
+        quizQuestionView.style.display = 'none';
+        quizResultView.style.display = 'block';
+        const total = CONFIG.quizQuestions.length;
+        quizFinalBadge.textContent = `Love Score: ${quizScore} / ${total}`;
+
+        if (quizScore === total) {
+          launchConfetti(90);
+          quizFinalTitle.textContent = '100% Soulmate Harmony! ♥';
+          quizFinalMessage.textContent =
+            'You know my heart inside and out! Every single answer proves why we are meant to be. Thank you for loving me so effortlessly.';
+        } else {
+          launchConfetti(60);
+          quizFinalTitle.textContent = 'Certified Cutie & My Favorite Person! ✨';
+          quizFinalMessage.textContent =
+            'No matter the score, you already passed the only test that ever mattered—stealing my heart completely. Merry Christmas, my love!';
+        }
+      }
+
+      quizNextBtn.addEventListener('click', () => {
+        if (currentQuizIdx < CONFIG.quizQuestions.length - 1) {
+          currentQuizIdx++;
+          renderQuizQuestion();
+        } else {
+          showQuizResults();
+        }
+      });
+
+      quizRestartBtn.addEventListener('click', () => {
+        currentQuizIdx = 0;
+        quizScore = 0;
+        quizResultView.style.display = 'none';
+        quizQuestionView.style.display = 'block';
+        renderQuizQuestion();
+      });
+
+      renderQuizQuestion();
+
+      /* ======================================================================
+         8. FINAL CHRISTMAS GIFT UNWRAP & FLOATING HEARTS BURST
+         ====================================================================== */
+      const finalGiftBtn = document.getElementById('final-gift-btn');
+      const finalTapLabel = document.getElementById('final-tap-label');
+      const finalMessageCard = document.getElementById('final-message-card');
+      const replayCelebrationBtn = document.getElementById('replay-celebration-btn');
+      const floatingHeartsLayer = document.getElementById('floating-hearts-layer');
+
+      function spawnFloatingHearts(amount = 16) {
+        const heartSymbols = ['♥', '💖', '❤️', '✨'];
+        for (let i = 0; i < amount; i++) {
+          setTimeout(() => {
+            const heart = document.createElement('span');
+            heart.className = 'rising-heart';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = `${8 + Math.random() * 84}%`;
+            heart.style.fontSize = `${1.1 + Math.random() * 1.1}rem`;
+            heart.style.animationDuration = `${3.2 + Math.random() * 1.8}s`;
+            floatingHeartsLayer.appendChild(heart);
+            setTimeout(() => heart.remove(), 5200);
+          }, i * 110);
+        }
+      }
+
+      function unwrapFinalGift() {
+        finalGiftBtn.classList.add('is-unwrapped');
+        finalTapLabel.textContent = 'Unwrapped With Love ♥';
+        finalMessageCard.classList.add('is-revealed');
+        launchConfetti(130);
+        spawnFloatingHearts(20);
+        playMusicBoxNote(523.25, 0.4);
+        setTimeout(() => playMusicBoxNote(659.25, 0.4), 160);
+        setTimeout(() => playMusicBoxNote(783.99, 0.7), 320);
+      }
+
+      finalGiftBtn.addEventListener('click', unwrapFinalGift);
+      replayCelebrationBtn.addEventListener('click', () => {
+        launchConfetti(100);
+        spawnFloatingHearts(18);
+      });
+    });
+  </script>
 </body>
 </html>
