@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas, Deandra 🤍</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0d0406;
+      --maroon-deep: #26070c;
+      --maroon-card: #1a0609;
+      --gold: #e6c27a;
+      --gold-soft: rgba(230, 194, 122, 0.25);
+      --cream: #faf4eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: #070203;
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .font-serif-title {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Mobile-First App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, #2e090f 0%, #120407 55%, #090204 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Gift Box 3D-ish CSS */
+    .gift-wrapper {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-wrapper:active {
+      transform: scale(0.94);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 18px;
+      left: 10px;
+      width: 130px;
+      height: 32px;
+      background: linear-gradient(135deg, #5c111c, #38080f);
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      z-index: 3;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 100%;
+      background: linear-gradient(90deg, #caa052, #f3d99b, #caa052);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 24px;
+      z-index: 4;
+      transition: transform 0.5s ease, opacity 0.4s ease;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: '';
+      position: absolute;
+      width: 26px;
+      height: 20px;
+      border: 3px solid #f0d391;
+      border-radius: 50% 50% 0 50%;
+      top: 2px;
+    }
+
+    .gift-bow::before {
+      left: 2px;
+      transform: rotate(-15deg);
+    }
+
+    .gift-bow::after {
+      right: 2px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(15deg);
+    }
+
+    .gift-body {
+      position: absolute;
+      top: 48px;
+      left: 18px;
+      width: 114px;
+      height: 92px;
+      background: linear-gradient(160deg, #4a0c15, #240509);
+      border: 1.5px solid var(--gold);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      z-index: 2;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75), 0 0 30px rgba(230, 194, 122, 0.15);
+    }
+
+    .gift-body::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 100%;
+      background: linear-gradient(90deg, #caa052, #f3d99b, #caa052);
+    }
+
+    @keyframes shakeBox {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-6deg) scale(1.04); }
+      40% { transform: rotate(6deg) scale(1.04); }
+      60% { transform: rotate(-4deg) scale(1.02); }
+      80% { transform: rotate(4deg) scale(1.02); }
+    }
+
+    .shake-anim {
+      animation: shakeBox 0.45s ease-in-out;
+    }
+
+    /* Spinning Vinyl */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spin {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Polaroid Stack */
+    .polaroid-stage {
+      position: relative;
+      width: 260px;
+      height: 325px;
+      margin: 0 auto;
+    }
+
+    .polaroid-card {
+      position: absolute;
+      inset: 0;
+      background: #fcf8f2;
+      padding: 12px 12px 44px 12px;
+      border-radius: 4px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .polaroid-card.fly-out {
+      transform: translateX(120%) rotate(18deg) !important;
+      opacity: 0;
+    }
+
+    /* Voucher Ticket Style */
+    .voucher-card {
+      background: linear-gradient(135deg, rgba(46, 10, 16, 0.9), rgba(22, 5, 8, 0.95));
+      border: 1px dashed rgba(230, 194, 122, 0.5);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .voucher-card.claimed {
+      border-style: solid;
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(64, 16, 24, 0.95), rgba(30, 7, 11, 0.98));
+    }
+
+    /* Smooth Fade In */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Snowfall Layer -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Audio Element -->
+    <audio id="bgm-audio" loop preload="auto">
+      <source src="bgm.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- SCREEN 1: GIFT UNBOXING GATE -->
+    <section id="gate-screen" class="relative z-10 min-h-screen flex flex-col items-center justify-between px-6 py-12 text-center transition-opacity duration-700">
+      <div class="space-y-2 mt-4">
+        <p class="text-[11px] tracking-[0.3em] uppercase text-[#e6c27a]/80">December 25, 2026</p>
+        <h1 class="font-serif-title text-2xl tracking-wider text-[#faf4eb]">A Little Christmas<br/>Surprise For You</h1>
+      </div>
+
+      <div class="flex flex-col items-center my-auto">
+        <div id="gift-box" class="gift-wrapper" onclick="handleGiftTap()">
+          <div id="gift-bow" class="gift-bow"></div>
+          <div id="gift-lid" class="gift-lid"></div>
+          <div class="gift-body"></div>
+        </div>
+
+        <div class="mt-8 space-y-2">
+          <p id="tap-instruction" class="text-sm text-[#faf4eb]/90 font-medium">Tap kadonya 3x buat buka, Deandra ✨</p>
+          <div class="flex justify-center gap-2 pt-1">
+            <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-[#e6c27a]/25 transition-all duration-300"></span>
+            <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-[#e6c27a]/25 transition-all duration-300"></span>
+            <span id="dot-3" class="w-2.5 h-2.5 rounded-full bg-[#e6c27a]/25 transition-all duration-300"></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-[#faf4eb]/45 tracking-wide">Made specially for Deandra 🤍</p>
+    </section>
+
+    <!-- SCREEN 2: MAIN CHRISTMAS EXPERIENCE -->
+    <main id="main-screen" class="hidden relative z-10 px-5 pt-6 pb-16 space-y-10 opacity-0 transition-opacity duration-1000">
+      
+      <!-- Top Bar + Vinyl Music Player -->
+      <header class="flex items-center justify-between bg-[#1c060a]/80 backdrop-blur-md border border-[#e6c27a]/25 rounded-full px-3.5 py-2 shadow-lg sticky top-4 z-30">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <button onclick="toggleAudio()" aria-label="Play or Pause Music" class="relative w-9 h-9 rounded-full bg-[#0c0305] border border-[#e6c27a]/60 flex items-center justify-center shrink-0 shadow-inner">
+            <div id="vinyl-disc" class="w-7 h-7 rounded-full bg-gradient-to-tr from-[#1a1a1a] via-[#333] to-[#111] flex items-center justify-center vinyl-spin">
+              <div class="w-2.5 h-2.5 rounded-full bg-[#e6c27a]"></div>
+            </div>
+          </button>
+          <div class="truncate">
+            <p id="song-title" class="text-xs font-medium text-[#faf4eb] truncate">Christmas With You</p>
+            <p id="song-status" class="text-[10px] text-[#e6c27a]/80">Tap vinyl to pause/play</p>
+          </div>
+        </div>
+        <span class="text-[10px] px-2.5 py-1 rounded-full bg-[#e6c27a]/15 text-[#e6c27a] border border-[#e6c27a]/30 shrink-0">
+          25 Dec '26
+        </span>
+      </header>
+
+      <!-- Hero Section -->
+      <section class="text-center space-y-3 pt-2 fade-up">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e6c27a]/10 border border-[#e6c27a]/25 text-[11px] text-[#e6c27a]">
+          <span>✦</span>
+          <span>Our First Christmas Together</span>
+          <span>✦</span>
+        </div>
+        <h2 class="font-serif-title text-3xl leading-tight text-[#faf4eb]">
+          Merry Christmas,<br/>
+          <span class="text-[#e6c27a]">Deandra</span>
+        </h2>
+        <p class="text-xs text-[#faf4eb]/70 max-w-[300px] mx-auto leading-relaxed">
+          Sudah <span id="days-counter" class="text-[#e6c27a] font-semibold">297</span> hari sejak 3 Maret 2026, dan Natal tahun ini rasanya jauh lebih hangat karena ada kamu.
+        </p>
+      </section>
+
+      <!-- Polaroid Memory Stack -->
+      <section class="space-y-4 fade-up">
+        <div class="text-center">
+          <h3 class="font-serif-title text-sm tracking-[0.2em] uppercase text-[#e6c27a]">Our Little Moments</h3>
+          <p class="text-[11px] text-[#faf4eb]/55 mt-0.5">Tap fotonya buat geser ke kenangan berikutnya</p>
+        </div>
+
+        <div id="polaroid-stage" class="polaroid-stage" onclick="nextPolaroid()"></div>
+      </section>
+
+      <!-- Christmas Letter -->
+      <section class="fade-up">
+        <div class="bg-[#faf4eb] text-[#24090d] rounded-xl p-6 shadow-2xl border-2 border-[#e6c27a]/70 relative">
+          <div class="flex items-center justify-between border-b border-[#24090d]/15 pb-3 mb-4">
+            <span class="font-serif-title text-xs font-bold tracking-widest uppercase text-[#7a1625]">Christmas Note</span>
+            <span class="text-xs text-[#7a1625]/70">🎄 2026</span>
+          </div>
+          <div id="letter-body" class="text-[13.5px] leading-relaxed space-y-3 text-[#2b0c11]/90 font-normal"></div>
+          <div class="mt-5 pt-3 border-t border-[#24090d]/10 flex justify-between items-end">
+            <div>
+              <p class="text-[11px] text-[#24090d]/60">Warmest hugs,</p>
+              <p id="sender-name" class="font-handwriting text-2xl text-[#7a1625] font-semibold">Danial</p>
+            </div>
+            <span class="text-lg">🤍</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Christmas Wish Vouchers -->
+      <section class="space-y-3.5 fade-up">
+        <div class="text-center">
+          <h3 class="font-serif-title text-sm tracking-[0.2em] uppercase text-[#e6c27a]">Deandra's Wish Vouchers</h3>
+          <p class="text-[11px] text-[#faf4eb]/55 mt-0.5">Tap kupon di bawah buat klaim hadiah Natalmu</p>
+        </div>
+
+        <div id="voucher-list" class="space-y-3"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="text-center pt-4 pb-6 space-y-2 fade-up">
+        <div class="w-12 h-[1px] bg-[#e6c27a]/30 mx-auto"></div>
+        <p class="font-serif-title text-xs tracking-widest text-[#e6c27a]/80">MERRY CHRISTMAS & HAPPY NEW YEAR</p>
+        <p class="text-[11px] text-[#faf4eb]/45">Always cheering for you, Deandra.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // ==========================================
+    // EASY CUSTOMIZATION CONFIG (EDIT DI SINI)
+    // ==========================================
+    const CONFIG = {
+      recipientName: "Deandra",
+      senderName: "Danial",
+      anniversaryDate: "2026-03-03", // Otomatis hitung jumlah hari jadian
+      songTitle: "Christmas With You - BGM",
+      photos: [
+        { src: "foto1.jpg", caption: "Favorite smile since day one 🤍", rotate: -3 },
+        { src: "foto2.jpg", caption: "Every moment with you feels like a gift", rotate: 2.5 },
+        { src: "foto3.jpg", caption: "Counting more seasons together ✨", rotate: -2 },
+        { src: "foto4.jpg", caption: "My favorite person this Christmas 🎄", rotate: 3 }
+      ],
+      letterParagraphs: [
+        "Hai Deandra,",
+        "Selamat Hari Natal ya! Nggak kerasa tahun 2026 sudah sampai di penghujung tahun, dan ini jadi momen Natal pertama yang kita lewatin bareng sejak 3 Maret kemarin.",
+        "Terima kasih sudah hadir, nemenin hari-hari aku, dan selalu jadi alasan sederhana kenapa hal-hal kecil terasa jauh lebih berarti. Semoga Natal tahun ini bawa banyak ketenangan, tawa, dan hal-hal baik yang kamu semogakan.",
+        "Enjoy your Christmas day—jangan lupa klaim voucher hadiah di bawah ini ya!"
+      ],
+      vouchers: [
+        {
+          id: "v1",
+          tag: "COZY DATE",
+          title: "1x Coffee & Late Night Drive",
+          desc: "Bebas pilih tempat ngopi & playlist lagu sepanjang jalan."
+        },
+        {
+          id: "v2",
+          tag: "FOOD PASS",
+          title: "1x Makan Enak Bebas Request",
+          desc: "Kamu yang tentuin menunya, aku yang urus sisanya."
+        },
+        {
+          id: "v3",
+          tag: "SPECIAL WISH",
+          title: "1x Custom Wish Card",
+          desc: "Berlaku buat satu permintaan spesial apa pun dari kamu."
+        }
+      ]
+    };
+
+    // ==========================================
+    // 1. GIFT UNBOXING LOGIC
+    // ==========================================
+    let tapCount = 0;
+    const maxTaps = 3;
+    const audio = document.getElementById("bgm-audio");
+    const vinylDisc = document.getElementById("vinyl-disc");
+    const songStatus = document.getElementById("song-status");
+
+    function handleGiftTap() {
+      if (tapCount >= maxTaps) return;
+      tapCount++;
+
+      const box = document.getElementById("gift-box");
+      const lid = document.getElementById("gift-lid");
+      const bow = document.getElementById("gift-bow");
+      const instruction = document.getElementById("tap-instruction");
+
+      // Shake animation
+      box.classList.remove("shake-anim");
+      void box.offsetWidth;
+      box.classList.add("shake-anim");
+
+      // Light up progress dot
+      const dot = document.getElementById(`dot-${tapCount}`);
+      if (dot) {
+        dot.style.backgroundColor = "#e6c27a";
+        dot.style.transform = "scale(1.3)";
+        dot.style.boxShadow = "0 0 10px #e6c27a";
+      }
+
+      if (tapCount === 1) {
+        instruction.textContent = "Sekali lagi... pitanya udah mulai kebuka! 🎀";
+        bow.style.transform = "translateX(-50%) scale(1.15) rotate(-8deg)";
+      } else if (tapCount === 2) {
+        instruction.textContent = "Satu tap terakhir, Deandra! ✨";
+        lid.style.transform = "translateY(-10px) rotate(-5deg)";
+      } else if (tapCount === 3) {
+        instruction.textContent = "Merry Christmas, Deandra! 🎄🤍";
+        lid.style.transform = "translateY(-55px) rotate(-18deg)";
+        bow.style.opacity = "0";
+
+        // Start Audio smoothly
+        playAudio();
+
+        // Transition to main screen
+        setTimeout(() => {
+          const gate = document.getElementById("gate-screen");
+          const main = document.getElementById("main-screen");
+          gate.style.opacity = "0";
+          setTimeout(() => {
+            gate.classList.add("hidden");
+            main.classList.remove("hidden");
+            requestAnimationFrame(() => {
+              main.style.opacity = "1";
+              triggerFadeUps();
+            });
+          }, 650);
+        }, 550);
+      }
+    }
+
+    // ==========================================
+    // 2. AUDIO PLAYER
+    // ==========================================
+    function playAudio() {
+      audio.play().then(() => {
+        vinylDisc.classList.remove("vinyl-paused");
+        songStatus.textContent = "Now playing • Tap to pause";
+      }).catch(() => {
+        vinylDisc.classList.add("vinyl-paused");
+        songStatus.textContent = "Tap vinyl to play music";
+      });
+    }
+
+    function toggleAudio() {
+      if (audio.paused) {
+        playAudio();
+      } else {
+        audio.pause();
+        vinylDisc.classList.add("vinyl-paused");
+        songStatus.textContent = "Paused • Tap to play";
+      }
+    }
+
+    // ==========================================
+    // 3. POLAROID STACK RENDER & INTERACTION
+    // ==========================================
+    let photoOrder = [...CONFIG.photos];
+
+    function renderPolaroids() {
+      const stage = document.getElementById("polaroid-stage");
+      stage.innerHTML = "";
+
+      // Render in reverse so index 0 is on top
+      [...photoOrder].reverse().forEach((item, revIdx) => {
+        const realIdx = photoOrder.length - 1 - revIdx;
+        const card = document.createElement("div");
+        card.className = "polaroid-card";
+        card.style.zIndex = 10 + revIdx;
+        card.style.transform = `rotate(${item.rotate}deg) scale(${1 - realIdx * 0.025}) translateY(${realIdx * 4}px)`;
+
+        card.innerHTML = `
+          <div class="w-full h-[225px] bg-[#24080d] overflow-hidden rounded-xs relative flex items-center justify-center">
+            <img 
+              src="${item.src}" 
+              alt="${item.caption}"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div style="display:none;" class="w-full h-full flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-[#3a0c14] to-[#1a0508] text-[#e6c27a]">
+              <span class="text-2xl mb-1">📸</span>
+              <span class="text-xs font-medium">${item.src}</span>
+              <span class="text-[10px] text-[#faf4eb]/50 mt-1">Taruh file foto di folder yang sama</span>
+            </div>
+          </div>
+          <p class="font-handwriting text-xl text-[#2b0c11] text-center mt-2.5 leading-none">${item.caption}</p>
+        `;
+        stage.appendChild(card);
+      });
+    }
+
+    let isAnimatingCard = false;
+    function nextPolaroid() {
+      if (isAnimatingCard) return;
+      const stage = document.getElementById("polaroid-stage");
+      const topCard = stage.lastElementChild;
+      if (!topCard) return;
+
+      isAnimatingCard = true;
+      topCard.classList.add("fly-out");
+
+      setTimeout(() => {
+        const first = photoOrder.shift();
+        photoOrder.push(first);
+        renderPolaroids();
+        isAnimatingCard = false;
+      }, 420);
+    }
+
+    // ==========================================
+    // 4. LETTER, COUNTER & VOUCHERS
+    // ==========================================
+    function initContent() {
+      document.getElementById("song-title").textContent = CONFIG.songTitle;
+      document.getElementById("sender-name").textContent = CONFIG.senderName;
+
+      // Days counter since 2026-03-03
+      const start = new Date(CONFIG.anniversaryDate + "T00:00:00");
+      const target = new Date("2026-12-25T00:00:00");
+      const diffDays = Math.max(1, Math.floor((target - start) / (1000 * 60 * 60 * 24)));
+      document.getElementById("days-counter").textContent = diffDays;
+
+      // Letter
+      const letterContainer = document.getElementById("letter-body");
+      CONFIG.letterParagraphs.forEach(text => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        letterContainer.appendChild(p);
+      });
+
+      // Vouchers
+      const voucherList = document.getElementById("voucher-list");
+      CONFIG.vouchers.forEach(v => {
+        const div = document.createElement("div");
+        div.className = "voucher-card rounded-xl p-4 cursor-pointer select-none";
+        div.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <span class="inline-block text-[10px] tracking-widest uppercase text-[#e6c27a] font-semibold">${v.tag}</span>
+              <h4 class="text-sm font-semibold text-[#faf4eb]">${v.title}</h4>
+              <p class="text-xs text-[#faf4eb]/65 leading-relaxed">${v.desc}</p>
+            </div>
+            <span class="badge text-[10px] px-2.5 py-1 rounded-full border border-[#e6c27a]/40 text-[#e6c27a] shrink-0 mt-1">
+              Redeem
+            </span>
+          </div>
+        `;
+        div.onclick = () => {
+          const isClaimed = div.classList.toggle("claimed");
+          const badge = div.querySelector(".badge");
+          if (isClaimed) {
+            badge.textContent = "Claimed ✓";
+            badge.className = "badge text-[10px] px-2.5 py-1 rounded-full bg-[#e6c27a] text-[#1a0508] font-bold shrink-0 mt-1";
+          } else {
+            badge.textContent = "Redeem";
+            badge.className = "badge text-[10px] px-2.5 py-1 rounded-full border border-[#e6c27a]/40 text-[#e6c27a] shrink-0 mt-1";
+          }
+        };
+        voucherList.appendChild(div);
+      });
+
+      renderPolaroids();
+    }
+
+    function triggerFadeUps() {
+      const items = document.querySelectorAll(".fade-up");
+      items.forEach((el, idx) => {
+        setTimeout(() => {
+          el.classList.add("visible");
+        }, idx * 180);
+      });
+    }
+
+    // ==========================================
+    // 5. SUBTLE SNOWFALL CANVAS
+    // ==========================================
+    function initSnow() {
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = canvas.width = canvas.offsetWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 42 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        speed: Math.random() * 0.7 + 0.3,
+        drift: Math.random() * 0.4 - 0.2,
+        alpha: Math.random() * 0.55 + 0.2
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        flakes.forEach(f => {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(250, 244, 235, ${f.alpha})`;
+          ctx.fill();
+
+          f.y += f.speed;
+          f.x += f.drift;
+
+          if (f.y > height) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    initContent();
+    initSnow();
+  </script>
+</body>
+</html>
