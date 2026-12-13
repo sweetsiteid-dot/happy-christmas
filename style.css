@@ -784,3 +784,37 @@ footer span {
     }
 
 }
+
+
+/* EMERGENCY OPENING FIX */
+
+#opening {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1;
+}
+
+#opening .opening-content {
+    display: block !important;
+    position: relative;
+    z-index: 10;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #f7f0e3;
+}
+
+#opening .opening-content h1 {
+    color: #f7f0e3;
+}
+
+#opening .opening-content p {
+    color: #f7f0e3;
+}
+
+#opening .gift-box {
+    display: block !important;
+}
+
+#opening .gold-btn {
+    display: inline-block !important;
+}
