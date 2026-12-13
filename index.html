@@ -1,1534 +1,377 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Merry Christmas, Deandra 🤍</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Tone.js for Synthesized Christmas Music Box & Sound Effects -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14251d">
 
-  <style>
-    :root {
-      --bg-outer: #060102;
-      --maroon-rich: #2c070e;
-      --maroon-dark: #130306;
-      --gold: #e6c27a;
-      --gold-bright: #fae0a8;
-      --cream: #faf4eb;
-      --emerald: #133829;
-    }
+    <title>Christmas With You ❤️</title>
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-outer);
-      color: var(--cream);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-    }
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
-    .font-serif-title {
-      font-family: 'Cinzel', serif;
-    }
-
-    .font-handwriting {
-      font-family: 'Caveat', cursive;
-    }
-
-    /* Mobile-First Centered App Container */
-    .app-shell {
-      width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      background: radial-gradient(circle at 50% 10%, #360912 0%, #170408 50%, #090203 100%);
-      position: relative;
-      overflow-x: hidden;
-      box-shadow: 0 0 80px rgba(0, 0, 0, 0.95);
-      border-left: 1px solid rgba(230, 194, 122, 0.08);
-      border-right: 1px solid rgba(230, 194, 122, 0.08);
-    }
-
-    /* Ambient Snow Canvas */
-    #snow-canvas {
-      position: fixed;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 440px;
-      height: 100%;
-      pointer-events: none;
-      z-index: 40;
-    }
-
-    /* Twinkling Fairy Lights Garland */
-    .fairy-lights {
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
-      padding: 0 10px;
-      pointer-events: none;
-    }
-
-    .bulb {
-      width: 8px;
-      height: 12px;
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      animation: twinkle 2.2s infinite ease-in-out alternate;
-    }
-
-    .bulb:nth-child(odd) {
-      background: #ffd97d;
-      box-shadow: 0 0 12px #ffd97d, 0 0 22px rgba(255, 217, 125, 0.6);
-      animation-delay: 0.3s;
-    }
-
-    .bulb:nth-child(even) {
-      background: #ff7b89;
-      box-shadow: 0 0 12px #ff7b89, 0 0 22px rgba(255, 123, 137, 0.6);
-      animation-delay: 1.1s;
-    }
-
-    .bulb:nth-child(3n) {
-      background: #7ae5b8;
-      box-shadow: 0 0 12px #7ae5b8, 0 0 22px rgba(122, 229, 184, 0.6);
-      animation-delay: 0.7s;
-    }
-
-    @keyframes twinkle {
-      0% { opacity: 0.35; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1.12); }
-    }
-
-    /* Passcode Keypad Buttons */
-    .keypad-btn {
-      width: 66px;
-      height: 66px;
-      border-radius: 9999px;
-      background: rgba(250, 244, 235, 0.05);
-      border: 1px solid rgba(230, 194, 122, 0.25);
-      color: var(--cream);
-      font-size: 1.25rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.18s ease;
-      user-select: none;
-    }
-
-    .keypad-btn:active {
-      background: rgba(230, 194, 122, 0.25);
-      border-color: var(--gold);
-      transform: scale(0.92);
-    }
-
-    /* 3D-Styled Gift Box */
-    .gift-wrapper {
-      position: relative;
-      width: 156px;
-      height: 156px;
-      cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .gift-wrapper:active {
-      transform: scale(0.93);
-    }
-
-    .gift-lid {
-      position: absolute;
-      top: 20px;
-      left: 10px;
-      width: 136px;
-      height: 34px;
-      background: linear-gradient(135deg, #6b1320, #3b0810);
-      border: 1.5px solid var(--gold);
-      border-radius: 8px;
-      z-index: 3;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .gift-lid::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 24px;
-      height: 100%;
-      background: linear-gradient(90deg, #c79c4c, #fae0a8, #c79c4c);
-    }
-
-    .gift-bow {
-      position: absolute;
-      top: -2px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 26px;
-      z-index: 4;
-      transition: transform 0.5s ease, opacity 0.4s ease;
-    }
-
-    .gift-bow::before,
-    .gift-bow::after {
-      content: '';
-      position: absolute;
-      width: 28px;
-      height: 22px;
-      border: 3.5px solid #fae0a8;
-      border-radius: 50% 50% 0 50%;
-      top: 2px;
-    }
-
-    .gift-bow::before {
-      left: 2px;
-      transform: rotate(-16deg);
-    }
-
-    .gift-bow::after {
-      right: 2px;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(16deg);
-    }
-
-    .gift-body {
-      position: absolute;
-      top: 52px;
-      left: 18px;
-      width: 120px;
-      height: 94px;
-      background: linear-gradient(160deg, #520d17, #240509);
-      border: 1.5px solid var(--gold);
-      border-top: none;
-      border-radius: 0 0 12px 12px;
-      z-index: 2;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(230, 194, 122, 0.18);
-    }
-
-    .gift-body::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 24px;
-      height: 100%;
-      background: linear-gradient(90deg, #c79c4c, #fae0a8, #c79c4c);
-    }
-
-    @keyframes shakeBox {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      20% { transform: rotate(-7deg) scale(1.05); }
-      40% { transform: rotate(7deg) scale(1.05); }
-      60% { transform: rotate(-4deg) scale(1.02); }
-      80% { transform: rotate(4deg) scale(1.02); }
-    }
-
-    .shake-anim {
-      animation: shakeBox 0.45s ease-in-out;
-    }
-
-    /* Vinyl Rotation */
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .vinyl-spin {
-      animation: spinSlow 5.5s linear infinite;
-    }
-
-    .vinyl-paused {
-      animation-play-state: paused;
-    }
-
-    /* Snow Globe Styling */
-    .snow-globe-dome {
-      width: 230px;
-      height: 230px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.22) 0%, rgba(28, 56, 46, 0.35) 45%, rgba(12, 18, 24, 0.88) 100%);
-      border: 2px solid rgba(230, 194, 122, 0.45);
-      box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.15), 0 15px 35px rgba(0, 0, 0, 0.7);
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .snow-globe-base {
-      width: 164px;
-      height: 36px;
-      margin: -12px auto 0;
-      background: linear-gradient(90deg, #3b170b, #6e3119, #3b170b);
-      border: 1.5px solid var(--gold);
-      border-radius: 8px 8px 14px 14px;
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
-    }
-
-    /* Interactive Ornament Pulse */
-    .ornament-btn {
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
-      cursor: pointer;
-    }
-
-    .ornament-btn:hover, .ornament-btn:active {
-      transform: scale(1.22);
-      filter: drop-shadow(0 0 10px rgba(250, 224, 168, 0.9));
-    }
-
-    /* Polaroid Stack */
-    .polaroid-stage {
-      position: relative;
-      width: 268px;
-      height: 332px;
-      margin: 0 auto;
-      touch-action: pan-y;
-    }
-
-    .polaroid-card {
-      position: absolute;
-      inset: 0;
-      background: #fcf8f2;
-      padding: 12px 12px 46px 12px;
-      border-radius: 6px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .polaroid-card.fly-left {
-      transform: translateX(-125%) rotate(-20deg) !important;
-      opacity: 0;
-    }
-
-    .polaroid-card.fly-right {
-      transform: translateX(125%) rotate(20deg) !important;
-      opacity: 0;
-    }
-
-    /* Voucher Card */
-    .voucher-card {
-      background: linear-gradient(135deg, rgba(48, 10, 17, 0.92), rgba(20, 4, 7, 0.96));
-      border: 1px dashed rgba(230, 194, 122, 0.55);
-      transition: all 0.3s ease;
-    }
-
-    .voucher-card.claimed {
-      border-style: solid;
-      border-color: var(--gold);
-      background: linear-gradient(135deg, rgba(19, 56, 41, 0.85), rgba(14, 34, 26, 0.95));
-      box-shadow: 0 0 20px rgba(122, 229, 184, 0.12);
-    }
-
-    /* Envelope Wax Seal */
-    .wax-seal {
-      width: 58px;
-      height: 58px;
-      border-radius: 9999px;
-      background: radial-gradient(circle at 30% 30%, #b81d33, #690b18);
-      border: 2px solid #e6c27a;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.25s ease;
-    }
-
-    .wax-seal:active {
-      transform: scale(0.9);
-    }
-
-    /* Smooth Reveal Animations */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.75s ease, transform 0.75s ease;
-    }
-
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 4px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #090203;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(230, 194, 122, 0.3);
-      border-radius: 9999px;
-    }
-  </style>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="app-shell">
-    <!-- Ambient Snowfall Layer -->
-    <canvas id="snow-canvas"></canvas>
 
-    <!-- Custom Toast Notification (Replaces alert) -->
-    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3 w-[90%] max-w-[380px]">
-      <div class="bg-[#1e060a]/95 border border-[#e6c27a]/60 text-[#faf4eb] px-4 py-3 rounded-2xl shadow-2xl backdrop-blur-md flex items-center gap-3 text-xs">
-        <span id="toast-icon" class="text-base">✨</span>
-        <span id="toast-text" class="leading-snug font-medium">Pesan notifikasi</span>
-      </div>
-    </div>
+    <!-- MUSIC -->
 
-    <!-- Ornament Detail Modal -->
-    <div id="ornament-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-5" onclick="closeOrnamentModal(event)">
-      <div class="bg-gradient-to-b from-[#2c070e] to-[#140306] border border-[#e6c27a]/60 rounded-2xl p-6 max-w-[340px] w-full text-center space-y-3 shadow-2xl transform transition-all" onclick="event.stopPropagation()">
-        <div id="modal-emoji" class="text-4xl mx-auto">🎄</div>
-        <p id="modal-tag" class="text-[10px] tracking-[0.25em] uppercase text-[#e6c27a]">Memory #1</p>
-        <h4 id="modal-title" class="font-serif-title text-lg text-[#faf4eb]">Judul Kenangan</h4>
-        <p id="modal-desc" class="text-xs text-[#faf4eb]/80 leading-relaxed">Deskripsi kenangan di sini.</p>
-        <button onclick="closeOrnamentModal()" class="mt-2 w-full py-2.5 rounded-xl bg-[#e6c27a] text-[#1a0508] text-xs font-bold tracking-wide active:scale-95 transition">
-          Tutup Ornamen ✨
-        </button>
-      </div>
-    </div>
+    <audio id="bgMusic" loop>
+        <source src="music/christmas.mp3" type="audio/mpeg">
+    </audio>
 
-    <!-- =========================================================
-         STEP 1: SECRET PASSCODE LOCK SCREEN
-    ========================================================== -->
-    <section id="lock-screen" class="relative z-20 min-h-screen flex flex-col items-center justify-between px-6 py-10 text-center transition-opacity duration-700">
-      <div class="w-full">
-        <div class="fairy-lights mb-6">
-          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <button id="musicBtn" class="music-btn">
+        ♫
+    </button>
+
+    <!-- SNOW -->
+
+    <div id="snowContainer"></div>
+
+    <!-- OPENING -->
+
+    <section id="opening" class="opening">
+
+        <div class="opening-glow"></div>
+
+        <div class="opening-content">
+
+            <div class="top-star">✦</div>
+
+            <p class="eyebrow">A SPECIAL CHRISTMAS SURPRISE</p>
+
+            <h1>
+                Christmas<br>
+                <span>With You</span>
+            </h1>
+
+            <p class="opening-description">
+                This Christmas, I have something special
+                prepared just for you.
+            </p>
+
+            <div class="gift-box" id="giftBox">
+                <div class="gift-lid"></div>
+                <div class="gift-bow"></div>
+                <div class="gift-body"></div>
+                <div class="gift-ribbon"></div>
+            </div>
+
+            <p class="gift-hint">
+                A little gift, made with love.
+            </p>
+
+            <button id="openBtn" class="gold-btn">
+                OPEN YOUR GIFT <span>♡</span>
+            </button>
+
+            <p class="bottom-note">
+                MADE WITH LOVE, JUST FOR YOU
+            </p>
+
         </div>
-        <p class="text-[10px] tracking-[0.3em] uppercase text-[#e6c27a]/80">Private Christmas Edition</p>
-        <h1 class="font-serif-title text-2xl text-[#faf4eb] mt-1">For Deandra 🤍</h1>
-        <p class="text-xs text-[#faf4eb]/60 mt-1.5">Masukkan 4 digit tanggal spesial kita</p>
-      </div>
 
-      <!-- Pin Dots & Keypad -->
-      <div class="my-auto space-y-6">
-        <div id="pin-dots" class="flex justify-center gap-4">
-          <span class="w-3.5 h-3.5 rounded-full border border-[#e6c27a] transition-all"></span>
-          <span class="w-3.5 h-3.5 rounded-full border border-[#e6c27a] transition-all"></span>
-          <span class="w-3.5 h-3.5 rounded-full border border-[#e6c27a] transition-all"></span>
-          <span class="w-3.5 h-3.5 rounded-full border border-[#e6c27a] transition-all"></span>
-        </div>
-
-        <p id="pin-feedback" class="text-[11px] text-[#e6c27a] h-4">Hint: Tanggal & Bulan (DDMM)</p>
-
-        <div class="grid grid-cols-3 gap-3.5 justify-items-center max-w-[240px] mx-auto">
-          <button class="keypad-btn" onclick="pressPin('1')">1</button>
-          <button class="keypad-btn" onclick="pressPin('2')">2</button>
-          <button class="keypad-btn" onclick="pressPin('3')">3</button>
-          <button class="keypad-btn" onclick="pressPin('4')">4</button>
-          <button class="keypad-btn" onclick="pressPin('5')">5</button>
-          <button class="keypad-btn" onclick="pressPin('6')">6</button>
-          <button class="keypad-btn" onclick="pressPin('7')">7</button>
-          <button class="keypad-btn" onclick="pressPin('8')">8</button>
-          <button class="keypad-btn" onclick="pressPin('9')">9</button>
-          <button class="keypad-btn text-xs text-[#e6c27a]" onclick="showPinHint()">Hint</button>
-          <button class="keypad-btn" onclick="pressPin('0')">0</button>
-          <button class="keypad-btn text-sm text-[#faf4eb]/70" onclick="clearPin()">⌫</button>
-        </div>
-      </div>
-
-      <p class="text-[11px] text-[#faf4eb]/40">Tap angka untuk membuka kejutan Natalmu</p>
     </section>
 
-    <!-- =========================================================
-         STEP 2: 3x TAP GIFT UNBOXING GATE
-    ========================================================== -->
-    <section id="gate-screen" class="hidden relative z-20 min-h-screen flex flex-col items-center justify-between px-6 py-12 text-center opacity-0 transition-opacity duration-700">
-      <div class="space-y-2 mt-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-[#e6c27a]/15 border border-[#e6c27a]/30 text-[10px] tracking-[0.25em] uppercase text-[#e6c27a]">
-          Unlocked • 03.03.2026
-        </span>
-        <h2 class="font-serif-title text-2xl tracking-wider text-[#faf4eb] pt-1">A Christmas Gift<br/>Made For Deandra</h2>
-      </div>
 
-      <div class="flex flex-col items-center my-auto">
-        <div id="gift-box" class="gift-wrapper" onclick="handleGiftTap()">
-          <div id="gift-bow" class="gift-bow"></div>
-          <div id="gift-lid" class="gift-lid"></div>
-          <div class="gift-body"></div>
-        </div>
+    <!-- MAIN WEBSITE -->
 
-        <div class="mt-8 space-y-2.5">
-          <p id="tap-instruction" class="text-sm text-[#faf4eb]/95 font-medium">Tap kadonya 3x buat buka pitanya ✨</p>
-          <div class="flex justify-center gap-2.5">
-            <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-[#e6c27a]/25 transition-all duration-300"></span>
-            <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-[#e6c27a]/25 transition-all duration-300"></span>
-            <span id="dot-3" class="w-2.5 h-2.5 rounded-full bg-[#e6c27a]/25 transition-all duration-300"></span>
-          </div>
-        </div>
-      </div>
+    <main id="mainContent" class="hidden">
 
-      <p class="text-xs text-[#faf4eb]/45">Nyalakan volume HP kamu biar makin kerasa vibes-nya 🎶</p>
-    </section>
+        <!-- HERO -->
 
-    <!-- =========================================================
-         STEP 3: MAIN INTERACTIVE CHRISTMAS EXPERIENCE
-    ========================================================== -->
-    <main id="main-screen" class="hidden relative z-10 px-5 pt-3 pb-20 space-y-11 opacity-0 transition-opacity duration-1000">
-      
-      <!-- Top Fairy Lights -->
-      <div class="fairy-lights">
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-      </div>
+        <section class="hero">
 
-      <!-- Sticky Floating Vinyl Music Box Controller -->
-      <header class="sticky top-3 z-30 bg-[#1c0509]/85 backdrop-blur-md border border-[#e6c27a]/30 rounded-2xl p-3 shadow-2xl">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-3 overflow-hidden">
-            <button onclick="toggleMusicBox()" aria-label="Play or Pause Music Box" class="relative w-10 h-10 rounded-full bg-[#0c0204] border border-[#e6c27a]/70 flex items-center justify-center shrink-0 shadow-inner">
-              <div id="vinyl-disc" class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#141414] via-[#383838] to-[#0f0f0f] flex items-center justify-center vinyl-spin vinyl-paused">
-                <div class="w-3 h-3 rounded-full bg-[#e6c27a] flex items-center justify-center">
-                  <div class="w-1 h-1 rounded-full bg-[#1a0508]"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <p class="eyebrow">DECEMBER 25 · A LITTLE MAGIC</p>
+
+                <h1>
+                    All I Want<br>
+                    <span>For Christmas Is You.</span>
+                </h1>
+
+                <p>
+                    The world feels warmer when I spend
+                    every little moment with you.
+                </p>
+
+                <div class="hero-divider">✦ ❄ ✦</div>
+
+                <a href="#letter" class="gold-btn">
+                    DISCOVER YOUR SURPRISE
+                </a>
+
+            </div>
+
+            <div class="hero-bottom">
+                <span>SCROLL TO EXPLORE</span>
+                <div class="scroll-line"></div>
+            </div>
+
+        </section>
+
+
+        <!-- INTRO -->
+
+        <section class="intro section">
+
+            <p class="eyebrow">A SEASON OF LOVE</p>
+
+            <h2>
+                December is beautiful,<br>
+                <em>but you're my favorite part.</em>
+            </h2>
+
+            <p class="intro-text">
+                There are a thousand beautiful things
+                about Christmas. The lights, the music,
+                the snow, and the warm feeling of being home.
+
+                But somehow, everything feels more magical
+                when you're in my story.
+            </p>
+
+            <div class="ornament">❦</div>
+
+        </section>
+
+
+        <!-- LOVE LETTER -->
+
+        <section id="letter" class="letter-section section">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">A LETTER FOR YOU</p>
+
+                <h2>Dear <span>My Favorite Person,</span></h2>
+
+            </div>
+
+            <div class="letter-card">
+
+                <div class="letter-top">
+                    <span>25 DECEMBER</span>
+                    <span>♡</span>
                 </div>
-              </div>
-            </button>
-            <div class="truncate">
-              <p id="track-title" class="text-xs font-semibold text-[#faf4eb] truncate">We Wish You a Merry Christmas</p>
-              <p id="track-subtitle" class="text-[10px] text-[#e6c27a]/85">Music Box • Tap vinyl to play</p>
+
+                <div class="letter-content">
+
+                    <p id="typingText"></p>
+
+                    <span class="cursor">|</span>
+
+                    <div class="letter-signature">
+                        With all my love,<br>
+                        <span>Your Favorite Person ♡</span>
+                    </div>
+
+                </div>
+
+                <div class="letter-decoration">❄</div>
+
             </div>
-          </div>
 
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="switchTrack()" class="px-2.5 py-1.5 rounded-xl bg-[#e6c27a]/15 hover:bg-[#e6c27a]/25 border border-[#e6c27a]/30 text-[10px] text-[#e6c27a] font-medium active:scale-95 transition">
-              Next ⏭
-            </button>
-          </div>
-        </div>
-      </header>
+        </section>
 
-      <!-- 1. HERO & LIVE RELATIONSHIP MILESTONE COUNTER -->
-      <section class="text-center space-y-4 fade-up">
-        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#e6c27a]/10 border border-[#e6c27a]/25 text-[11px] text-[#e6c27a]">
-          <span>✦</span>
-          <span>Our First Christmas Together</span>
-          <span>✦</span>
-        </div>
 
-        <h1 class="font-serif-title text-3xl leading-tight text-[#faf4eb]">
-          Merry Christmas,<br/>
-          <span class="text-[#e6c27a]">Deandra</span> 🎄
-        </h1>
+        <!-- MEMORIES -->
 
-        <p class="text-xs text-[#faf4eb]/75 max-w-[320px] mx-auto leading-relaxed">
-          Natal pertama kita sejak resmi bareng pada <strong class="text-[#e6c27a]">3 Maret 2026</strong>. Setiap detiknya selalu jadi hadiah terbaik tahun ini.
-        </p>
+        <section class="memories-section section">
 
-        <!-- Live Ticking Time Grid -->
-        <div class="grid grid-cols-4 gap-2 pt-1">
-          <div class="bg-[#24060b]/80 border border-[#e6c27a]/25 rounded-xl py-2.5 px-1">
-            <div id="cnt-days" class="font-serif-title text-lg font-bold text-[#e6c27a]">285</div>
-            <div class="text-[9px] uppercase tracking-wider text-[#faf4eb]/60">Hari</div>
-          </div>
-          <div class="bg-[#24060b]/80 border border-[#e6c27a]/25 rounded-xl py-2.5 px-1">
-            <div id="cnt-hours" class="font-serif-title text-lg font-bold text-[#e6c27a]">00</div>
-            <div class="text-[9px] uppercase tracking-wider text-[#faf4eb]/60">Jam</div>
-          </div>
-          <div class="bg-[#24060b]/80 border border-[#e6c27a]/25 rounded-xl py-2.5 px-1">
-            <div id="cnt-mins" class="font-serif-title text-lg font-bold text-[#e6c27a]">00</div>
-            <div class="text-[9px] uppercase tracking-wider text-[#faf4eb]/60">Menit</div>
-          </div>
-          <div class="bg-[#24060b]/80 border border-[#e6c27a]/25 rounded-xl py-2.5 px-1">
-            <div id="cnt-secs" class="font-serif-title text-lg font-bold text-[#e6c27a]">00</div>
-            <div class="text-[9px] uppercase tracking-wider text-[#faf4eb]/60">Detik</div>
-          </div>
-        </div>
-      </section>
+            <div class="section-heading">
 
-      <!-- 2. INTERACTIVE SNOW GLOBE -->
-      <section class="space-y-3 text-center fade-up">
-        <div>
-          <h2 class="font-serif-title text-sm tracking-[0.2em] uppercase text-[#e6c27a]">Magic Snow Globe</h2>
-          <p class="text-[11px] text-[#faf4eb]/60 mt-0.5">Tap atau usap bola saljunya buat bikin badai salju & pesan rahasia</p>
-        </div>
+                <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
 
-        <div class="pt-2 flex flex-col items-center">
-          <div id="snow-globe" class="snow-globe-dome flex items-center justify-center" onclick="shakeSnowGlobe()">
-            <canvas id="globe-canvas" class="absolute inset-0 w-full h-full"></canvas>
-            <!-- Miniature Scene Inside Globe -->
-            <div class="relative z-10 flex flex-col items-center pointer-events-none select-none mt-4">
-              <span class="text-5xl drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">🎄</span>
-              <div id="globe-secret-msg" class="mt-2 px-3 py-1 rounded-full bg-black/55 border border-[#e6c27a]/40 text-[10px] text-[#fae0a8] max-w-[180px] transition-all duration-300">
-                Tap bola salju ini ✨
-              </div>
+                <h2>Our Little <span>Memories</span></h2>
+
+                <p>
+                    Every picture holds a little piece
+                    of happiness that I never want to forget.
+                </p>
+
             </div>
-          </div>
-          <div class="snow-globe-base">
-            <span class="font-serif-title text-[9px] tracking-[0.22em] text-[#e6c27a] uppercase">Deandra • Dec 2026</span>
-          </div>
-        </div>
-      </section>
 
-      <!-- 3. INTERACTIVE CHRISTMAS ORNAMENT TREE -->
-      <section class="space-y-3 text-center fade-up">
-        <div>
-          <h2 class="font-serif-title text-sm tracking-[0.2em] uppercase text-[#e6c27a]">Tree of Little Reasons</h2>
-          <p class="text-[11px] text-[#faf4eb]/60 mt-0.5">Tap 6 ornamen di pohon Natal ini buat baca pesan kecil</p>
-        </div>
+            <div class="gallery">
 
-        <div class="relative bg-[#1b0509]/75 border border-[#e6c27a]/20 rounded-2xl p-5 overflow-hidden">
-          <!-- Stylized SVG Tree + Interactive Ornaments -->
-          <div class="relative w-[240px] h-[250px] mx-auto select-none">
-            <svg viewBox="0 0 240 250" class="w-full h-full drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)]">
-              <!-- Tree Trunk -->
-              <rect x="104" y="205" width="32" height="32" rx="4" fill="#4a2511" stroke="#e6c27a" stroke-width="1"/>
-              <!-- Tree Tiers -->
-              <polygon points="120,24 55,105 185,105" fill="#133829" stroke="#e6c27a" stroke-width="1.2"/>
-              <polygon points="120,68 40,158 200,158" fill="#174532" stroke="#e6c27a" stroke-width="1.2"/>
-              <polygon points="120,115 25,210 215,210" fill="#1b523b" stroke="#e6c27a" stroke-width="1.2"/>
-              <!-- Garland Lines -->
-              <path d="M72 88 Q120 105 168 88" fill="none" stroke="#e6c27a" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
-              <path d="M55 142 Q120 165 185 142" fill="none" stroke="#e6c27a" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
-              <path d="M40 192 Q120 218 200 192" fill="none" stroke="#e6c27a" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
-            </svg>
+                <div class="photo-card">
+                    <img src="images/photo1.jpg" alt="Our memory one">
+                    <span>My favorite moment ♡</span>
+                </div>
 
-            <!-- Top Star Button -->
-            <button onclick="openOrnament(0)" aria-label="Star Ornament" class="ornament-btn absolute top-[4px] left-1/2 -translate-x-1/2 text-3xl">⭐</button>
-            <!-- Ornament 1 -->
-            <button onclick="openOrnament(1)" aria-label="Ornament 1" class="ornament-btn absolute top-[72px] left-[84px] text-xl">🔴</button>
-            <!-- Ornament 2 -->
-            <button onclick="openOrnament(2)" aria-label="Ornament 2" class="ornament-btn absolute top-[82px] right-[80px] text-xl">🟡</button>
-            <!-- Ornament 3 -->
-            <button onclick="openOrnament(3)" aria-label="Ornament 3" class="ornament-btn absolute top-[128px] left-[66px] text-xl">🎁</button>
-            <!-- Ornament 4 -->
-            <button onclick="openOrnament(4)" aria-label="Ornament 4" class="ornament-btn absolute top-[134px] right-[66px] text-xl">🔔</button>
-            <!-- Ornament 5 -->
-            <button onclick="openOrnament(5)" aria-label="Ornament 5" class="ornament-btn absolute top-[178px] left-[95px] text-xl">🤍</button>
-          </div>
-        </div>
-      </section>
+                <div class="photo-card">
+                    <img src="images/photo2.jpg" alt="Our memory two">
+                    <span>Beautiful days together</span>
+                </div>
 
-      <!-- 4. SWIPEABLE POLAROID MEMORY STACK -->
-      <section class="space-y-4 fade-up">
-        <div class="text-center">
-          <h2 class="font-serif-title text-sm tracking-[0.2em] uppercase text-[#e6c27a]">Our Polaroid Memories</h2>
-          <p class="text-[11px] text-[#faf4eb]/60 mt-0.5">Swipe kiri/kanan atau tap fotonya buat geser</p>
-        </div>
+                <div class="photo-card">
+                    <img src="images/photo3.jpg" alt="Our memory three">
+                    <span>My happy place</span>
+                </div>
 
-        <div id="polaroid-stage" class="polaroid-stage"></div>
+                <div class="photo-card">
+                    <img src="images/photo4.jpg" alt="Our memory four">
+                    <span>Forever in my heart</span>
+                </div>
 
-        <div class="flex justify-center gap-3">
-          <button onclick="cyclePolaroid('left')" class="px-4 py-1.5 rounded-full bg-[#24060b] border border-[#e6c27a]/35 text-xs text-[#e6c27a] active:scale-95 transition">
-            ← Prev
-          </button>
-          <button onclick="cyclePolaroid('right')" class="px-4 py-1.5 rounded-full bg-[#24060b] border border-[#e6c27a]/35 text-xs text-[#e6c27a] active:scale-95 transition">
-            Next →
-          </button>
-        </div>
-      </section>
-
-      <!-- 5. INTERACTIVE SCRATCH-OFF MYSTERY CARD -->
-      <section class="space-y-3 text-center fade-up">
-        <div>
-          <h2 class="font-serif-title text-sm tracking-[0.2em] uppercase text-[#e6c27a]">Secret Scratch Card</h2>
-          <p class="text-[11px] text-[#faf4eb]/60 mt-0.5">Gosok lapisan emas di bawah pakai jari kamu ✨</p>
-        </div>
-
-        <div class="relative w-full h-[145px] rounded-2xl overflow-hidden border-2 border-[#e6c27a]/60 shadow-xl bg-gradient-to-br from-[#2e0911] to-[#140306] flex items-center justify-center p-5">
-          <!-- Hidden Prize Underneath -->
-          <div class="text-center space-y-1 select-none">
-            <span class="text-xs uppercase tracking-widest text-[#e6c27a] font-semibold">🎄 Golden Date Ticket 🎄</span>
-            <h4 class="font-serif-title text-base text-[#faf4eb]">Christmas Dinner & Photobooth Date!</h4>
-            <p class="text-[11px] text-[#faf4eb]/75">Berlaku kapan pun kamu siap, tinggal bilang aja 🤍</p>
-          </div>
-
-          <!-- Scratch Foil Canvas -->
-          <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full cursor-pointer touch-none"></canvas>
-        </div>
-      </section>
-
-      <!-- 6. WAX-SEALED CHRISTMAS LETTER -->
-      <section class="space-y-3 fade-up">
-        <div class="text-center">
-          <h2 class="font-serif-title text-sm tracking-[0.2em] uppercase text-[#e6c27a]">A Letter For You</h2>
-          <p class="text-[11px] text-[#faf4eb]/60 mt-0.5">Tap segel lilin merah buat buka suratnya</p>
-        </div>
-
-        <!-- Closed Envelope View -->
-        <div id="envelope-closed" onclick="openLetter()" class="bg-gradient-to-br from-[#380a13] to-[#1c0408] border border-[#e6c27a]/45 rounded-2xl p-8 text-center space-y-4 cursor-pointer shadow-2xl relative overflow-hidden">
-          <div class="text-xs tracking-[0.25em] uppercase text-[#e6c27a]/80">For Deandra's Eyes Only</div>
-          <div class="wax-seal mx-auto">
-            <span class="font-serif-title text-sm font-bold text-[#fae0a8]">D&D</span>
-          </div>
-          <p class="text-xs text-[#faf4eb]/70">Tap segel di atas untuk membuka surat Natal</p>
-        </div>
-
-        <!-- Opened Letter View -->
-        <div id="envelope-opened" class="hidden bg-[#faf4eb] text-[#24090d] rounded-2xl p-6 shadow-2xl border-2 border-[#e6c27a] relative transition-all duration-500">
-          <div class="flex items-center justify-between border-b border-[#24090d]/15 pb-3 mb-4">
-            <span class="font-serif-title text-xs font-bold tracking-widest uppercase text-[#7a1625]">December 25, 2026</span>
-            <span class="text-xs text-[#7a1625]/80">🎄 To: Deandra</span>
-          </div>
-          <div id="letter-body" class="text-[13.5px] leading-relaxed space-y-3 text-[#2b0c11]/90"></div>
-          <div class="mt-6 pt-3 border-t border-[#24090d]/15 flex justify-between items-end">
-            <div>
-              <p class="text-[11px] text-[#24090d]/60">With all my love,</p>
-              <p id="sender-name" class="font-handwriting text-2xl text-[#7a1625] font-bold">Danial</p>
             </div>
-            <span class="text-xl">🤍</span>
-          </div>
-        </div>
-      </section>
 
-      <!-- 7. REDEEMABLE CHRISTMAS WISH VOUCHERS -->
-      <section class="space-y-3.5 fade-up">
-        <div class="text-center">
-          <h2 class="font-serif-title text-sm tracking-[0.2em] uppercase text-[#e6c27a]">Deandra's Wish Vouchers</h2>
-          <p class="text-[11px] text-[#faf4eb]/60 mt-0.5">Tap kupon di bawah buat klaim hadiah Natalmu</p>
-        </div>
+        </section>
 
-        <div id="voucher-list" class="space-y-3"></div>
-      </section>
 
-      <!-- 8. SEND YOUR WISH / REPLY CARD -->
-      <section class="space-y-3 fade-up">
-        <div class="bg-[#1e060b]/90 border border-[#e6c27a]/35 rounded-2xl p-5 space-y-3.5">
-          <div class="text-center space-y-1">
-            <h3 class="font-serif-title text-sm tracking-wider uppercase text-[#e6c27a]">Make a Christmas Wish ✨</h3>
-            <p class="text-[11px] text-[#faf4eb]/65">Tulis harapan Natal kamu atau pesan buat aku, lalu salin / kirim langsung!</p>
-          </div>
+        <!-- MINI GAME -->
 
-          <textarea id="wish-input" rows="3" placeholder="Tulis wish atau pesan kamu di sini, Deandra..." class="w-full rounded-xl bg-[#0d0204] border border-[#e6c27a]/30 p-3 text-xs text-[#faf4eb] placeholder-[#faf4eb]/35 focus:outline-none focus:border-[#e6c27a]"></textarea>
+        <section class="game-section section">
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="copyWishSummary()" class="py-2.5 px-3 rounded-xl bg-[#e6c27a]/15 border border-[#e6c27a]/45 text-xs text-[#e6c27a] font-semibold active:scale-95 transition">
-              📋 Salin Pesan
-            </button>
-            <button onclick="sendToWhatsApp()" class="py-2.5 px-3 rounded-xl bg-[#e6c27a] text-[#1a0508] text-xs font-bold active:scale-95 transition">
-              💌 Kirim ke WA
-            </button>
-          </div>
-        </div>
-      </section>
+            <p class="eyebrow">A LITTLE CHRISTMAS GAME</p>
 
-      <!-- Footer -->
-      <footer class="text-center pt-4 pb-6 space-y-2 fade-up">
-        <div class="w-14 h-[1px] bg-[#e6c27a]/35 mx-auto"></div>
-        <p class="font-serif-title text-xs tracking-widest text-[#e6c27a]">MERRY CHRISTMAS, DEANDRA</p>
-        <p class="text-[11px] text-[#faf4eb]/45">03.03.2026 — Forever to go 🤍</p>
-      </footer>
+            <h2>Catch My <span>Snowflakes!</span></h2>
+
+            <p class="game-description">
+                Catch 10 falling snowflakes to unlock
+                another little surprise.
+            </p>
+
+            <div class="game-info">
+                <span>CAUGHT: <b id="score">0</b> / 10</span>
+                <span>TIME: <b id="timer">30</b>s</span>
+            </div>
+
+            <div id="gameArea" class="game-area">
+
+                <div class="game-start" id="gameStart">
+                    <div>❄</div>
+                    <p>Ready for a little challenge?</p>
+                    <button id="startGame" class="gold-btn">
+                        START GAME
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="gameMessage" class="game-message"></p>
+
+        </section>
+
+
+        <!-- QUIZ -->
+
+        <section class="quiz-section section">
+
+            <p class="eyebrow">HOW WELL DO YOU KNOW US?</p>
+
+            <h2>A Little <span>Love Quiz</span></h2>
+
+            <div class="quiz-card">
+
+                <p class="quiz-number">QUESTION 01</p>
+
+                <h3 id="question">
+                    What's the most beautiful thing
+                    about my Christmas?
+                </h3>
+
+                <div id="answers" class="answers">
+
+                    <button class="answer-btn" data-answer="0">
+                        The Christmas lights ✨
+                    </button>
+
+                    <button class="answer-btn" data-answer="1">
+                        The presents 🎁
+                    </button>
+
+                    <button class="answer-btn" data-answer="2">
+                        Having you in my life ❤️
+                    </button>
+
+                </div>
+
+                <p id="quizResult"></p>
+
+                <button id="nextQuestion" class="gold-btn hidden">
+                    NEXT QUESTION →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL GIFT -->
+
+        <section class="final-section section">
+
+            <p class="eyebrow">ONE LAST SURPRISE</p>
+
+            <h2>
+                Something Special<br>
+                <em>Just For You.</em>
+            </h2>
+
+            <p>
+                You've reached the end of this little
+                Christmas journey. But I still have
+                one more gift for you.
+            </p>
+
+            <div id="finalGift" class="final-gift">
+                <div class="final-gift-box">🎁</div>
+
+                <button id="finalGiftBtn" class="gold-btn">
+                    UNWRAP YOUR GIFT ♡
+                </button>
+            </div>
+
+            <div id="finalMessage" class="final-message hidden">
+
+                <div class="big-heart">❤️</div>
+
+                <h2>Merry Christmas, My Love!</h2>
+
+                <p>
+                    If I could make one wish this Christmas,
+                    it would be to keep making beautiful
+                    memories with you.
+
+                    Thank you for being part of my world.
+
+                    You are, and always will be,
+                    my favorite Christmas gift.
+                </p>
+
+                <div class="final-signature">
+                    Forever yours ♡
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <div class="footer-star">✦</div>
+
+            <h2>Christmas With You</h2>
+
+            <p>Made with love, wrapped in happiness.</p>
+
+            <span>© 2026 · A LITTLE LOVE STORY</span>
+
+        </footer>
+
     </main>
-  </div>
 
-  <script>
-    // =========================================================================
-    // EASY CUSTOMIZATION CONFIG (EDIT NAMA, KODE, FOTO, DAN PESAN DI SINI)
-    // =========================================================================
-    const CONFIG = {
-      passcode: "0303", // Tanggal jadian (03 Maret)
-      recipientName: "Deandra",
-      senderName: "Danial",
-      whatsappNumber: "", // Opsional: isi misal "6281234567890" agar langsung menuju chat kamu
-      anniversaryDate: "2026-03-03T00:00:00",
-      globeMessages: [
-        "Kamu adalah hadiah Natal terbaik tahun ini 🤍",
-        "Terima kasih sudah hadir sejak 3 Maret 2026 ✨",
-        "Semoga senyum kamu selalu sehangat malam Natal 🎄",
-        "Can't wait for more Christmases with you! ❄️",
-        "You make ordinary days feel magical 💫"
-      ],
-      ornaments: [
-        { emoji: "⭐", tag: "The North Star", title: "Always My Favorite Person", desc: "Sama kayak bintang di puncak pohon Natal, kamu selalu jadi hal paling bersinar di hari-hari aku." },
-        { emoji: "🔴", tag: "Memory #1", title: "3 Maret 2026", desc: "Hari di mana semuanya dimulai. Salah satu keputusan terbaik yang pernah aku ambil." },
-        { emoji: "🟡", tag: "Reason #2", title: "Your Contagious Smile", desc: "Secapek apa pun harinya, ngelihat kamu ketawa atau cerita selalu bikin suasana langsung adem." },
-        { emoji: "🎁", tag: "Reason #3", title: "Little Moments Together", desc: "Entah itu ngopi santai, jalan tanpa tujuan, atau ngobrol random—semuanya berkesan kalau bareng kamu." },
-        { emoji: "🔔", tag: "Reason #4", title: "Our Inside Jokes", desc: "Cuma sama kamu hal-hal receh bisa jadi bahan ketawa sampai lupa waktu." },
-        { emoji: "🤍", tag: "Christmas Wish", title: "More Seasons With You", desc: "Semoga Natal ini jadi awal dari puluhan Natal berikutnya yang kita rayakan bareng." }
-      ],
-      polaroids: [
-        {
-          imgUrl: "foto1.jpg", // Ganti dengan file foto asli jika sudah ada
-          caption: "Favorite smile since 03.03.26 🤍",
-          rotate: -3,
-          theme: "sunset"
-        },
-        {
-          imgUrl: "foto2.jpg",
-          caption: "Every date with you is my favorite",
-          rotate: 2.5,
-          theme: "coffee"
-        },
-        {
-          imgUrl: "foto3.jpg",
-          caption: "Late night talks & city lights ✨",
-          rotate: -2,
-          theme: "night"
-        },
-        {
-          imgUrl: "foto4.jpg",
-          caption: "Our first Christmas together 🎄",
-          rotate: 3,
-          theme: "christmas"
-        }
-      ],
-      letterParagraphs: [
-        "Hai Deandra,",
-        "Selamat Hari Natal ya! Rasanya baru kemarin kita mulai cerita bareng di tanggal 3 Maret 2026, dan sekarang kita sudah sampai di penghujung tahun untuk ngerayain Natal pertama kita bersama.",
-        "Terima kasih sudah jadi partner cerita yang hangat, sabar, dan selalu bikin hal-hal sederhana terasa istimewa. Aku bersyukur banget bisa kenal kamu lebih dekat tahun ini.",
-        "Semoga di Natal kali ini dan tahun baru nanti, semua hal baik yang kamu semogakan satu per satu terwujud. Jangan lupa klaim semua voucher hadiah di bawah ya!"
-      ],
-      vouchers: [
-        {
-          id: "v1",
-          tag: "COZY DATE PASS",
-          title: "1x Coffee & Late Night Drive",
-          desc: "Bebas pilih coffee shop favorit & jadi DJ playlist sepanjang jalan."
-        },
-        {
-          id: "v2",
-          tag: "CULINARY PASS",
-          title: "1x Makan Enak Bebas Request",
-          desc: "Kamu yang tentuin mau makan apa dan di mana, aku yang urus sisanya."
-        },
-        {
-          id: "v3",
-          tag: "MOVIE & CHILL",
-          title: "1x Movie Date + Popcorn",
-          desc: "Bebas pilih film apa pun tanpa protes, lengkap sama camilan favoritmu."
-        },
-        {
-          id: "v4",
-          tag: "GOLDEN WILDCARD",
-          title: "1x Custom Special Wish",
-          desc: "Berlaku buat satu permintaan spesial apa pun dari Deandra."
-        }
-      ]
-    };
+    <script src="script.js"></script>
 
-    // =========================================================================
-    // TONE.JS SYNTHESIZED CHRISTMAS MUSIC BOX & SOUND EFFECTS
-    // =========================================================================
-    let synth = null;
-    let musicSequence = null;
-    let isPlayingMusic = false;
-    let currentTrackIdx = 0;
-
-    const TRACKS = [
-      {
-        title: "We Wish You a Merry Christmas",
-        tempo: 132,
-        notes: [
-          "D4", "G4", "G4", "A4", "G4", "F#4", "E4", "E4",
-          "E4", "A4", "A4", "B4", "A4", "G4", "F#4", "D4",
-          "D4", "B4", "B4", "C5", "B4", "A4", "G4", "E4",
-          "D4", "D4", "E4", "A4", "F#4", "G4", null, null
-        ]
-      },
-      {
-        title: "Silent Night (Music Box)",
-        tempo: 96,
-        notes: [
-          "G4", "A4", "G4", "E4", null, null,
-          "G4", "A4", "G4", "E4", null, null,
-          "D5", "D5", "B4", null, null, null,
-          "C5", "C5", "G4", null, null, null
-        ]
-      }
-    ];
-
-    async function ensureAudioEngine() {
-      if (typeof Tone === "undefined") return;
-      if (Tone.context.state !== "running") {
-        await Tone.start();
-      }
-      if (!synth) {
-        const reverb = new Tone.Reverb({ decay: 2.8, wet: 0.45 }).toDestination();
-        synth = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: "triangle" },
-          envelope: { attack: 0.02, decay: 0.35, sustain: 0.15, release: 1.2 },
-          volume: -10
-        }).connect(reverb);
-      }
-    }
-
-    async function playChime(note = "E5") {
-      try {
-        await ensureAudioEngine();
-        if (synth) synth.triggerAttackRelease(note, "16n");
-      } catch (e) { /* Ignore audio block before gesture */ }
-    }
-
-    async function startMusicBox() {
-      try {
-        await ensureAudioEngine();
-        if (musicSequence) {
-          musicSequence.dispose();
-        }
-        const track = TRACKS[currentTrackIdx];
-        Tone.Transport.bpm.value = track.tempo;
-
-        let step = 0;
-        musicSequence = new Tone.Loop((time) => {
-          const note = track.notes[step % track.notes.length];
-          if (note && synth) {
-            synth.triggerAttackRelease(note, "8n", time);
-          }
-          step++;
-        }, "4n").start(0);
-
-        Tone.Transport.start();
-        isPlayingMusic = true;
-        updateMusicUI();
-      } catch (e) {
-        console.warn("Audio start waiting for user gesture");
-      }
-    }
-
-    function stopMusicBox() {
-      if (typeof Tone !== "undefined") {
-        Tone.Transport.pause();
-      }
-      isPlayingMusic = false;
-      updateMusicUI();
-    }
-
-    function toggleMusicBox() {
-      if (isPlayingMusic) {
-        stopMusicBox();
-      } else {
-        startMusicBox();
-      }
-    }
-
-    function switchTrack() {
-      playChime("G5");
-      currentTrackIdx = (currentTrackIdx + 1) % TRACKS.length;
-      if (isPlayingMusic) {
-        startMusicBox();
-      } else {
-        updateMusicUI();
-      }
-    }
-
-    function updateMusicUI() {
-      const disc = document.getElementById("vinyl-disc");
-      const title = document.getElementById("track-title");
-      const sub = document.getElementById("track-subtitle");
-      title.textContent = TRACKS[currentTrackIdx].title;
-
-      if (isPlayingMusic) {
-        disc.classList.remove("vinyl-paused");
-        sub.textContent = "Playing Music Box • Tap to pause";
-      } else {
-        disc.classList.add("vinyl-paused");
-        sub.textContent = "Paused • Tap vinyl to play";
-      }
-    }
-
-    // =========================================================================
-    // TOAST NOTIFICATION HELPER (NO ALERT)
-    // =========================================================================
-    let toastTimer = null;
-    function showToast(message, icon = "✨") {
-      const box = document.getElementById("toast-box");
-      document.getElementById("toast-text").textContent = message;
-      document.getElementById("toast-icon").textContent = icon;
-
-      box.classList.remove("opacity-0", "translate-y-3");
-      box.classList.add("opacity-100", "translate-y-0");
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        box.classList.remove("opacity-100", "translate-y-0");
-        box.classList.add("opacity-0", "translate-y-3");
-      }, 2800);
-    }
-
-    // =========================================================================
-    // STEP 1: SECRET PASSCODE KEYPAD
-    // =========================================================================
-    let enteredPin = "";
-
-    function pressPin(digit) {
-      if (enteredPin.length >= 4) return;
-      playChime("C5");
-      enteredPin += digit;
-      updatePinDots();
-
-      if (enteredPin.length === 4) {
-        if (enteredPin === CONFIG.passcode) {
-          playChime("G5");
-          document.getElementById("pin-feedback").textContent = "Yeay! Kode benar 🤍";
-          setTimeout(() => {
-            const lock = document.getElementById("lock-screen");
-            const gate = document.getElementById("gate-screen");
-            lock.style.opacity = "0";
-            setTimeout(() => {
-              lock.classList.add("hidden");
-              gate.classList.remove("hidden");
-              requestAnimationFrame(() => {
-                gate.style.opacity = "1";
-              });
-            }, 550);
-          }, 350);
-        } else {
-          playChime("C4");
-          document.getElementById("pin-feedback").textContent = "Ups salah, coba ingat tanggal 3 Maret 😉";
-          setTimeout(() => {
-            enteredPin = "";
-            updatePinDots();
-          }, 550);
-        }
-      }
-    }
-
-    function clearPin() {
-      playChime("A4");
-      enteredPin = enteredPin.slice(0, -1);
-      updatePinDots();
-    }
-
-    function showPinHint() {
-      playChime("E5");
-      showToast("Clue-nya: 0303 (3 Maret) 🤍", "🔑");
-    }
-
-    function updatePinDots() {
-      const dots = document.getElementById("pin-dots").children;
-      for (let i = 0; i < 4; i++) {
-        if (i < enteredPin.length) {
-          dots[i].style.backgroundColor = "#e6c27a";
-          dots[i].style.transform = "scale(1.25)";
-          dots[i].style.boxShadow = "0 0 10px #e6c27a";
-        } else {
-          dots[i].style.backgroundColor = "transparent";
-          dots[i].style.transform = "scale(1)";
-          dots[i].style.boxShadow = "none";
-        }
-      }
-    }
-
-    // =========================================================================
-    // STEP 2: 3x TAP GIFT UNBOXING
-    // =========================================================================
-    let giftTaps = 0;
-
-    function handleGiftTap() {
-      if (giftTaps >= 3) return;
-      giftTaps++;
-
-      const box = document.getElementById("gift-box");
-      const lid = document.getElementById("gift-lid");
-      const bow = document.getElementById("gift-bow");
-      const text = document.getElementById("tap-instruction");
-
-      box.classList.remove("shake-anim");
-      void box.offsetWidth;
-      box.classList.add("shake-anim");
-
-      const dot = document.getElementById(`dot-${giftTaps}`);
-      if (dot) {
-        dot.style.backgroundColor = "#e6c27a";
-        dot.style.transform = "scale(1.35)";
-        dot.style.boxShadow = "0 0 12px #e6c27a";
-      }
-
-      if (giftTaps === 1) {
-        playChime("C5");
-        text.textContent = "Satu... pitanya mulai terlepas! 🎀";
-        bow.style.transform = "translateX(-50%) scale(1.15) rotate(-10deg)";
-      } else if (giftTaps === 2) {
-        playChime("E5");
-        text.textContent = "Dua... satu tap lagi buat buka kotaknya! ✨";
-        lid.style.transform = "translateY(-12px) rotate(-6deg)";
-      } else if (giftTaps === 3) {
-        playChime("G5");
-        text.textContent = "Merry Christmas, Deandra! 🎄🤍";
-        lid.style.transform = "translateY(-60px) rotate(-20deg)";
-        bow.style.opacity = "0";
-
-        // Automatically start the soothing Christmas music box
-        startMusicBox();
-
-        setTimeout(() => {
-          const gate = document.getElementById("gate-screen");
-          const main = document.getElementById("main-screen");
-          gate.style.opacity = "0";
-          setTimeout(() => {
-            gate.classList.add("hidden");
-            main.classList.remove("hidden");
-            requestAnimationFrame(() => {
-              main.style.opacity = "1";
-              initMainCanvases();
-              triggerFadeUps();
-            });
-          }, 600);
-        }, 550);
-      }
-    }
-
-    // =========================================================================
-    // FEATURE: LIVE RELATIONSHIP MILESTONE COUNTER
-    // =========================================================================
-    function startLiveCounter() {
-      const startDate = new Date(CONFIG.anniversaryDate).getTime();
-
-      function update() {
-        const now = Date.now();
-        const diff = Math.max(0, now - startDate);
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const mins = Math.floor((diff / (1000 * 60)) % 60);
-        const secs = Math.floor((diff / 1000) % 60);
-
-        document.getElementById("cnt-days").textContent = days;
-        document.getElementById("cnt-hours").textContent = String(hours).padStart(2, "0");
-        document.getElementById("cnt-mins").textContent = String(mins).padStart(2, "0");
-        document.getElementById("cnt-secs").textContent = String(secs).padStart(2, "0");
-      }
-
-      update();
-      setInterval(update, 1000);
-    }
-
-    // =========================================================================
-    // FEATURE: INTERACTIVE SNOW GLOBE
-    // =========================================================================
-    let globeParticles = [];
-    let globeSwirlBoost = 0;
-    let globeMsgIdx = 0;
-
-    function initSnowGlobe() {
-      const canvas = document.getElementById("globe-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const size = canvas.width = canvas.offsetWidth || 230;
-      canvas.height = size;
-
-      globeParticles = Array.from({ length: 55 }, () => ({
-        x: Math.random() * size,
-        y: Math.random() * size,
-        r: Math.random() * 2.4 + 1,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: Math.random() * 0.8 + 0.3
-      }));
-
-      function renderGlobe() {
-        ctx.clearRect(0, 0, size, size);
-        globeParticles.forEach(p => {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(255, 250, 240, 0.85)";
-          ctx.fill();
-
-          p.x += p.vx * (1 + globeSwirlBoost);
-          p.y += p.vy * (1 + globeSwirlBoost * 0.7);
-
-          if (globeSwirlBoost > 0.1) {
-            p.x += Math.sin(p.y * 0.05) * globeSwirlBoost * 0.9;
-          }
-
-          if (p.y > size) { p.y = 0; p.x = Math.random() * size; }
-          if (p.x > size) p.x = 0;
-          if (p.x < 0) p.x = size;
-        });
-
-        globeSwirlBoost *= 0.96;
-        requestAnimationFrame(renderGlobe);
-      }
-      renderGlobe();
-    }
-
-    function shakeSnowGlobe() {
-      playChime("A5");
-      globeSwirlBoost = 6.5;
-      const msgEl = document.getElementById("globe-secret-msg");
-      msgEl.style.transform = "scale(0.92)";
-      msgEl.style.opacity = "0.5";
-
-      setTimeout(() => {
-        msgEl.textContent = CONFIG.globeMessages[globeMsgIdx % CONFIG.globeMessages.length];
-        globeMsgIdx++;
-        msgEl.style.transform = "scale(1)";
-        msgEl.style.opacity = "1";
-      }, 180);
-    }
-
-    // =========================================================================
-    // FEATURE: INTERACTIVE ORNAMENT TREE MODAL
-    // =========================================================================
-    function openOrnament(index) {
-      playChime("E5");
-      const item = CONFIG.ornaments[index];
-      if (!item) return;
-
-      document.getElementById("modal-emoji").textContent = item.emoji;
-      document.getElementById("modal-tag").textContent = item.tag;
-      document.getElementById("modal-title").textContent = item.title;
-      document.getElementById("modal-desc").textContent = item.desc;
-
-      const modal = document.getElementById("ornament-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeOrnamentModal() {
-      const modal = document.getElementById("ornament-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    // =========================================================================
-    // FEATURE: SWIPEABLE POLAROID STACK WITH ARTISTIC SVG FALLBACKS
-    // =========================================================================
-    let polaroidQueue = [...CONFIG.polaroids];
-    let isPolaroidBusy = false;
-
-    function getArtisticSVG(theme) {
-      if (theme === "sunset") {
-        return `<svg viewBox="0 0 240 220" class="w-full h-full"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a1026"/><stop offset="60%" stop-color="#a8384b"/><stop offset="100%" stop-color="#f2a663"/></linearGradient></defs><rect width="240" height="220" fill="url(#g1)"/><circle cx="120" cy="135" r="36" fill="#ffe39f" opacity="0.9"/><path d="M0 165 Q60 145 120 165 T240 165 L240 220 L0 220 Z" fill="#1b0610"/><text x="120" y="55" text-anchor="middle" fill="#fae0a8" font-size="12" font-family="serif">03 . 03 . 2026</text></svg>`;
-      }
-      if (theme === "coffee") {
-        return `<svg viewBox="0 0 240 220" class="w-full h-full"><rect width="240" height="220" fill="#26110d"/><circle cx="120" cy="110" r="65" fill="#3d1d16"/><rect x="85" y="95" width="70" height="55" rx="8" fill="#faf4eb"/><path d="M155 105 Q175 105 175 122 Q175 138 155 138" fill="none" stroke="#faf4eb" stroke-width="6"/><path d="M105 78 Q100 65 108 55 M125 78 Q120 65 128 55" stroke="#e6c27a" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="120" y="185" text-anchor="middle" fill="#e6c27a" font-size="11" font-family="sans-serif">Warm Coffee & You ☕</text></svg>`;
-      }
-      if (theme === "night") {
-        return `<svg viewBox="0 0 240 220" class="w-full h-full"><rect width="240" height="220" fill="#0b1021"/><circle cx="175" cy="52" r="20" fill="#fae0a8"/><circle cx="55" cy="45" r="1.5" fill="#fff"/><circle cx="95" cy="30" r="2" fill="#fff"/><circle cx="130" cy="70" r="1.5" fill="#fff"/><circle cx="45" cy="95" r="2" fill="#fae0a8"/><polygon points="0,220 0,145 45,145 45,120 85,120 85,155 140,155 140,110 185,110 185,140 240,140 240,220" fill="#17203d"/><text x="120" y="195" text-anchor="middle" fill="#fae0a8" font-size="11">City Lights & Late Talks ✨</text></svg>`;
-      }
-      return `<svg viewBox="0 0 240 220" class="w-full h-full"><rect width="240" height="220" fill="#1a0509"/><polygon points="120,35 70,115 170,115" fill="#154230"/><polygon points="120,75 55,165 185,165" fill="#1b543d"/><circle cx="120" cy="30" r="7" fill="#fae0a8"/><circle cx="105" cy="100" r="4" fill="#ff7b89"/><circle cx="138" cy="130" r="4" fill="#ffd97d"/><circle cx="95" cy="145" r="4" fill="#7ae5b8"/><text x="120" y="198" text-anchor="middle" fill="#e6c27a" font-size="11">Merry Christmas, Deandra 🎄</text></svg>`;
-    }
-
-    function renderPolaroidStack() {
-      const stage = document.getElementById("polaroid-stage");
-      stage.innerHTML = "";
-
-      [...polaroidQueue].reverse().forEach((item, revIdx) => {
-        const realIdx = polaroidQueue.length - 1 - revIdx;
-        const card = document.createElement("div");
-        card.className = "polaroid-card";
-        card.style.zIndex = 10 + revIdx;
-        card.style.transform = `rotate(${item.rotate}deg) scale(${1 - realIdx * 0.025}) translateY(${realIdx * 4}px)`;
-
-        card.innerHTML = `
-          <div class="w-full h-[230px] bg-[#1e060b] overflow-hidden rounded relative">
-            <img src="${item.imgUrl}" alt="${item.caption}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div style="display:none;" class="w-full h-full">${getArtisticSVG(item.theme)}</div>
-          </div>
-          <p class="font-handwriting text-xl text-[#24090d] text-center mt-2.5 leading-none">${item.caption}</p>
-        `;
-
-        // Touch swipe & click on top card
-        if (realIdx === 0) {
-          let startX = 0;
-          card.addEventListener("touchstart", (e) => {
-            startX = e.touches[0].clientX;
-          }, { passive: true });
-
-          card.addEventListener("touchend", (e) => {
-            const diffX = e.changedTouches[0].clientX - startX;
-            if (Math.abs(diffX) > 35) {
-              cyclePolaroid(diffX < 0 ? "left" : "right");
-            } else {
-              cyclePolaroid("right");
-            }
-          });
-
-          card.addEventListener("click", () => cyclePolaroid("right"));
-        }
-
-        stage.appendChild(card);
-      });
-    }
-
-    function cyclePolaroid(direction = "right") {
-      if (isPolaroidBusy) return;
-      const stage = document.getElementById("polaroid-stage");
-      const topCard = stage.lastElementChild;
-      if (!topCard) return;
-
-      isPolaroidBusy = true;
-      playChime("D5");
-      topCard.classList.add(direction === "left" ? "fly-left" : "fly-right");
-
-      setTimeout(() => {
-        if (direction === "left") {
-          const last = polaroidQueue.pop();
-          polaroidQueue.unshift(last);
-        } else {
-          const first = polaroidQueue.shift();
-          polaroidQueue.push(first);
-        }
-        renderPolaroidStack();
-        isPolaroidBusy = false;
-      }, 400);
-    }
-
-    // =========================================================================
-    // FEATURE: INTERACTIVE SCRATCH-OFF CARD (CANVAS)
-    // =========================================================================
-    function initScratchCard() {
-      const canvas = document.getElementById("scratch-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-
-      const width = canvas.width = canvas.offsetWidth || 350;
-      const height = canvas.height = canvas.offsetHeight || 145;
-
-      // Paint Metallic Gold Foil Cover
-      const grad = ctx.createLinearGradient(0, 0, width, height);
-      grad.addColorStop(0, "#b88a3e");
-      grad.addColorStop(0.5, "#f5d793");
-      grad.addColorStop(1, "#a67932");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Decorative diagonal shimmer lines
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
-      ctx.lineWidth = 2;
-      for (let i = -height; i < width; i += 22) {
-        ctx.beginPath();
-        ctx.moveTo(i, 0);
-        ctx.lineTo(i + height, height);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = "#2b1305";
-      ctx.font = "bold 14px 'Plus Jakarta Sans', sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("✨ GOSOK KARTU EMAS INI ✨", width / 2, height / 2 + 5);
-
-      let isDrawing = false;
-      let isRevealed = false;
-
-      function scratchAt(clientX, clientY) {
-        if (isRevealed) return;
-        const rect = canvas.getBoundingClientRect();
-        const x = clientX - rect.left;
-        const y = clientY - rect.top;
-
-        ctx.globalCompositeOperation = "destination-out";
-        ctx.beginPath();
-        ctx.arc(x, y, 22, 0, Math.PI * 2);
-        ctx.fill();
-
-        checkScratchProgress();
-      }
-
-      function checkScratchProgress() {
-        const imgData = ctx.getImageData(0, 0, width, height).data;
-        let transparentPixels = 0;
-        for (let i = 3; i < imgData.length; i += 16) {
-          if (imgData[i] === 0) transparentPixels++;
-        }
-        const totalSampled = imgData.length / 16;
-        if (transparentPixels / totalSampled > 0.52 && !isRevealed) {
-          isRevealed = true;
-          playChime("G5");
-          canvas.style.transition = "opacity 0.6s ease";
-          canvas.style.opacity = "0";
-          setTimeout(() => { canvas.style.display = "none"; }, 600);
-          showToast("Yeay! Golden Date Ticket berhasil dibuka 🎉", "🎟️");
-        }
-      }
-
-      canvas.addEventListener("mousedown", (e) => { isDrawing = true; scratchAt(e.clientX, e.clientY); });
-      canvas.addEventListener("mousemove", (e) => { if (isDrawing) scratchAt(e.clientX, e.clientY); });
-      window.addEventListener("mouseup", () => { isDrawing = false; });
-
-      canvas.addEventListener("touchstart", (e) => {
-        isDrawing = true;
-        const t = e.touches[0];
-        scratchAt(t.clientX, t.clientY);
-      }, { passive: true });
-
-      canvas.addEventListener("touchmove", (e) => {
-        if (!isDrawing) return;
-        const t = e.touches[0];
-        scratchAt(t.clientX, t.clientY);
-      }, { passive: true });
-
-      canvas.addEventListener("touchend", () => { isDrawing = false; });
-    }
-
-    // =========================================================================
-    // FEATURE: WAX-SEALED LETTER & WISH VOUCHERS
-    // =========================================================================
-    function openLetter() {
-      playChime("E5");
-      document.getElementById("envelope-closed").classList.add("hidden");
-      const opened = document.getElementById("envelope-opened");
-      opened.classList.remove("hidden");
-      showToast("Surat Natal dibuka 💌", "📜");
-    }
-
-    const claimedVouchers = new Set();
-
-    function renderVouchersAndLetter() {
-      document.getElementById("sender-name").textContent = CONFIG.senderName;
-
-      // Render Letter Paragraphs
-      const letterBody = document.getElementById("letter-body");
-      CONFIG.letterParagraphs.forEach(text => {
-        const p = document.createElement("p");
-        p.textContent = text;
-        letterBody.appendChild(p);
-      });
-
-      // Render Vouchers
-      const voucherList = document.getElementById("voucher-list");
-      CONFIG.vouchers.forEach(v => {
-        const card = document.createElement("div");
-        card.className = "voucher-card rounded-2xl p-4 cursor-pointer select-none";
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-3">
-            <div class="space-y-1">
-              <span class="inline-block text-[10px] tracking-widest uppercase text-[#e6c27a] font-semibold">${v.tag}</span>
-              <h4 class="text-sm font-semibold text-[#faf4eb]">${v.title}</h4>
-              <p class="text-xs text-[#faf4eb]/65 leading-relaxed">${v.desc}</p>
-            </div>
-            <span class="badge text-[10px] px-3 py-1.5 rounded-full border border-[#e6c27a]/45 text-[#e6c27a] font-medium shrink-0 mt-1">
-              Redeem
-            </span>
-          </div>
-        `;
-
-        card.onclick = () => {
-          const isNowClaimed = card.classList.toggle("claimed");
-          const badge = card.querySelector(".badge");
-          if (isNowClaimed) {
-            playChime("G5");
-            claimedVouchers.add(v.title);
-            badge.textContent = "Claimed ✓";
-            badge.className = "badge text-[10px] px-3 py-1.5 rounded-full bg-[#e6c27a] text-[#1a0508] font-bold shrink-0 mt-1";
-            showToast(`Voucher "${v.title}" diklaim!`, "🎁");
-          } else {
-            claimedVouchers.delete(v.title);
-            badge.textContent = "Redeem";
-            badge.className = "badge text-[10px] px-3 py-1.5 rounded-full border border-[#e6c27a]/45 text-[#e6c27a] font-medium shrink-0 mt-1";
-          }
-        };
-
-        voucherList.appendChild(card);
-      });
-    }
-
-    // =========================================================================
-    // FEATURE: COPY & WHATSAPP WISH REPLY
-    // =========================================================================
-    function buildReplyMessage() {
-      const customWish = document.getElementById("wish-input").value.trim();
-      const vouchersArr = Array.from(claimedVouchers);
-
-      let msg = `Merry Christmas, ${CONFIG.senderName}! 🎄🤍\nAku udah buka web Natal dari kamu!\n`;
-      if (vouchersArr.length > 0) {
-        msg += `\nVoucher yang aku klaim:\n• ${vouchersArr.join("\n• ")}\n`;
-      }
-      if (customWish) {
-        msg += `\nChristmas Wish / Pesan dari Deandra:\n"${customWish}"`;
-      }
-      return msg;
-    }
-
-    function copyWishSummary() {
-      playChime("E5");
-      const text = buildReplyMessage();
-      const tempArea = document.createElement("textarea");
-      tempArea.value = text;
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      document.execCommand("copy");
-      document.body.removeChild(tempArea);
-      showToast("Pesan & daftar voucher berhasil disalin!", "📋");
-    }
-
-    function sendToWhatsApp() {
-      playChime("G5");
-      const text = encodeURIComponent(buildReplyMessage());
-      const phone = CONFIG.whatsappNumber.replace(/\D/g, "");
-      const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
-      window.open(url, "_blank");
-    }
-
-    // =========================================================================
-    // AMBIENT SNOWFALL & INITIALIZATION
-    // =========================================================================
-    function initGlobalSnow() {
-      const canvas = document.getElementById("snow-canvas");
-      const ctx = canvas.getContext("2d");
-      let width = canvas.width = canvas.offsetWidth || window.innerWidth;
-      let height = canvas.height = window.innerHeight;
-
-      window.addEventListener("resize", () => {
-        width = canvas.width = canvas.offsetWidth || window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      const flakes = Array.from({ length: 48 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.2 + 0.8,
-        speed: Math.random() * 0.75 + 0.3,
-        drift: Math.random() * 0.45 - 0.22,
-        alpha: Math.random() * 0.55 + 0.2
-      }));
-
-      function drawSnow() {
-        ctx.clearRect(0, 0, width, height);
-        flakes.forEach(f => {
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(250, 244, 235, ${f.alpha})`;
-          ctx.fill();
-
-          f.y += f.speed;
-          f.x += f.drift;
-
-          if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
-          if (f.x > width) f.x = 0;
-          if (f.x < 0) f.x = width;
-        });
-        requestAnimationFrame(drawSnow);
-      }
-      drawSnow();
-    }
-
-    function initMainCanvases() {
-      initSnowGlobe();
-      initScratchCard();
-    }
-
-    function triggerFadeUps() {
-      const elements = document.querySelectorAll(".fade-up");
-      elements.forEach((el, idx) => {
-        setTimeout(() => {
-          el.classList.add("visible");
-        }, idx * 140);
-      });
-    }
-
-    window.onload = function () {
-      initGlobalSnow();
-      startLiveCounter();
-      renderPolaroidStack();
-      renderVouchersAndLetter();
-    };
-  </script>
 </body>
 </html>
