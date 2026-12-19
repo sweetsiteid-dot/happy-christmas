@@ -84,10 +84,11 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
+      transform: translateZ(0);
     }
 
     #snow-canvas {
-      z-index: 60;
+      z-index: 112;
     }
 
     #confetti-canvas {
@@ -108,18 +109,10 @@
       align-items: flex-start;
       padding: 0 8px;
       overflow: hidden;
+      contain: strict;
     }
 
-    .fairy-lights-bar::before {
-      content: '';
-      position: absolute;
-      top: -12px;
-      left: -5%;
-      width: 110%;
-      height: 20px;
-      border-bottom: 1.5px solid rgba(216, 184, 117, 0.35);
-      border-radius: 50%;
-    }
+/* ... existing code ... -->
 
     .fairy-bulb {
       width: 8px;
@@ -127,152 +120,219 @@
       border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
       margin-top: 5px;
       position: relative;
+      will-change: opacity, transform;
       animation: bulbTwinkle 2.6s infinite ease-in-out;
     }
 
-    .fairy-bulb::before {
-      content: '';
-      position: absolute;
-      top: -3px;
-      left: 2px;
-      width: 4px;
-      height: 3px;
-      background: #3a3226;
-      border-radius: 1px;
-    }
-
-    .fairy-bulb:nth-child(odd) {
-      background: var(--champagne-light);
-      box-shadow: 0 0 12px 3px rgba(216, 184, 117, 0.75);
-    }
-
-    .fairy-bulb:nth-child(even) {
-      background: #e05260;
-      box-shadow: 0 0 12px 3px rgba(178, 53, 66, 0.75);
-      animation-delay: 1.3s;
-    }
-
-    .fairy-bulb:nth-child(3n) {
-      animation-delay: 0.7s;
-    }
+/* ... existing code ... -->
 
     @keyframes bulbTwinkle {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.38; transform: scale(0.88); }
+      0%, 100% { opacity: 1; transform: scale3d(1, 1, 1); }
+      50% { opacity: 0.35; transform: scale3d(0.86, 0.86, 1); }
+    }
+
+    /* ==========================================================================
+       2.5. SECRET PIN LOCK SCREEN (PIN: 1111)
+       ========================================================================== */
+    #pin-screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      min-height: 100dvh;
+      z-index: 110;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(143, 41, 51, 0.28) 0%, transparent 55%),
+        radial-gradient(circle at 50% 75%, rgba(216, 184, 117, 0.14) 0%, transparent 60%),
+        linear-gradient(165deg, #0B1611 0%, #14251D 52%, #09120E 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+    }
+
+    #pin-screen.pin-fade-out {
+      opacity: 0;
+      transform: scale3d(1.04, 1.04, 1);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 28px 22px 24px;
+      border-radius: 26px;
+      background: rgba(16, 30, 23, 0.94);
+      border: 1px solid rgba(216, 184, 117, 0.38);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transform: translateZ(0);
+    }
+
+    .pin-card.is-shaking {
+      animation: pinShake 0.42s ease-in-out;
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-10px, 0, 0); }
+      40% { transform: translate3d(10px, 0, 0); }
+      60% { transform: translate3d(-7px, 0, 0); }
+      80% { transform: translate3d(7px, 0, 0); }
+    }
+
+    .pin-lock-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(243, 223, 177, 0.25), rgba(143, 41, 51, 0.38));
+      border: 1px solid rgba(216, 184, 117, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--champagne-light);
+    }
+
+    .pin-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .pin-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 5.5vw, 2rem);
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.15;
+    }
+
+    .pin-subtitle {
+      font-size: 0.86rem;
+      color: rgba(247, 240, 227, 0.78);
+      line-height: 1.45;
+    }
+
+    .pin-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 6px 0 2px;
+    }
+
+    .pin-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid rgba(216, 184, 117, 0.65);
+      background: transparent;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .pin-dot.is-filled {
+      background: var(--champagne-light);
+      border-color: var(--champagne-light);
+      transform: scale3d(1.18, 1.18, 1);
+    }
+
+    .pin-dot.is-error {
+      background: #E06C75;
+      border-color: #E06C75;
+    }
+
+    .pin-dot.is-unlocked {
+      background: #74D69D;
+      border-color: #74D69D;
+      transform: scale3d(1.25, 1.25, 1);
+    }
+
+    .pin-feedback {
+      min-height: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #F3B0B6;
+      transition: color 0.2s ease;
+    }
+
+    .pin-feedback.is-success {
+      color: #9EE8BC;
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 248px;
+      margin-top: 2px;
+    }
+
+    .pin-key {
+      height: clamp(54px, 14vw, 62px);
+      border-radius: 50%;
+      border: 1px solid rgba(216, 184, 117, 0.28);
+      background: rgba(25, 46, 36, 0.9);
+      color: var(--cream);
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .pin-key:hover {
+      background: rgba(216, 184, 117, 0.18);
+      border-color: var(--champagne);
+    }
+
+    .pin-key:active {
+      transform: scale3d(0.92, 0.92, 1);
+      background: rgba(216, 184, 117, 0.3);
+    }
+
+    .pin-key--action {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--champagne-light);
+      background: rgba(143, 41, 51, 0.26);
+      border-color: rgba(216, 184, 117, 0.22);
     }
 
     /* ==========================================================================
        3. OPENING SCREEN (FULLSCREEN 3D GIFT SURPRISE)
        ========================================================================== */
     #opening-screen {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      min-height: 100dvh;
-      z-index: 100;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(143, 41, 51, 0.28) 0%, transparent 55%),
-        radial-gradient(circle at 50% 65%, rgba(216, 184, 117, 0.14) 0%, transparent 60%),
-        linear-gradient(165deg, #0E1B15 0%, #14251D 52%, #0B1510 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 20px;
-      text-align: center;
-      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s;
-    }
-
-    #opening-screen.opening-fade-out {
-      opacity: 0;
-      transform: scale(1.06);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .opening-inner {
-      max-width: 520px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .opening-eyebrow {
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--champagne);
-      background: rgba(216, 184, 117, 0.1);
-      border: 1px solid rgba(216, 184, 117, 0.3);
-      padding: 7px 18px;
-      border-radius: 999px;
-      box-shadow: 0 0 20px rgba(216, 184, 117, 0.15);
-    }
-
-    .opening-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2.5rem, 8vw, 4.1rem);
-      font-weight: 600;
-      line-height: 1.08;
-      color: var(--cream);
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
-    }
-
-    .opening-title span {
-      display: block;
-      font-family: var(--font-script);
-      font-size: clamp(2rem, 6.5vw, 3rem);
-      font-weight: 400;
-      color: var(--champagne-light);
-      margin-top: 2px;
-    }
-
-    .opening-desc {
-      font-size: clamp(0.95rem, 2.8vw, 1.05rem);
-      color: rgba(247, 240, 227, 0.85);
-      max-width: 420px;
-      line-height: 1.65;
-    }
-
-    /* CSS 3D Floating Gift Box */
-    .gift-stage {
-      position: relative;
-      width: 170px;
-      height: 170px;
-      margin: 14px auto 10px;
-      perspective: 900px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
+/* ... existing code ... -->
     .gift-glow-aura {
       position: absolute;
-      width: 150px;
-      height: 150px;
+      width: 195px;
+      height: 195px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(216, 184, 117, 0.45) 0%, rgba(143, 41, 51, 0.2) 50%, transparent 72%);
-      filter: blur(12px);
+      background: radial-gradient(circle, rgba(216, 184, 117, 0.45) 0%, rgba(143, 41, 51, 0.22) 42%, transparent 72%);
+      will-change: transform, opacity;
       animation: pulseAura 3s infinite ease-in-out;
       transition: transform 0.8s ease, opacity 0.8s ease;
     }
 
-    .gift-stage.is-opening .gift-glow-aura {
-      transform: scale(2.8);
-      background: radial-gradient(circle, rgba(255, 239, 194, 0.95) 0%, rgba(216, 184, 117, 0.55) 45%, transparent 75%);
-    }
+/* ... existing code ... -->
 
     @keyframes pulseAura {
-      0%, 100% { transform: scale(0.95); opacity: 0.7; }
-      50% { transform: scale(1.15); opacity: 1; }
+      0%, 100% { transform: scale3d(0.95, 0.95, 1); opacity: 0.7; }
+      50% { transform: scale3d(1.12, 1.12, 1); opacity: 1; }
     }
 
     .gift-3d-cube {
@@ -281,387 +341,71 @@
       height: 112px;
       transform-style: preserve-3d;
       transform: rotateX(-18deg) rotateY(-32deg);
+      will-change: transform;
       animation: floatGift3D 3.6s ease-in-out infinite;
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .gift-stage:hover .gift-3d-cube {
-      transform: rotateX(-14deg) rotateY(-22deg) scale(1.05);
-    }
-
-    .gift-stage.is-opening .gift-3d-cube {
-      animation: none;
-      transform: rotateX(-12deg) rotateY(-25deg) scale(1.1);
-    }
+/* ... existing code ... -->
 
     @keyframes floatGift3D {
-      0%, 100% { transform: rotateX(-18deg) rotateY(-32deg) translateY(0px); }
-      50% { transform: rotateX(-15deg) rotateY(-26deg) translateY(-12px); }
+      0%, 100% { transform: rotateX(-18deg) rotateY(-32deg) translate3d(0, 0, 0); }
+      50% { transform: rotateX(-15deg) rotateY(-26deg) translate3d(0, -11px, 0); }
     }
 
-    /* Box Base Faces */
-    .cube-face {
-      position: absolute;
-      width: 112px;
-      height: 92px;
-      bottom: 0;
-      background: linear-gradient(145deg, var(--burgundy-light), var(--burgundy-dark));
-      border: 1px solid rgba(216, 184, 117, 0.35);
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Vertical Champagne Ribbon on Box Sides */
-    .cube-face::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 20px;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, #B89448, var(--champagne-light), #B89448);
-      box-shadow: 0 0 8px rgba(0, 0, 0, 0.25);
-    }
-
-    .face-front  { transform: translateZ(56px); }
-    .face-back   { transform: rotateY(180deg) translateZ(56px); }
-    .face-right  { transform: rotateY(90deg) translateZ(56px); }
-    .face-left   { transform: rotateY(-90deg) translateZ(56px); }
-    .face-bottom {
-      height: 112px;
-      transform: rotateX(-90deg) translateZ(36px);
-      background: #420F14;
-      box-shadow: 0 24px 35px rgba(0, 0, 0, 0.65);
-    }
-    .face-bottom::after { display: none; }
-
-    /* Inner Warm Light Inside Box */
-    .cube-inner-glow {
-      position: absolute;
-      width: 108px;
-      height: 108px;
-      top: 18px;
-      left: 2px;
-      transform: rotateX(90deg) translateZ(34px);
-      background: radial-gradient(circle, #FFF8E1 10%, var(--champagne) 60%, var(--burgundy) 100%);
-      box-shadow: 0 0 35px var(--champagne-light);
-      opacity: 0.4;
-      transition: opacity 0.6s ease;
-    }
-
-    .gift-stage.is-opening .cube-inner-glow {
-      opacity: 1;
-    }
-
-    /* 3D Box Lid */
-    .gift-3d-lid {
-      position: absolute;
-      width: 122px;
-      height: 26px;
-      top: 6px;
-      left: -5px;
-      transform-style: preserve-3d;
-      transform-origin: back center;
-      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .gift-stage.is-opening .gift-3d-lid {
-      transform: translateY(-54px) translateZ(-26px) rotateX(52deg);
-    }
-
-    .lid-face {
-      position: absolute;
-      width: 122px;
-      height: 26px;
-      background: linear-gradient(145deg, #A3303C, #751E27);
-      border: 1px solid rgba(216, 184, 117, 0.45);
-    }
-
-    .lid-face::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 22px;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, #B89448, var(--champagne-light), #B89448);
-    }
-
-    .lid-front { transform: translateZ(61px); }
-    .lid-back  { transform: rotateY(180deg) translateZ(61px); }
-    .lid-right { transform: rotateY(90deg) translateZ(61px); }
-    .lid-left  { transform: rotateY(-90deg) translateZ(61px); }
-
-    .lid-top {
-      position: absolute;
-      width: 122px;
-      height: 122px;
-      top: 0;
-      left: 0;
-      transform: rotateX(90deg) translateZ(61px);
-      background: linear-gradient(135deg, #AD3642, #7A2029);
-      border: 1px solid rgba(216, 184, 117, 0.5);
-    }
-
-    .lid-top::before,
-    .lid-top::after {
-      content: '';
-      position: absolute;
-      background: linear-gradient(90deg, #B89448, var(--champagne-light), #B89448);
-    }
-    .lid-top::before {
-      top: 0; bottom: 0; left: 50%; width: 22px; transform: translateX(-50%);
-    }
-    .lid-top::after {
-      left: 0; right: 0; top: 50%; height: 22px; transform: translateY(-50%);
-    }
-
-    /* Ribbon Bow Loops on Lid */
-    .gift-bow {
-      position: absolute;
-      top: -18px;
-      left: 50%;
-      transform: translateX(-50%) translateZ(0px);
-      width: 64px;
-      height: 26px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      pointer-events: none;
-    }
-
-    .bow-loop {
-      width: 28px;
-      height: 20px;
-      border: 4px solid var(--champagne-light);
-      border-radius: 50% 50% 10% 50%;
-      background: rgba(216, 184, 117, 0.25);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    }
-
-    .bow-loop.left {
-      transform: rotate(-22deg) translateX(3px);
-    }
-
-    .bow-loop.right {
-      transform: scaleX(-1) rotate(-22deg) translateX(3px);
-    }
-
-    .bow-knot {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #FFF3D1, var(--champagne));
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-    }
-
-    /* Primary Luxury Gold CTA Button */
-    .btn-gold-primary {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 52px;
-      padding: 14px 34px;
-      border-radius: 999px;
-      border: 1.5px solid var(--champagne-light);
-      background: linear-gradient(135deg, var(--champagne) 0%, #B89347 100%);
-      color: var(--forest-dark);
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(216, 184, 117, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-      overflow: hidden;
-      touch-action: manipulation;
-    }
-
+/* ... existing code ... -->
     .btn-gold-primary::before {
       content: '';
       position: absolute;
       top: 0;
-      left: -100%;
+      left: 0;
       width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-      transform: skewX(-22deg);
-      animation: shimmerSweep 3.2s infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: translate3d(-190%, 0, 0) skewX(-22deg);
+      will-change: transform;
+      animation: shimmerSweep 3.4s infinite ease-in-out;
     }
 
     @keyframes shimmerSweep {
-      0%, 65% { left: -100%; }
-      100% { left: 160%; }
+      0%, 65% { transform: translate3d(-190%, 0, 0) skewX(-22deg); }
+      100% { transform: translate3d(290%, 0, 0) skewX(-22deg); }
     }
 
-    .btn-gold-primary:hover,
-    .btn-gold-primary:focus-visible {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 14px 38px rgba(216, 184, 117, 0.5);
-    }
-
-    .btn-gold-primary:active {
-      transform: scale(0.98);
-    }
-
-    /* ==========================================================================
-       4. MAIN WEBSITE CONTAINER & SHARED SECTION STYLES
-       ========================================================================== */
-    #main-content {
-      opacity: 0;
-      transition: opacity 1.1s ease 0.2s;
-    }
-
-    #main-content.is-revealed {
-      opacity: 1;
-    }
+/* ... existing code ... -->
 
     section {
       position: relative;
       width: 100%;
       padding: 84px 20px;
       overflow: hidden;
+      contain: layout style;
     }
 
-    @media (min-width: 768px) {
-      section {
-        padding: 112px 32px;
-      }
-    }
-
-    .section-container {
-      max-width: 1080px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 5;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 48px;
-    }
-
-    .section-script-tag {
-      font-family: var(--font-script);
-      font-size: clamp(1.75rem, 5vw, 2.35rem);
-      color: var(--champagne);
-      display: block;
-      margin-bottom: 4px;
-      line-height: 1.2;
-    }
-
-    .section-heading {
-      font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 6vw, 3.35rem);
-      font-weight: 600;
-      line-height: 1.15;
-      color: var(--cream);
-      margin-bottom: 14px;
-    }
-
-    .section-subtext {
-      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
-      color: rgba(247, 240, 227, 0.8);
-    }
-
-    .gold-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 18px auto 0;
-      width: 180px;
-    }
-
-    .gold-divider span {
-      height: 1px;
-      flex: 1;
-      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
-    }
-
-    /* Scroll Reveal Utility */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ==========================================================================
-       5. HERO SECTION (CHRISTMAS NIGHT & GLOWING TREE)
-       ========================================================================== */
-    #hero {
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding-top: 90px;
-      padding-bottom: 70px;
-      background:
-        radial-gradient(ellipse at 50% 25%, rgba(216, 184, 117, 0.16) 0%, transparent 55%),
-        radial-gradient(circle at 80% 20%, rgba(143, 41, 51, 0.25) 0%, transparent 45%),
-        linear-gradient(180deg, #09130E 0%, #14251D 55%, #0F1D16 100%);
-    }
-
-    /* Cinematic Night Scenery & Glowing Christmas Tree Illustration */
-    .hero-scenery {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .hero-moon {
-      position: absolute;
-      top: 10%;
-      right: 12%;
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #FFFDF5, #F2DCB0 60%, rgba(216, 184, 117, 0.1) 100%);
-      box-shadow: 0 0 65px 18px rgba(242, 220, 176, 0.28);
-      opacity: 0.85;
-    }
+/* ... existing code ... -->
 
     .hero-tree-backdrop {
       position: absolute;
       bottom: -10px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0);
       width: min(560px, 115vw);
       height: auto;
       opacity: 0.42;
-      filter: drop-shadow(0 0 28px rgba(216, 184, 117, 0.25));
     }
 
     .tree-star-glow {
+      will-change: opacity, transform;
       animation: starPulse 2.4s infinite ease-in-out;
-      transform-origin: center;
+      transform-origin: 250px 54px;
     }
 
     @keyframes starPulse {
-      0%, 100% { opacity: 1; filter: drop-shadow(0 0 12px #FFE699); }
-      50% { opacity: 0.65; filter: drop-shadow(0 0 4px #D8B875); }
+      0%, 100% { opacity: 1; transform: scale3d(1, 1, 1); }
+      50% { opacity: 0.58; transform: scale3d(0.92, 0.92, 1); }
     }
 
-    .hero-content {
-      position: relative;
-      z-index: 5;
-      max-width: 760px;
-      margin: 0 auto;
-    }
+/* ... existing code ... -->
 
     .hero-badge {
       display: inline-flex;
@@ -669,9 +413,8 @@
       gap: 8px;
       padding: 8px 20px;
       border-radius: 999px;
-      background: rgba(20, 37, 29, 0.72);
+      background: rgba(20, 37, 29, 0.88);
       border: 1px solid rgba(216, 184, 117, 0.4);
-      backdrop-filter: blur(8px);
       color: var(--champagne-light);
       font-size: 0.8rem;
       letter-spacing: 0.2em;
@@ -679,36 +422,7 @@
       margin-bottom: 20px;
     }
 
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2.65rem, 8.5vw, 5rem);
-      font-weight: 600;
-      line-height: 1.08;
-      color: var(--cream);
-      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-      margin-bottom: 18px;
-    }
-
-    .hero-title em {
-      font-style: italic;
-      color: var(--champagne-light);
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1rem, 2.8vw, 1.18rem);
-      color: rgba(247, 240, 227, 0.9);
-      max-width: 580px;
-      margin: 0 auto 34px;
-      line-height: 1.75;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-    }
+/* ... existing code ... -->
 
     .btn-outline-champagne {
       display: inline-flex;
@@ -719,8 +433,7 @@
       padding: 13px 28px;
       border-radius: 999px;
       border: 1px solid rgba(216, 184, 117, 0.55);
-      background: rgba(20, 37, 29, 0.65);
-      backdrop-filter: blur(8px);
+      background: rgba(20, 37, 29, 0.88);
       color: var(--champagne-light);
       font-size: 0.88rem;
       font-weight: 500;
@@ -728,506 +441,58 @@
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      transition: var(--transition-smooth);
+      transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
     }
 
-    .btn-outline-champagne:hover {
-      background: rgba(216, 184, 117, 0.15);
-      border-color: var(--champagne-light);
-      transform: translateY(-2px);
-    }
-
-    /* ==========================================================================
-       6. CHRISTMAS LOVE LETTER (VINTAGE CREAM PARCHMENT)
-       ========================================================================== */
-    #love-letter {
-      background:
-        radial-gradient(circle at 15% 20%, rgba(143, 41, 51, 0.22) 0%, transparent 50%),
-        radial-gradient(circle at 85% 80%, rgba(216, 184, 117, 0.12) 0%, transparent 50%),
-        var(--forest-deep);
-    }
-
-    .letter-paper {
-      position: relative;
-      max-width: 760px;
-      margin: 0 auto;
-      background:
-        radial-gradient(circle at top left, rgba(216, 184, 117, 0.16), transparent 45%),
-        radial-gradient(circle at bottom right, rgba(143, 41, 51, 0.08), transparent 45%),
-        linear-gradient(180deg, #FAF4E8 0%, var(--cream) 50%, var(--cream-warm) 100%);
-      color: var(--ink-dark);
-      border-radius: 20px;
-      padding: clamp(32px, 6vw, 60px) clamp(22px, 6vw, 56px);
-      box-shadow:
-        0 28px 65px rgba(0, 0, 0, 0.55),
-        0 0 0 1px rgba(216, 184, 117, 0.45),
-        inset 0 0 40px rgba(184, 152, 96, 0.18);
-    }
-
-    /* Inner Vintage Ornamental Border */
-    .letter-paper::before {
-      content: '';
-      position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(143, 41, 51, 0.24);
-      border-radius: 14px;
-      pointer-events: none;
-    }
-
-    /* Burgundy Wax Seal */
-    .wax-seal {
-      position: absolute;
-      top: -24px;
-      right: 28px;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #B83744, var(--burgundy) 65%, #59141B 100%);
-      box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.4),
-        inset 0 2px 4px rgba(255, 255, 255, 0.25),
-        0 0 0 3px rgba(143, 41, 51, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--champagne-light);
-      font-size: 1.35rem;
-      transform: rotate(8deg);
-    }
-
-    .letter-ornament-top {
-      text-align: center;
-      color: var(--burgundy);
-      margin-bottom: 10px;
-    }
-
-    .letter-heading {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 5.5vw, 2.9rem);
-      font-weight: 700;
-      color: var(--burgundy);
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .letter-date {
-      text-align: center;
-      font-size: 0.85rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 28px;
-    }
-
-    .letter-body {
-      font-family: var(--font-serif);
-      font-size: clamp(1.15rem, 3.2vw, 1.32rem);
-      line-height: 1.85;
-      color: var(--ink-dark);
-      min-height: 240px;
-      white-space: pre-line;
-    }
-
-    .typing-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.15em;
-      background-color: var(--burgundy);
-      margin-left: 2px;
-      vertical-align: text-bottom;
-      animation: blinkCursor 0.8s infinite;
-    }
-
-    .typing-cursor.is-done {
-      display: none;
-    }
-
-    @keyframes blinkCursor {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    .letter-signature-wrap {
-      margin-top: 32px;
-      text-align: right;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.9s ease, transform 0.9s ease;
-    }
-
-    .letter-signature-wrap.is-shown {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .letter-closing {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.1rem;
-      color: var(--ink-muted);
-    }
-
-    .letter-signature {
-      font-family: var(--font-script);
-      font-size: clamp(2rem, 6vw, 2.75rem);
-      color: var(--burgundy);
-      line-height: 1.2;
-      margin-top: 4px;
-    }
-
-    .letter-controls {
-      margin-top: 22px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .btn-skip-typing {
-      background: transparent;
-      border: 1px dashed rgba(143, 41, 51, 0.4);
-      color: var(--burgundy);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: opacity 0.3s ease, background 0.3s ease;
-    }
-
-    .btn-skip-typing:hover {
-      background: rgba(143, 41, 51, 0.08);
-    }
-
-    /* ==========================================================================
-       7. OUR LITTLE MEMORIES (VINTAGE POLAROID SCRAPBOOK)
-       ========================================================================== */
-    #memories {
-      background:
-        radial-gradient(circle at 50% 50%, rgba(30, 54, 43, 0.65) 0%, transparent 75%),
-        #101E17;
-    }
-
-    .polaroid-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    @media (min-width: 600px) {
-      .polaroid-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 36px;
-      }
-    }
-
-    .polaroid-card {
-      position: relative;
-      background: linear-gradient(180deg, #FCF8F0 0%, #F2E8D5 100%);
-      padding: 16px 16px 26px;
-      border-radius: 10px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      color: var(--ink-dark);
-      cursor: pointer;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
-      will-change: transform;
-    }
-
-    /* Organic Scrapbook Rotations */
-    .polaroid-card:nth-child(1) { transform: rotate(-2.2deg); }
-    .polaroid-card:nth-child(2) { transform: rotate(2.4deg); }
-    .polaroid-card:nth-child(3) { transform: rotate(1.8deg); }
-    .polaroid-card:nth-child(4) { transform: rotate(-2.5deg); }
-
-    .polaroid-card:hover,
-    .polaroid-card:focus-visible {
-      transform: rotate(0deg) translateY(-8px) scale(1.02);
-      box-shadow: 0 26px 55px rgba(0, 0, 0, 0.6), 0 0 24px rgba(216, 184, 117, 0.25);
-      z-index: 10;
-    }
-
-    /* Decorative Washi Tape Strip */
-    .washi-tape {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-2deg);
-      width: 96px;
-      height: 24px;
-      background: rgba(143, 41, 51, 0.78);
-      border-left: 2px dashed rgba(255, 255, 255, 0.25);
-      border-right: 2px dashed rgba(255, 255, 255, 0.25);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-      z-index: 3;
-    }
-
-    .polaroid-card:nth-child(even) .washi-tape {
-      background: rgba(216, 184, 117, 0.82);
-      transform: translateX(-50%) rotate(3deg);
-    }
-
-    .polaroid-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 4.4;
-      border-radius: 6px;
-      overflow: hidden;
-      background: #1C3026;
-    }
-
-    .polaroid-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.65s ease;
-    }
-
-    .polaroid-card:hover .polaroid-frame img {
-      transform: scale(1.06);
-    }
+/* ... existing code ... -->
 
     .polaroid-zoom-hint {
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(20, 37, 29, 0.78);
+      background: rgba(20, 37, 29, 0.88);
       color: var(--champagne-light);
       font-size: 0.72rem;
       padding: 5px 10px;
       border-radius: 999px;
-      backdrop-filter: blur(4px);
       border: 1px solid rgba(216, 184, 117, 0.35);
     }
 
-    .polaroid-caption-area {
-      padding-top: 16px;
-      text-align: center;
-    }
-
-    .polaroid-caption {
-      font-family: var(--font-script);
-      font-size: clamp(1.65rem, 4.5vw, 2rem);
-      color: var(--burgundy);
-      line-height: 1.2;
-    }
-
-    .polaroid-subnote {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.96rem;
-      color: var(--ink-muted);
-      margin-top: 4px;
-    }
+/* ... existing code ... -->
 
     /* Fullscreen Lightbox Modal */
     #lightbox-modal {
       position: fixed;
       inset: 0;
       z-index: 150;
-      background: rgba(9, 18, 13, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(9, 18, 13, 0.95);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
-    #lightbox-modal.is-open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .lightbox-dialog {
-      position: relative;
-      max-width: 540px;
-      width: 100%;
-      background: var(--cream);
-      color: var(--ink-dark);
-      border-radius: 16px;
-      padding: 16px 16px 26px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
-      transform: scale(0.92);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #lightbox-modal.is-open .lightbox-dialog {
-      transform: scale(1);
-    }
-
-    .lightbox-img-wrap {
-      width: 100%;
-      max-height: 62dvh;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #14251D;
-    }
-
-    .lightbox-img-wrap img {
-      width: 100%;
-      height: 100%;
-      max-height: 62dvh;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .lightbox-text {
-      text-align: center;
-      padding: 16px 12px 4px;
-    }
-
-    .lightbox-title {
-      font-family: var(--font-script);
-      font-size: 2.1rem;
-      color: var(--burgundy);
-      line-height: 1.2;
-    }
-
-    .lightbox-desc {
-      font-family: var(--font-serif);
-      font-size: 1.08rem;
-      color: var(--ink-dark);
-      margin-top: 6px;
-    }
-
-    .lightbox-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 16px;
-      gap: 10px;
-    }
-
-    .lightbox-btn {
-      min-height: 44px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(143, 41, 51, 0.35);
-      background: rgba(143, 41, 51, 0.08);
-      color: var(--burgundy);
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: background 0.25s ease;
-    }
-
-    .lightbox-btn:hover {
-      background: rgba(143, 41, 51, 0.18);
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: -16px;
-      right: -12px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid var(--champagne-light);
-      background: var(--burgundy);
-      color: var(--cream);
-      font-size: 1.3rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-    }
-
-    /* ==========================================================================
-       8. CHRISTMAS MINI GAME ("CATCH MY SNOWFLAKES")
-       ========================================================================== */
-    #mini-game {
-      background:
-        radial-gradient(circle at 50% 20%, rgba(143, 41, 51, 0.24) 0%, transparent 60%),
-        var(--forest-deep);
-    }
+/* ... existing code ... -->
 
     .game-card {
       max-width: 720px;
       margin: 0 auto;
-      background: rgba(20, 37, 29, 0.82);
+      background: rgba(20, 37, 29, 0.94);
       border: 1px solid rgba(216, 184, 117, 0.35);
       border-radius: 24px;
       padding: 22px;
       box-shadow: var(--shadow-luxury);
-      backdrop-filter: blur(10px);
     }
 
-    .game-hud {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background: rgba(11, 22, 16, 0.7);
-      border-radius: 16px;
-      border: 1px solid rgba(216, 184, 117, 0.2);
-      margin-bottom: 16px;
-    }
-
-    .hud-stat {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--cream);
-    }
-
-    .hud-value {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--champagne-light);
-    }
-
-    .game-progress-track {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .game-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--burgundy-light), var(--champagne-light));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .game-arena {
-      position: relative;
-      width: 100%;
-      height: 360px;
-      border-radius: 18px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(216, 184, 117, 0.16), transparent 65%),
-        linear-gradient(180deg, #0B1610 0%, #15281F 85%, #1E382C 100%);
-      border: 1px solid rgba(216, 184, 117, 0.25);
-      user-select: none;
-      touch-action: manipulation;
-    }
-
-    @media (min-width: 640px) {
-      .game-arena {
-        height: 400px;
-      }
-    }
+/* ... existing code ... -->
 
     .game-overlay-panel {
       position: absolute;
       inset: 0;
-      background: rgba(11, 22, 16, 0.86);
-      backdrop-filter: blur(6px);
+      background: rgba(11, 22, 16, 0.92);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1235,34 +500,16 @@
       text-align: center;
       padding: 24px;
       z-index: 15;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
-    .game-overlay-panel.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+/* ... existing code ... -->
 
-    .game-overlay-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.6rem, 5vw, 2.2rem);
-      color: var(--champagne-light);
-      margin-bottom: 10px;
-    }
-
-    .game-overlay-msg {
-      font-size: 0.98rem;
-      color: var(--cream);
-      max-width: 420px;
-      margin-bottom: 22px;
-      line-height: 1.65;
-    }
-
-    /* Interactive Falling Snowflake Target */
+    /* Interactive Falling Snowflake Target (GPU Transform Composited) */
     .catchable-snowflake {
       position: absolute;
-      top: -54px;
+      top: 0;
+      left: 0;
       width: 54px;
       height: 54px;
       display: flex;
@@ -1270,339 +517,91 @@
       justify-content: center;
       cursor: pointer;
       z-index: 8;
-      filter: drop-shadow(0 0 10px rgba(243, 223, 177, 0.75));
-      transition: transform 0.15s ease;
+      will-change: transform;
+      transform: translate3d(0, -60px, 0);
       touch-action: manipulation;
     }
 
-    .catchable-snowflake:active {
-      transform: scale(1.25);
+    .catchable-snowflake:active svg {
+      transform: scale3d(1.22, 1.22, 1);
     }
 
     .catch-pop-text {
       position: absolute;
+      top: 0;
+      left: 0;
       font-family: var(--font-script);
       font-size: 1.55rem;
       color: var(--champagne-light);
       pointer-events: none;
       z-index: 12;
-      animation: floatPopUp 0.8s ease-out forwards;
+      will-change: transform, opacity;
+      animation: floatPopUp 0.72s ease-out forwards;
     }
 
     @keyframes floatPopUp {
-      0% { opacity: 1; transform: translateY(0) scale(0.8); }
-      100% { opacity: 0; transform: translateY(-38px) scale(1.2); }
+      0% { opacity: 1; transform: translate3d(var(--pop-x, 0px), var(--pop-y, 0px), 0) scale3d(0.85, 0.85, 1); }
+      100% { opacity: 0; transform: translate3d(var(--pop-x, 0px), calc(var(--pop-y, 0px) - 38px), 0) scale3d(1.18, 1.18, 1); }
     }
 
-    /* ==========================================================================
-       9. CHRISTMAS LOVE QUIZ
-       ========================================================================== */
-    #love-quiz {
-      background:
-        radial-gradient(circle at 80% 25%, rgba(216, 184, 117, 0.14) 0%, transparent 55%),
-        #0F1D16;
-    }
-
-    .quiz-card {
-      max-width: 680px;
-      margin: 0 auto;
-      background: linear-gradient(165deg, rgba(28, 48, 38, 0.92), rgba(16, 30, 23, 0.96));
-      border: 1px solid rgba(216, 184, 117, 0.35);
-      border-radius: 24px;
-      padding: clamp(24px, 5vw, 42px);
-      box-shadow: var(--shadow-luxury);
-    }
-
-    .quiz-top-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--champagne);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .quiz-progress-bar {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 28px;
-    }
-
-    .quiz-progress-fill {
-      height: 100%;
-      width: 25%;
-      background: linear-gradient(90deg, var(--champagne), var(--burgundy-light));
-      border-radius: 999px;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .quiz-question-text {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 4.5vw, 2.05rem);
-      font-weight: 600;
-      color: var(--cream);
-      line-height: 1.3;
-      margin-bottom: 24px;
-    }
-
-    .quiz-options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .quiz-option-btn {
-      width: 100%;
-      min-height: 54px;
-      text-align: left;
-      padding: 14px 20px;
-      border-radius: 14px;
-      border: 1px solid rgba(216, 184, 117, 0.28);
-      background: rgba(20, 37, 29, 0.72);
-      color: var(--cream);
-      font-family: var(--font-sans);
-      font-size: 0.98rem;
-      line-height: 1.45;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: all 0.28s ease;
-      touch-action: manipulation;
-    }
-
-    .quiz-option-btn:hover:not(:disabled) {
-      border-color: var(--champagne);
-      background: rgba(216, 184, 117, 0.14);
-      transform: translateX(4px);
-    }
-
-    .quiz-option-btn:disabled {
-      cursor: default;
-    }
-
-    .quiz-option-btn.is-correct {
-      border-color: #74D69D;
-      background: rgba(46, 139, 87, 0.28);
-      color: #E8FFF1;
-    }
-
-    .quiz-option-btn.is-wrong {
-      border-color: #E06C75;
-      background: rgba(143, 41, 51, 0.35);
-      color: #FFE8EA;
-    }
-
-    .quiz-option-letter {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: rgba(216, 184, 117, 0.18);
-      color: var(--champagne-light);
-      font-weight: 700;
-      font-size: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .quiz-feedback-box {
-      margin-top: 20px;
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: rgba(216, 184, 117, 0.12);
-      border-left: 3px solid var(--champagne);
-      color: var(--cream);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      display: none;
-    }
-
-    .quiz-feedback-box.is-shown {
-      display: block;
-      animation: fadeSlideIn 0.35s ease;
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .quiz-next-wrap {
-      margin-top: 22px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .quiz-result-panel {
-      text-align: center;
-      padding: 12px 0;
-    }
-
-    .quiz-score-badge {
-      display: inline-block;
-      padding: 8px 20px;
-      border-radius: 999px;
-      background: rgba(143, 41, 51, 0.35);
-      border: 1px solid var(--champagne);
-      color: var(--champagne-light);
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    /* ==========================================================================
-       10. FINAL CHRISTMAS GIFT SECTION
-       ========================================================================== */
-    #final-gift {
-      background:
-        radial-gradient(circle at 50% 45%, rgba(143, 41, 51, 0.3) 0%, transparent 60%),
-        radial-gradient(circle at 50% 50%, rgba(216, 184, 117, 0.15) 0%, transparent 70%),
-        var(--forest-deep);
-      text-align: center;
-      padding-bottom: 110px;
-    }
-
-    .final-gift-box-btn {
-      position: relative;
-      width: 190px;
-      height: 190px;
-      margin: 16px auto 24px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      touch-action: manipulation;
-    }
+/* ... existing code ... -->
 
     .final-gift-svg {
       width: 156px;
       height: 156px;
-      filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.55));
+      will-change: transform;
       transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
       animation: gentleFloat 3.4s ease-in-out infinite;
     }
 
     .final-gift-box-btn:hover .final-gift-svg {
-      transform: scale(1.08) rotate(-3deg);
+      transform: scale3d(1.08, 1.08, 1) rotate(-3deg);
     }
 
     @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -10px, 0); }
     }
 
-    .final-gift-lid-svg {
-      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
-      transform-origin: 30px 72px;
-    }
-
-    .final-gift-box-btn.is-unwrapped .final-gift-lid-svg {
-      transform: translateY(-34px) rotate(-24deg);
-    }
-
-    .final-tap-label {
-      font-size: 0.82rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--champagne-light);
-      background: rgba(20, 37, 29, 0.8);
-      border: 1px solid rgba(216, 184, 117, 0.4);
-      padding: 7px 18px;
-      border-radius: 999px;
-      margin-top: 8px;
-    }
-
-    /* Final Revealed Romantic Message Card */
-    .final-message-card {
-      max-width: 680px;
-      margin: 28px auto 0;
-      background: linear-gradient(165deg, rgba(247, 240, 227, 0.98), rgba(239, 228, 208, 0.96));
-      color: var(--ink-dark);
-      border-radius: 24px;
-      padding: clamp(30px, 6vw, 52px) clamp(22px, 5vw, 48px);
-      border: 2px solid var(--champagne);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 40px rgba(216, 184, 117, 0.3);
-      display: none;
-    }
-
-    .final-message-card.is-revealed {
-      display: block;
-      animation: popRevealCard 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes popRevealCard {
-      0% { opacity: 0; transform: translateY(26px) scale(0.94); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
+/* ... existing code ... -->
 
     .heartbeat-icon {
       display: inline-block;
       font-size: 2.4rem;
       color: var(--burgundy);
       margin-bottom: 10px;
+      will-change: transform;
       animation: heartBeat 1.35s infinite ease-in-out;
     }
 
     @keyframes heartBeat {
-      0%, 100% { transform: scale(1); }
-      18% { transform: scale(1.24); }
-      34% { transform: scale(1); }
-      52% { transform: scale(1.18); }
+      0%, 100% { transform: scale3d(1, 1, 1); }
+      18% { transform: scale3d(1.22, 1.22, 1); }
+      34% { transform: scale3d(1, 1, 1); }
+      52% { transform: scale3d(1.16, 1.16, 1); }
     }
 
-    .final-merry-title {
-      font-family: var(--font-script);
-      font-size: clamp(2.5rem, 8vw, 3.8rem);
-      color: var(--burgundy);
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-
-    .final-personal-text {
-      font-family: var(--font-serif);
-      font-size: clamp(1.12rem, 3.2vw, 1.3rem);
-      line-height: 1.85;
-      color: var(--ink-dark);
-      margin-bottom: 22px;
-    }
-
-    /* Floating Hearts Overlay Container */
-    #floating-hearts-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 115;
-      overflow: hidden;
-    }
+/* ... existing code ... -->
 
     .rising-heart {
       position: absolute;
       bottom: -40px;
       font-size: 1.5rem;
-      animation: riseHeart 4s ease-in forwards;
-      filter: drop-shadow(0 4px 10px rgba(143, 41, 51, 0.5));
+      will-change: transform, opacity;
+      animation: riseHeart 3.8s ease-in forwards;
     }
 
     @keyframes riseHeart {
       0% {
         opacity: 0;
-        transform: translateY(0) scale(0.6) rotate(0deg);
+        transform: translate3d(0, 0, 0) scale3d(0.65, 0.65, 1) rotate(0deg);
       }
       15% {
         opacity: 1;
       }
       100% {
         opacity: 0;
-        transform: translateY(-105dvh) scale(1.25) rotate(22deg);
+        transform: translate3d(0, -105dvh, 0) scale3d(1.2, 1.2, 1) rotate(22deg);
       }
     }
 
@@ -1619,122 +618,55 @@
       gap: 10px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(16, 30, 23, 0.88);
+      background: rgba(16, 30, 23, 0.94);
       border: 1px solid rgba(216, 184, 117, 0.45);
-      backdrop-filter: blur(12px);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transform: translateZ(0);
       transition: transform 0.3s ease, opacity 0.4s ease;
     }
 
-    .music-toggle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, var(--champagne), #B89347);
-      color: var(--forest-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      touch-action: manipulation;
-    }
+/* ... existing code ... -->
 
-    .equalizer-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 2.5px;
-      height: 14px;
-    }
+  <!-- ========================================================================
+       SECRET PIN LOCK SCREEN (ENTER 1111)
+       ======================================================================== -->
+  <div id="pin-screen" role="dialog" aria-modal="true" aria-labelledby="pin-heading">
+    <div id="pin-card" class="pin-card">
+      <div class="pin-lock-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+      </div>
 
-    .eq-bar {
-      width: 3px;
-      height: 4px;
-      background: var(--forest-dark);
-      border-radius: 2px;
-      transition: height 0.2s ease;
-    }
+      <span class="pin-eyebrow">Private Christmas Keepsake</span>
+      <h1 id="pin-heading" class="pin-title">Enter Secret PIN</h1>
+      <p class="pin-subtitle">Masukkan 4 digit kode rahasia kita untuk membuka kejutan Natal ini.</p>
 
-    .music-player-pill.is-playing .eq-bar {
-      animation: eqDance 0.85s infinite ease-in-out;
-    }
-    .music-player-pill.is-playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
-    .music-player-pill.is-playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-    .music-player-pill.is-playing .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+      <div id="pin-dots" class="pin-dots" aria-label="PIN progress">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
 
-    @keyframes eqDance {
-      0%, 100% { height: 4px; }
-      50% { height: 14px; }
-    }
+      <p id="pin-feedback" class="pin-feedback" role="alert" aria-live="polite"></p>
 
-    .music-status-label {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--champagne-light);
-      letter-spacing: 0.06em;
-      white-space: nowrap;
-    }
-
-    .music-volume-slider {
-      width: 64px;
-      accent-color: var(--champagne);
-      cursor: pointer;
-    }
-
-    @media (max-width: 400px) {
-      .music-volume-slider {
-        width: 48px;
-      }
-    }
-
-    /* ==========================================================================
-       12. FOOTER
-       ========================================================================== */
-    footer {
-      background: var(--forest-dark);
-      border-top: 1px solid rgba(216, 184, 117, 0.2);
-      padding: 36px 20px 86px;
-      text-align: center;
-      color: rgba(247, 240, 227, 0.65);
-      font-size: 0.88rem;
-    }
-
-    footer .footer-script {
-      font-family: var(--font-script);
-      font-size: 1.8rem;
-      color: var(--champagne);
-      display: block;
-      margin-bottom: 4px;
-    }
-  </style>
-</head>
-<body class="opening-locked">
-
-  <!-- Local Audio File with Web Audio Music-Box Fallback -->
-  <audio id="bg-music" src="music/christmas.mp3" loop preload="auto"></audio>
-
-  <!-- Global Snowfall & Confetti Canvases -->
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-  <div id="floating-hearts-layer" aria-hidden="true"></div>
-
-  <!-- Twinkling Fairy Lights Garland -->
-  <div class="fairy-lights-bar" aria-hidden="true">
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
-    <span class="fairy-bulb"></span>
+      <div class="pin-keypad" role="group" aria-label="Numeric keypad">
+        <button type="button" class="pin-key" data-digit="1">1</button>
+        <button type="button" class="pin-key" data-digit="2">2</button>
+        <button type="button" class="pin-key" data-digit="3">3</button>
+        <button type="button" class="pin-key" data-digit="4">4</button>
+        <button type="button" class="pin-key" data-digit="5">5</button>
+        <button type="button" class="pin-key" data-digit="6">6</button>
+        <button type="button" class="pin-key" data-digit="7">7</button>
+        <button type="button" class="pin-key" data-digit="8">8</button>
+        <button type="button" class="pin-key" data-digit="9">9</button>
+        <button type="button" class="pin-key pin-key--action" data-action="clear" aria-label="Clear PIN">Clear</button>
+        <button type="button" class="pin-key" data-digit="0">0</button>
+        <button type="button" class="pin-key pin-key--action" data-action="backspace" aria-label="Delete last digit">⌫</button>
+      </div>
+    </div>
   </div>
 
   <!-- ========================================================================
@@ -2213,6 +1145,7 @@
          CUSTOMIZABLE CONTENT CONFIG (EASY TO EDIT!)
          ====================================================================== */
       const CONFIG = {
+        secretPin: '1111',
         partnerName: 'My Love',
         senderName: 'Your Loving Partner ♥',
         loveLetterText:
@@ -2293,6 +1226,109 @@
           }
         ]
       };
+
+      /* ======================================================================
+         0. SECRET PIN LOCK SCREEN CONTROLLER (PIN: 1111)
+         ====================================================================== */
+      const pinScreen = document.getElementById('pin-screen');
+      const pinCard = document.getElementById('pin-card');
+      const pinDots = document.querySelectorAll('#pin-dots .pin-dot');
+      const pinFeedback = document.getElementById('pin-feedback');
+      const pinKeys = document.querySelectorAll('#pin-screen .pin-key');
+
+      let enteredPin = '';
+      let isPinUnlocked = false;
+      let isPinChecking = false;
+
+      function updatePinDots(state = '') {
+        pinDots.forEach((dot, i) => {
+          dot.classList.remove('is-filled', 'is-error', 'is-unlocked');
+          if (state === 'error') {
+            dot.classList.add('is-error');
+          } else if (state === 'unlocked') {
+            dot.classList.add('is-unlocked');
+          } else if (i < enteredPin.length) {
+            dot.classList.add('is-filled');
+          }
+        });
+      }
+
+      function verifyPin() {
+        isPinChecking = true;
+        if (enteredPin === CONFIG.secretPin) {
+          isPinUnlocked = true;
+          updatePinDots('unlocked');
+          pinFeedback.textContent = 'PIN benar! Selamat datang, My Love ♥';
+          pinFeedback.classList.add('is-success');
+          if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+          playMusicBoxNote(523.25, 0.25);
+          setTimeout(() => playMusicBoxNote(659.25, 0.35), 110);
+          launchConfetti(50);
+
+          setTimeout(() => {
+            pinScreen.classList.add('pin-fade-out');
+          }, 420);
+        } else {
+          updatePinDots('error');
+          pinFeedback.classList.remove('is-success');
+          pinFeedback.textContent = 'Oops, PIN salah nih! Coba lagi ya ♥';
+          pinCard.classList.remove('is-shaking');
+          void pinCard.offsetWidth; // trigger reflow to restart shake
+          pinCard.classList.add('is-shaking');
+          if (navigator.vibrate) navigator.vibrate(80);
+          playMusicBoxNote(261.63, 0.22);
+
+          setTimeout(() => {
+            enteredPin = '';
+            updatePinDots();
+            isPinChecking = false;
+          }, 560);
+        }
+      }
+
+      function handlePinDigit(digit) {
+        if (isPinUnlocked || isPinChecking || enteredPin.length >= 4) return;
+        pinFeedback.textContent = '';
+        enteredPin += digit;
+        updatePinDots();
+        if (navigator.vibrate) navigator.vibrate(15);
+        playMusicBoxNote(440 + enteredPin.length * 45, 0.1);
+
+        if (enteredPin.length === 4) {
+          verifyPin();
+        }
+      }
+
+      function handlePinBackspace() {
+        if (isPinUnlocked || isPinChecking || enteredPin.length === 0) return;
+        pinFeedback.textContent = '';
+        enteredPin = enteredPin.slice(0, -1);
+        updatePinDots();
+      }
+
+      function handlePinClear() {
+        if (isPinUnlocked || isPinChecking) return;
+        pinFeedback.textContent = '';
+        enteredPin = '';
+        updatePinDots();
+      }
+
+      pinKeys.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const digit = btn.getAttribute('data-digit');
+          const action = btn.getAttribute('data-action');
+          if (digit !== null) handlePinDigit(digit);
+          else if (action === 'backspace') handlePinBackspace();
+          else if (action === 'clear') handlePinClear();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (isPinUnlocked || !pinScreen) return;
+        if (/^[0-9]$/.test(e.key)) handlePinDigit(e.key);
+        else if (e.key === 'Backspace') handlePinBackspace();
+        else if (e.key === 'Escape') handlePinClear();
+      });
 
       /* ======================================================================
          1. DUAL CHRISTMAS AUDIO ENGINE (LOCAL MP3 + WEB AUDIO MUSIC BOX FALLBACK)
@@ -2600,42 +1636,199 @@
       });
 
       /* ======================================================================
-         3. OPENING SCREEN INTERACTION
+         2. FALLING SNOW CANVAS & CONFETTI CANVASES (SPRITE-CACHED & 60-120FPS SMOOTH)
          ====================================================================== */
-      const openingScreen = document.getElementById('opening-screen');
-      const openingGiftStage = document.getElementById('opening-gift-stage');
-      const openGiftBtn = document.getElementById('open-gift-btn');
-      const mainContent = document.getElementById('main-content');
-      let isOpeningTriggered = false;
+      const snowCanvas = document.getElementById('snow-canvas');
+      const snowCtx = snowCanvas.getContext('2d', { alpha: true });
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d', { alpha: true });
 
-      function triggerOpenGift() {
-        if (isOpeningTriggered) return;
-        isOpeningTriggered = true;
+      let snowParticles = [];
+      let snowSprites = [];
+      let lastCanvasWidth = 0;
+      let lastCanvasHeight = 0;
+      let snowRafId = null;
+      let lastSnowTime = 0;
+      let resizeTimer = null;
 
-        // 1. Animate 3D Gift Lid & Golden Glow
-        openingGiftStage.classList.add('is-opening');
-        openGiftBtn.disabled = true;
-
-        // 2. Launch Confetti Burst
-        launchConfetti(110);
-
-        // 3. Start Christmas Music
-        startChristmasMusic();
-
-        // 4. Transition smoothly to Main Website
-        setTimeout(() => {
-          openingScreen.classList.add('opening-fade-out');
-          document.body.classList.remove('opening-locked');
-          mainContent.classList.add('is-revealed');
-        }, 780);
+      // Pre-render 3 soft glowing snowflake sprites once to eliminate path drawing per frame
+      function createSnowSprites() {
+        const opacities = [0.42, 0.68, 0.92];
+        snowSprites = opacities.map((alpha) => {
+          const size = 16;
+          const off = document.createElement('canvas');
+          off.width = size;
+          off.height = size;
+          const ctx = off.getContext('2d');
+          const grad = ctx.createRadialGradient(size / 2, size / 2, 0.5, size / 2, size / 2, size / 2);
+          grad.addColorStop(0, `rgba(255, 252, 245, ${alpha})`);
+          grad.addColorStop(0.55, `rgba(255, 248, 232, ${alpha * 0.55})`);
+          grad.addColorStop(1, 'rgba(255, 248, 232, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+          return off;
+        });
       }
 
-      openGiftBtn.addEventListener('click', triggerOpenGift);
-      openingGiftStage.addEventListener('click', triggerOpenGift);
-      openingGiftStage.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          triggerOpenGift();
+      function resizeCanvases(forceInit = false) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        // Ignore tiny mobile browser address-bar height jitters during scroll
+        if (!forceInit && Math.abs(w - lastCanvasWidth) < 20 && Math.abs(h - lastCanvasHeight) < 120) {
+          return;
+        }
+        const widthChanged = Math.abs(w - lastCanvasWidth) >= 20;
+        lastCanvasWidth = w;
+        lastCanvasHeight = h;
+
+        snowCanvas.width = w;
+        snowCanvas.height = h;
+        confettiCanvas.width = w;
+        confettiCanvas.height = h;
+
+        if (forceInit || widthChanged) {
+          initSnow();
+        }
+      }
+
+      function initSnow() {
+        const isMobile = window.innerWidth < 640;
+        const count = isMobile ? 30 : 54;
+        snowParticles = [];
+        for (let i = 0; i < count; i++) {
+          const size = Math.random() * 7 + 5;
+          snowParticles.push({
+            x: Math.random() * snowCanvas.width,
+            y: Math.random() * snowCanvas.height,
+            size,
+            speedY: Math.random() * 0.8 + 0.35,
+            speedX: (Math.random() - 0.5) * 0.35,
+            spriteIdx: Math.floor(Math.random() * 3),
+            wobble: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function animateSnow(now) {
+        if (document.hidden) {
+          snowRafId = null;
+          return;
+        }
+        const dt = lastSnowTime ? Math.min((now - lastSnowTime) / 16.667, 2.2) : 1;
+        lastSnowTime = now;
+
+        const w = snowCanvas.width;
+        const h = snowCanvas.height;
+        snowCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < snowParticles.length; i++) {
+          const p = snowParticles[i];
+          p.wobble += 0.015 * dt;
+          p.y += p.speedY * dt;
+          p.x += (p.speedX + Math.sin(p.wobble) * 0.22) * dt;
+
+          if (p.y > h + 8) {
+            p.y = -p.size;
+            p.x = Math.random() * w;
+          }
+          if (p.x > w + 8) p.x = -p.size;
+          else if (p.x < -p.size) p.x = w + 8;
+
+          snowCtx.drawImage(snowSprites[p.spriteIdx], p.x, p.y, p.size, p.size);
+        }
+        snowRafId = requestAnimationFrame(animateSnow);
+      }
+
+      /* Confetti Explosion System (Matrix Transform + DeltaTime) */
+      let confettiPieces = [];
+      let confettiRafId = null;
+      let lastConfettiTime = 0;
+
+      function launchConfetti(count = 90) {
+        const colors = ['#D8B875', '#F3DFB1', '#8F2933', '#C9404E', '#F7F0E3'];
+        const scaledCount = window.innerWidth < 640 ? Math.round(count * 0.68) : count;
+        const w = confettiCanvas.width;
+        const h = confettiCanvas.height;
+
+        for (let i = 0; i < scaledCount; i++) {
+          confettiPieces.push({
+            x: w * (0.2 + Math.random() * 0.6),
+            y: h * 0.45,
+            w: Math.random() * 8 + 5,
+            h: Math.random() * 5 + 4,
+            vx: (Math.random() - 0.5) * 11.5,
+            vy: Math.random() * -11 - 4,
+            gravity: 0.26,
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.18,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1
+          });
+        }
+        if (!confettiRafId && !document.hidden) {
+          lastConfettiTime = 0;
+          confettiRafId = requestAnimationFrame(animateConfetti);
+        }
+      }
+
+      function animateConfetti(now) {
+        if (document.hidden) {
+          confettiRafId = null;
+          return;
+        }
+        const dt = lastConfettiTime ? Math.min((now - lastConfettiTime) / 16.667, 2.2) : 1;
+        lastConfettiTime = now;
+
+        confettiCtx.setTransform(1, 0, 0, 1, 0, 0);
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+        const maxH = confettiCanvas.height + 24;
+        for (let i = confettiPieces.length - 1; i >= 0; i--) {
+          const c = confettiPieces[i];
+          c.x += c.vx * dt;
+          c.y += c.vy * dt;
+          c.vy += c.gravity * dt;
+          c.vx *= 0.99;
+          c.rotation += c.rotSpeed * dt;
+          c.alpha -= 0.01 * dt;
+
+          if (c.alpha <= 0 || c.y > maxH) {
+            confettiPieces.splice(i, 1);
+            continue;
+          }
+
+          const cos = Math.cos(c.rotation);
+          const sin = Math.sin(c.rotation);
+          confettiCtx.setTransform(cos, sin, -sin, cos, c.x, c.y);
+          confettiCtx.globalAlpha = Math.max(0, c.alpha);
+          confettiCtx.fillStyle = c.color;
+          confettiCtx.fillRect(-c.w * 0.5, -c.h * 0.5, c.w, c.h);
+        }
+        confettiCtx.setTransform(1, 0, 0, 1, 0, 0);
+        confettiCtx.globalAlpha = 1;
+
+        if (confettiPieces.length > 0) {
+          confettiRafId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiRafId = null;
+        }
+      }
+
+      createSnowSprites();
+      resizeCanvases(true);
+      snowRafId = requestAnimationFrame(animateSnow);
+
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => resizeCanvases(false), 160);
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          lastSnowTime = 0;
+          lastConfettiTime = 0;
+          if (!snowRafId) snowRafId = requestAnimationFrame(animateSnow);
+          if (confettiPieces.length > 0 && !confettiRafId) confettiRafId = requestAnimationFrame(animateConfetti);
         }
       });
 
@@ -2766,7 +1959,7 @@
       });
 
       /* ======================================================================
-         6. CHRISTMAS MINI GAME ("CATCH MY SNOWFLAKES")
+         6. CHRISTMAS MINI GAME ("CATCH MY SNOWFLAKES" — UNIFIED GPU RAF LOOP)
          ====================================================================== */
       const gameArena = document.getElementById('game-arena');
       const gameOverlay = document.getElementById('game-overlay');
@@ -2784,8 +1977,18 @@
       let isGameRunning = false;
       let gameTimerInterval = null;
       let spawnInterval = null;
+      let gameRafId = null;
+      let lastGameTime = 0;
+      let activeSnowflakes = [];
+      let arenaWidthCache = 300;
+      let arenaHeightCache = 360;
 
       function clearActiveSnowflakes() {
+        if (gameRafId) {
+          cancelAnimationFrame(gameRafId);
+          gameRafId = null;
+        }
+        activeSnowflakes = [];
         const existing = gameArena.querySelectorAll('.catchable-snowflake, .catch-pop-text');
         existing.forEach((node) => node.remove());
       }
@@ -2804,7 +2007,7 @@
         clearActiveSnowflakes();
 
         if (didWin) {
-          launchConfetti(105);
+          launchConfetti(95);
           spawnFloatingHearts(10);
           gameOverlayTitle.textContent = 'You Caught All 10 Snowflakes! 🎉';
           gameOverlayMsg.textContent =
@@ -2819,6 +2022,36 @@
         gameOverlay.classList.remove('is-hidden');
       }
 
+      function gameLoop(now) {
+        if (!isGameRunning) {
+          gameRafId = null;
+          return;
+        }
+        const dt = lastGameTime ? Math.min((now - lastGameTime) / 16.667, 2.2) : 1;
+        lastGameTime = now;
+
+        for (let i = activeSnowflakes.length - 1; i >= 0; i--) {
+          const item = activeSnowflakes[i];
+          if (item.caught) {
+            activeSnowflakes.splice(i, 1);
+            continue;
+          }
+          item.step += 0.04 * dt;
+          item.y += item.speed * dt;
+          item.x = Math.min(
+            Math.max(4, item.startX + Math.sin(item.driftPhase + item.step) * 18),
+            arenaWidthCache - 56
+          );
+          item.el.style.transform = `translate3d(${item.x}px, ${item.y}px, 0)`;
+
+          if (item.y > arenaHeightCache + 42) {
+            item.el.remove();
+            activeSnowflakes.splice(i, 1);
+          }
+        }
+        gameRafId = requestAnimationFrame(gameLoop);
+      }
+
       function spawnCatchableSnowflake() {
         if (!isGameRunning) return;
         const flake = document.createElement('div');
@@ -2826,11 +2059,7 @@
         flake.setAttribute('role', 'button');
         flake.setAttribute('aria-label', 'Catch snowflake');
 
-        const arenaWidth = gameArena.clientWidth || 300;
-        const arenaHeight = gameArena.clientHeight || 360;
-        const startX = Math.random() * Math.max(20, arenaWidth - 62);
-        flake.style.left = `${startX}px`;
-
+        const startX = Math.random() * Math.max(20, arenaWidthCache - 62);
         const isGolden = Math.random() > 0.65;
         const strokeColor = isGolden ? '#F3DFB1' : '#FFFFFF';
         flake.innerHTML = `
@@ -2840,29 +2069,34 @@
           </svg>
         `;
 
-        let posY = -50;
-        const fallSpeed = 1.9 + Math.random() * 1.65;
-        const driftPhase = Math.random() * Math.PI * 2;
-        let step = 0;
-        let caught = false;
+        const item = {
+          el: flake,
+          startX,
+          x: startX,
+          y: -54,
+          speed: 1.9 + Math.random() * 1.6,
+          driftPhase: Math.random() * Math.PI * 2,
+          step: 0,
+          caught: false
+        };
+
+        flake.style.transform = `translate3d(${item.x}px, ${item.y}px, 0)`;
 
         function handleCatch(e) {
           e.preventDefault();
           e.stopPropagation();
-          if (caught || !isGameRunning) return;
-          caught = true;
+          if (item.caught || !isGameRunning) return;
+          item.caught = true;
 
-          // Play soft chime if audio context available
           playMusicBoxNote(isGolden ? 880 : 659.25, 0.25);
 
-          // Floating +1 Heart feedback
           const pop = document.createElement('span');
           pop.className = 'catch-pop-text';
           pop.textContent = '+1 ♥';
-          pop.style.left = flake.style.left;
-          pop.style.top = `${Math.max(12, posY)}px`;
+          pop.style.setProperty('--pop-x', `${item.x}px`);
+          pop.style.setProperty('--pop-y', `${Math.max(12, item.y)}px`);
           gameArena.appendChild(pop);
-          setTimeout(() => pop.remove(), 800);
+          setTimeout(() => pop.remove(), 740);
 
           flake.remove();
           caughtCount++;
@@ -2875,25 +2109,7 @@
 
         flake.addEventListener('pointerdown', handleCatch);
         gameArena.appendChild(flake);
-
-        function fallLoop() {
-          if (caught || !isGameRunning) return;
-          step += 0.04;
-          posY += fallSpeed;
-          const currentX = Math.min(
-            Math.max(4, startX + Math.sin(driftPhase + step) * 18),
-            arenaWidth - 56
-          );
-          flake.style.top = `${posY}px`;
-          flake.style.left = `${currentX}px`;
-
-          if (posY > arenaHeight + 40) {
-            flake.remove();
-          } else {
-            requestAnimationFrame(fallLoop);
-          }
-        }
-        requestAnimationFrame(fallLoop);
+        activeSnowflakes.push(item);
       }
 
       function startSnowflakeGame() {
@@ -2901,11 +2117,15 @@
         timeLeft = GAME_DURATION;
         isGameRunning = true;
         clearActiveSnowflakes();
+        arenaWidthCache = gameArena.clientWidth || 300;
+        arenaHeightCache = gameArena.clientHeight || 360;
         updateGameHUD();
         gameOverlay.classList.add('is-hidden');
 
         spawnCatchableSnowflake();
         spawnInterval = setInterval(spawnCatchableSnowflake, 760);
+        lastGameTime = 0;
+        gameRafId = requestAnimationFrame(gameLoop);
 
         gameTimerInterval = setInterval(() => {
           timeLeft--;
